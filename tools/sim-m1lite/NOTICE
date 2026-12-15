@@ -1,0 +1,18 @@
+tools/sim-m1lite
+Copyright 2026 Faibotic. Licensed under the Apache License, Version 2.0 (LICENSE at the repository root).
+
+Robot model: not stored in this repository.
+- mjcf.py reads sim/m1.xml of the Faibot M1 robot repository at a pinned commit (M1_COMMIT, sha256
+  M1_SHA256) into .cache/ (ignored by git). That repository has no license file at the pinned commit,
+  so the MJCF is used internally only and is not redistributed here. Its arm kinematics and inertials
+  derive from AM-ARM (AM-ARM200, arm and gripper), https://github.com/liyiteng/AM-ARM, commit
+  5b03af1ef6c80595bd988e0137cf8e7c35811eb6, Apache License, Version 2.0, by liyiteng.
+  "AM-ARM" is not a Faibotic trademark or product name.
+- No mesh is loaded: build_scene() removes every visual mesh (the mesh files stay in the robot
+  repository and are not copied here). Rendering uses the box/capsule collision shapes of the MJCF.
+
+Runtime dependencies (not copied): MuJoCo 3.3.7 (Apache-2.0), Hugging Face LeRobot 0.6.1 (Apache-2.0),
+ONNX Runtime 1.32.0 (MIT). Linux rendering uses the system OSMesa library (Mesa, MIT).
+
+Generated data (demo datasets, checkpoints, ONNX models, rollout reports) is written under out/ or OUT
+and is not committed. The ACT backbone is trained from scratch (no ImageNet weights).

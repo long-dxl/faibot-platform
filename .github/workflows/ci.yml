@@ -1,0 +1,111 @@
+# SPDX-License-Identifier: Apache-2.0
+# Cổng nhanh cho mỗi PR và mỗi lần gộp vào main: lint, typecheck, unit, đồ thị import, bảo mật chuỗi cung ứng.
+# Repo công khai: runner ubuntu-latest miễn phí. e2e chạy theo đêm ở e2e.yml (giữ PR dưới 15 phút).
+# Không dùng secret nào, nên PR từ fork chạy được với token chỉ đọc; mọi action ghim theo SHA.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow_ref }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+  ACTIONLINT_VERSION: 1.7.12
+  ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+  SHELLCHECK_VERSION: 0.11.0
+  SHELLCHECK_SHA256: 8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Cài actionlint và shellcheck (ghim phiên bản và checksum)
+        run: |
+          a="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          s="shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+          curl -sSfLO "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${a}"
+          curl -sSfLO "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/${s}"
+          printf '%s  %s\n%s  %s\n' "$ACTIONLINT_SHA256" "$a" "$SHELLCHECK_SHA256" "$s" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$a" -C "$RUNNER_TEMP/bin" actionlint
+          tar -xJf "$s" --strip-components=1 -C "$RUNNER_TEMP/bin" "shellcheck-v${SHELLCHECK_VERSION}/shellcheck"
+          rm "$a" "$s"
+      - name: actionlint (kèm shellcheck cho các bước run) và shellcheck cho script trong tooling/
+        run: |
+          "$RUNNER_TEMP/bin/actionlint" -shellcheck="$RUNNER_TEMP/bin/shellcheck"
+          "$RUNNER_TEMP/bin/shellcheck" -s sh tooling/*.sh
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: node tooling/check-spdx.mjs
+      - run: pnpm test
+      - name: Thư viện nặng không vào phần tải ban đầu (đồ thị import tĩnh)
+        run: node tooling/import-graph.mjs
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Cài gitleaks (ghim phiên bản và checksum)
+        run: |
+          f="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${f}"
+          echo "${GITLEAKS_SHA256}  ${f}" | sha256sum -c -
+          tar -xzf "$f" gitleaks && sudo mv gitleaks /usr/local/bin/ && rm "$f"
+      - name: gitleaks trên toàn lịch sử
+        run: gitleaks git . --config .gitleaks.toml --redact --no-banner
+      - name: gitleaks bắt được secret mẫu
+        run: sh tooling/test-gitleaks.sh
+      - name: Mọi commit có Signed-off-by
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            sh tooling/check-dco.sh "origin/${BASE_REF}..HEAD"
+          else
+            sh tooling/check-dco.sh HEAD
+          fi
+      - run: sh tooling/check-internal-files.sh
+      - run: pnpm audit --audit-level=high
+      - run: node tooling/check-licenses.mjs --notice-out notice-deps.txt
+      - name: SBOM CycloneDX
+        run: pnpm sbom --sbom-format cyclonedx --out sbom.cdx.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom-and-notice
+          path: |
+            sbom.cdx.json
+            notice-deps.txt
+          retention-days: 14

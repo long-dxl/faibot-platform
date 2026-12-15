@@ -1,0 +1,23 @@
+{
+  "name": "@faibotic/spike-coop-coep",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Bài thử: chạy Studio khi không bật cross-origin isolation.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@faibotic/contracts": "workspace:*",
+    "onnxruntime-web": "1.31.1",
+    "parquet-wasm": "0.9.0",
+    "mediabunny": "1.66.2",
+    "@uwdata/flechette": "2.8.1"
+  },
+  "scripts": {
+    "build": "vite build --config spike.vite.config.ts",
+    "preview": "vite preview --config spike.vite.config.ts"
+  }
+}

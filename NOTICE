@@ -1,0 +1,88 @@
+Faibotic Core
+Copyright 2026 Faibotic
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes or derives from the following third-party work:
+
+- SO-101 robot model (MJCF so101.xml, joint limits and meshes) from MuJoCo
+  Menagerie "robotstudio_so101" (Menagerie commit
+  0059d4335f8156206f63a35662313385f7ad6d74), Copyright Google DeepMind,
+  licensed under the Apache License, Version 2.0. The Menagerie model is derived
+  from so101_new_calib.xml in TheRobotStudio's SO-ARM100 repository (SO-ARM100
+  commit aec17bbc256d1a7342d53aaa4950595d4c30b40d). Obtained through the
+  Hugging Face Space lerobot/so101-tabletop-mujoco.
+  Modified by Faibotic: meshes decimated into a single GLB (so101.glb), and
+  model.gen.ts generated from so101.xml. The license text and upstream README
+  are kept in packages/kinematics/model-src/. The decimated mesh is
+  packages/sim/assets/so101.glb (also used by the Platform 3D view), with the
+  Apache License 2.0 text next to it in so101-LICENSE.txt.
+
+- File formats, calibration layout and unit conversions are implemented to be
+  compatible with Hugging Face LeRobot 0.6.1 (Apache License, Version 2.0).
+  No LeRobot source code is copied unless stated in the file header.
+  Parts adapted from LeRobot (Apache License, Version 2.0) are listed in
+  tools/export-onnx/NOTICE and tools/sim-m1lite/NOTICE.
+
+- The LeRobot plugin python/lerobot-robot-faibot-m1-lite calls Hugging Face
+  LeRobot 0.6.1 at runtime (Apache License, Version 2.0), including the
+  three-omniwheel kinematics of LeKiwi (robots/lekiwi/lekiwi.py), without
+  copying its source. The feature names of the Faibot M1 v0.5 dataset and the
+  STS3095 servo entry (model number 2569, 4096 steps; not yet verified on a
+  servo) follow lerobot_alohamini, https://github.com/liyiteng/lerobot_alohamini,
+  commit d78dd5c, by liyiteng, licensed under the Apache License, Version 2.0.
+  Only names and numbers are taken; no source code is copied.
+
+- Fonts Montserrat (Copyright 2011 The Montserrat Project Authors) and
+  JetBrains Mono (Copyright 2020 The JetBrains Mono Project Authors), woff2
+  files bundled in packages/ui-tokens/fonts/ and used by the Platform app.
+  Licensed under the SIL Open Font License, Version 1.1 (OFL-1.1); license
+  text in packages/ui-tokens/fonts/montserrat/OFL.txt and
+  packages/ui-tokens/fonts/jetbrains-mono/OFL.txt. The fonts are distributed
+  unmodified with their license files; they are not sold separately.
+
+- Mediabunny 1.66.2 (npm package "mediabunny") by Vanilagy, licensed
+  under the Mozilla Public License, Version 2.0 (MPL-2.0). Used unmodified as a
+  separate package; the Platform release contains it in minified (Executable)
+  form. Source code: https://github.com/Vanilagy/mediabunny (tag v1.66.2) and
+  the npm package https://www.npmjs.com/package/mediabunny/v/1.66.2. Faibotic
+  does not patch or copy Mediabunny files; any modification would be published
+  under MPL-2.0.
+
+- ONNX Runtime Web 1.31.1 (npm package "onnxruntime-web"), Copyright (c)
+  Microsoft Corporation, licensed under the MIT License. Used unmodified; the
+  Platform release contains its JavaScript in minified form and one WebAssembly
+  file (WebGPU build), both loaded lazily by the policy worker. Source code:
+  https://github.com/microsoft/onnxruntime (tag v1.31.1). The MIT license text
+  is included with the third-party notices appended at release time.
+
+- Three-wheel omni base kinematics in packages/hal/src/omni.ts are
+  translated from LeKiwi._body_to_wheel_raw, LeKiwi._wheel_raw_to_body,
+  _degps_to_raw and _raw_to_degps in lerobot/robots/lekiwi/lekiwi.py of
+  Hugging Face LeRobot 0.6.1 (commit 7e241bd), Copyright 2024 The HuggingFace
+  Inc. team, licensed under the Apache License, Version 2.0. Modified by
+  Faibotic: TypeScript port, wheel mounting angles and geometry taken from the
+  robot plugin, saturation scaling exposed as a separate function, explicit
+  3x3 inverse instead of numpy.linalg.inv. The file keeps the original
+  copyright line and states the changes.
+
+- Trigonometric functions in packages/kinematics/src/detmath.ts are ported
+  from fdlibm 5.3 (as distributed by netlib and FreeBSD), Copyright (C) 1993
+  Sun Microsystems, Inc. Permission to use, copy, modify, and distribute this
+  software is freely granted, provided that this notice is preserved. The
+  original notice is kept in the file header.
+
+- services/policy-bridge (Python, run by the user on a lab or cloud machine;
+  not part of the Platform web release) depends on, installed unmodified from
+  PyPI with pinned versions and hashes (services/policy-bridge/requirements.lock):
+  websockets 15.0.1, Copyright (c) Aymeric Augustin and contributors, BSD
+  3-Clause License; NumPy 2.2.6, Copyright (c) 2005-2024 NumPy Developers, BSD
+  3-Clause License (its wheels bundle further components listed in NumPy's
+  LICENSE.txt); Pillow 12.3.0, Copyright (c) 1997-2011 Secret Labs AB,
+  Copyright (c) 1995-2011 Fredrik Lundh and contributors, Copyright (c)
+  2010 Jeffrey 'Alex' Clark and contributors, MIT-CMU (HPND) License. Optional:
+  Hugging Face LeRobot 0.6.1 (Apache License, Version 2.0), installed
+  separately by the user for real policies.
+
+Third-party dependency notices are generated at release time from the
+dependency licenses and appended to this file.

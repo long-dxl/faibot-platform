@@ -1,0 +1,257 @@
+{
+  "lerobot": "0.6.1",
+  "cases": [
+    {
+      "register": "Homing_Offset",
+      "sign_bit": 11,
+      "value": -2047,
+      "encoded": 4095,
+      "bytes": [255, 15]
+    },
+    {
+      "register": "Homing_Offset",
+      "sign_bit": 11,
+      "value": -1023,
+      "encoded": 3071,
+      "bytes": [255, 11]
+    },
+    {
+      "register": "Homing_Offset",
+      "sign_bit": 11,
+      "value": -1000,
+      "encoded": 3048,
+      "bytes": [232, 11]
+    },
+    {
+      "register": "Homing_Offset",
+      "sign_bit": 11,
+      "value": -1,
+      "encoded": 2049,
+      "bytes": [1, 8]
+    },
+    {
+      "register": "Homing_Offset",
+      "sign_bit": 11,
+      "value": 0,
+      "encoded": 0,
+      "bytes": [0, 0]
+    },
+    {
+      "register": "Homing_Offset",
+      "sign_bit": 11,
+      "value": 1,
+      "encoded": 1,
+      "bytes": [1, 0]
+    },
+    {
+      "register": "Homing_Offset",
+      "sign_bit": 11,
+      "value": 1000,
+      "encoded": 1000,
+      "bytes": [232, 3]
+    },
+    {
+      "register": "Homing_Offset",
+      "sign_bit": 11,
+      "value": 1023,
+      "encoded": 1023,
+      "bytes": [255, 3]
+    },
+    {
+      "register": "Homing_Offset",
+      "sign_bit": 11,
+      "value": 2047,
+      "encoded": 2047,
+      "bytes": [255, 7]
+    },
+    {
+      "register": "Goal_Position",
+      "sign_bit": 15,
+      "value": -32767,
+      "encoded": 65535,
+      "bytes": [255, 255]
+    },
+    {
+      "register": "Goal_Position",
+      "sign_bit": 15,
+      "value": -16383,
+      "encoded": 49151,
+      "bytes": [255, 191]
+    },
+    {
+      "register": "Goal_Position",
+      "sign_bit": 15,
+      "value": -1000,
+      "encoded": 33768,
+      "bytes": [232, 131]
+    },
+    {
+      "register": "Goal_Position",
+      "sign_bit": 15,
+      "value": -1,
+      "encoded": 32769,
+      "bytes": [1, 128]
+    },
+    {
+      "register": "Goal_Position",
+      "sign_bit": 15,
+      "value": 0,
+      "encoded": 0,
+      "bytes": [0, 0]
+    },
+    {
+      "register": "Goal_Position",
+      "sign_bit": 15,
+      "value": 1,
+      "encoded": 1,
+      "bytes": [1, 0]
+    },
+    {
+      "register": "Goal_Position",
+      "sign_bit": 15,
+      "value": 1000,
+      "encoded": 1000,
+      "bytes": [232, 3]
+    },
+    {
+      "register": "Goal_Position",
+      "sign_bit": 15,
+      "value": 16383,
+      "encoded": 16383,
+      "bytes": [255, 63]
+    },
+    {
+      "register": "Goal_Position",
+      "sign_bit": 15,
+      "value": 32767,
+      "encoded": 32767,
+      "bytes": [255, 127]
+    },
+    {
+      "register": "Present_Position",
+      "sign_bit": 15,
+      "value": -32767,
+      "encoded": 65535,
+      "bytes": [255, 255]
+    },
+    {
+      "register": "Present_Position",
+      "sign_bit": 15,
+      "value": -16383,
+      "encoded": 49151,
+      "bytes": [255, 191]
+    },
+    {
+      "register": "Present_Position",
+      "sign_bit": 15,
+      "value": -1000,
+      "encoded": 33768,
+      "bytes": [232, 131]
+    },
+    {
+      "register": "Present_Position",
+      "sign_bit": 15,
+      "value": -1,
+      "encoded": 32769,
+      "bytes": [1, 128]
+    },
+    {
+      "register": "Present_Position",
+      "sign_bit": 15,
+      "value": 0,
+      "encoded": 0,
+      "bytes": [0, 0]
+    },
+    {
+      "register": "Present_Position",
+      "sign_bit": 15,
+      "value": 1,
+      "encoded": 1,
+      "bytes": [1, 0]
+    },
+    {
+      "register": "Present_Position",
+      "sign_bit": 15,
+      "value": 1000,
+      "encoded": 1000,
+      "bytes": [232, 3]
+    },
+    {
+      "register": "Present_Position",
+      "sign_bit": 15,
+      "value": 16383,
+      "encoded": 16383,
+      "bytes": [255, 63]
+    },
+    {
+      "register": "Present_Position",
+      "sign_bit": 15,
+      "value": 32767,
+      "encoded": 32767,
+      "bytes": [255, 127]
+    },
+    {
+      "register": "Present_Load",
+      "sign_bit": 10,
+      "value": -1023,
+      "encoded": 2047,
+      "bytes": [255, 7]
+    },
+    {
+      "register": "Present_Load",
+      "sign_bit": 10,
+      "value": -1000,
+      "encoded": 2024,
+      "bytes": [232, 7]
+    },
+    {
+      "register": "Present_Load",
+      "sign_bit": 10,
+      "value": -511,
+      "encoded": 1535,
+      "bytes": [255, 5]
+    },
+    {
+      "register": "Present_Load",
+      "sign_bit": 10,
+      "value": -1,
+      "encoded": 1025,
+      "bytes": [1, 4]
+    },
+    {
+      "register": "Present_Load",
+      "sign_bit": 10,
+      "value": 0,
+      "encoded": 0,
+      "bytes": [0, 0]
+    },
+    {
+      "register": "Present_Load",
+      "sign_bit": 10,
+      "value": 1,
+      "encoded": 1,
+      "bytes": [1, 0]
+    },
+    {
+      "register": "Present_Load",
+      "sign_bit": 10,
+      "value": 511,
+      "encoded": 511,
+      "bytes": [255, 1]
+    },
+    {
+      "register": "Present_Load",
+      "sign_bit": 10,
+      "value": 1000,
+      "encoded": 1000,
+      "bytes": [232, 3]
+    },
+    {
+      "register": "Present_Load",
+      "sign_bit": 10,
+      "value": 1023,
+      "encoded": 1023,
+      "bytes": [255, 3]
+    }
+  ]
+}

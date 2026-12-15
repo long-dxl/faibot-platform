@@ -1,0 +1,4 @@
+{
+  "$comment": "Hằng dùng chung cho policy-bridge: Studio (CSP) và services/policy-bridge (Python) cùng đọc file này. Đổi cổng thì sửa cả connect-src trong security-headers.json (test kiểm khớp).",
+  "localPort": 8765
+}

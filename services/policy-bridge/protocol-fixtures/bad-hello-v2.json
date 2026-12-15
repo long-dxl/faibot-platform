@@ -1,0 +1,6 @@
+{
+  "name": "bad-hello-v2",
+  "kind": "text",
+  "hex": "7b2274797065223a2268656c6c6f222c2276223a322c226b6579223a2278227d",
+  "reject": "version_mismatch"
+}

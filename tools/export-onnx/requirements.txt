@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Cài thêm vào môi trường đã có lerobot==0.6.1 (job train C15 và máy chạy test). Bản ghim, không nới.
+# onnx: Apache-2.0. onnxruntime: MIT.
+onnx==1.23.2
+onnxruntime==1.32.0

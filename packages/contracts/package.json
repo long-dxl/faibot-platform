@@ -1,0 +1,12 @@
+{
+  "name": "@faibotic/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Kiểu và hằng của các hợp đồng giao diện giữa các gói. Không có logic.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

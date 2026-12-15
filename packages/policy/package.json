@@ -1,0 +1,20 @@
+{
+  "name": "@faibotic/policy",
+  "version": "0.0.0",
+  "private": true,
+  "description": "PolicyRuntime (C11): policy giả cho e2e và lõi chạy ACT ONNX bằng ONNX Runtime Web.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/policy-contract.ts",
+    "./hub-model": "./src/hub-model.ts",
+    "./link": "./src/link/index.ts",
+    "./policy.worker": "./src/worker/policy.worker.ts"
+  },
+  "dependencies": {
+    "@faibotic/contracts": "workspace:*",
+    "onnxruntime-web": "1.31.1"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@faibotic/spike-onnx",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Bài thử: ACT xuất ONNX chạy bằng ONNX Runtime Web (WebGPU, wasm) trong worker.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "dependencies": {
+    "onnxruntime-web": "1.31.1"
+  },
+  "scripts": {
+    "build": "vite build --config spike.vite.config.ts",
+    "preview": "vite preview --config spike.vite.config.ts"
+  }
+}

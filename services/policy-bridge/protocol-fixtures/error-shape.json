@@ -1,0 +1,12 @@
+{
+  "name": "error-shape",
+  "kind": "text",
+  "hex": "7b2274797065223a226572726f72222c2276223a312c22736571223a392c22636f6465223a22706f6c6963792e73686170655f6d69736d61746368222c226d657373616765223a2273746174652073616920636869e1bb8175227d",
+  "value": {
+    "type": "error",
+    "v": 1,
+    "seq": 9,
+    "code": "policy.shape_mismatch",
+    "message": "state sai chiều"
+  }
+}

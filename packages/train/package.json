@@ -1,0 +1,17 @@
+{
+  "name": "@faibotic/train",
+  "version": "0.0.0",
+  "private": true,
+  "description": "TrainService: t\u1ea1o v\u00e0 theo d\u00f5i job train tr\u00ean HF Jobs.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "dependencies": {
+    "@faibotic/contracts": "workspace:*",
+    "@faibotic/hub": "workspace:*"
+  }
+}

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# Cấu hình ruff và pytest cho kịch bản job train. Không phải gói cài đặt: chạy bằng Python của môi trường
+# đã có lerobot==0.6.1 (biến COMPAT_PYTHON), qua tools/train-job/run.sh.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["job"]
+addopts = "-ra --strict-markers -p no:cacheprovider"
+markers = ["slow: train thật trên CPU (T4.1), vài phút"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+# probe/: bản đã chạy thật trên HF (WP-011), giữ nguyên từng byte.
+extend-exclude = ["probe"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ANN", "PT", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]

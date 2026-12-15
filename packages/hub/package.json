@@ -1,0 +1,17 @@
+{
+  "name": "@faibotic/hub",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Đăng nhập Hugging Face (OAuth PKCE, token fine-grained của tổ chức), upload làm lại được, tải file.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "dependencies": {
+    "@faibotic/contracts": "workspace:*",
+    "@huggingface/hub": "2.17.11"
+  }
+}

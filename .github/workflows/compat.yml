@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: Apache-2.0
+# Đối chiếu với LeRobot 0.6.1 (Python). Không chặn PR khác; chặn bản phát hành (release.yml gọi lại).
+# Chạy khi PR hoặc main đổi các đường dẫn bên dưới, mỗi tuần một lần, chạy tay, và khi phát hành.
+# Không dùng secret, nên PR từ fork chạy được với token chỉ đọc.
+name: compat
+
+on:
+  schedule:
+    - cron: '17 19 * * 0' # 02:17 thứ Hai giờ Việt Nam: bắt thay đổi của dependency Python bắc cầu
+  push:
+    branches: [main]
+    paths:
+      - 'packages/lerobot-compat/**'
+      - 'packages/feetech/**'
+      - 'packages/hal/**'
+      - 'packages/sim/**'
+      - 'tools/compat/**'
+      - 'python/**'
+      - 'tools/train-job/**'
+      - '.github/workflows/compat.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'packages/lerobot-compat/**'
+      - 'packages/feetech/**'
+      - 'packages/hal/**'
+      - 'packages/sim/**'
+      - 'tools/compat/**'
+      - 'python/**'
+      - 'tools/train-job/**'
+      - '.github/workflows/compat.yml'
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  # Bản CPU khớp torchcodec 0.11.1 và ràng buộc của lerobot 0.6.1 (torch <2.12, torchvision <0.27).
+  TORCH_VERSION: 2.11.0
+  TORCHVISION_VERSION: 0.26.0
+
+concurrency:
+  group: compat-${{ github.workflow_ref }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: 0.13.9
+          checksum: a7fbaff2b9a271d85c1bdb540941090fd1ce011797b4abeb48e4dcd39c2471d5
+          enable-cache: true
+          cache-dependency-glob: tools/compat/pyproject.toml
+      - run: pnpm install --frozen-lockfile
+      - name: FFmpeg của hệ điều hành (torchcodec cần; giống máy ảo test, Ubuntu 24.04 apt 6.1.1)
+        run: sudo apt-get update -y && sudo apt-get install -y --no-install-recommends ffmpeg && ffmpeg -version | head -1
+      - name: Cài lerobot==0.6.1 (torch CPU) và nhóm dev (pytest, ruff)
+        if: hashFiles('tools/compat/pyproject.toml') != ''
+        # Mỗi lệnh chỉ một chỉ mục, không trộn: torch và torchvision bản CPU lấy từ chỉ mục PyTorch, ghim đúng
+        # phiên bản, không kéo dependency; mọi gói còn lại (kể cả dependency của torch) chỉ lấy từ PyPI.
+        # lerobot và extra của nó chỉ khai ở tools/compat/pyproject.toml (một nguồn).
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python --no-deps \
+            --index-url https://download.pytorch.org/whl/cpu \
+            "torch==${TORCH_VERSION}+cpu" "torchvision==${TORCHVISION_VERSION}+cpu"
+          uv pip install --python .venv/bin/python \
+            --index-url https://pypi.org/simple \
+            -e tools/compat torchcodec==0.11.1 av==15.1.0 \
+            --group tools/compat/pyproject.toml:dev
+          .venv/bin/python -c "import torch, torchvision; print(torch.__version__, torchvision.__version__)"
+      - name: pytest + ruff
+        if: hashFiles('tools/compat/pyproject.toml') != ''
+        env:
+          COMPAT_PYTHON: ${{ github.workspace }}/.venv/bin/python
+        run: pnpm compat
+      - name: bus Feetech (T1.1 fixture, T1.3 LeRobot ↔ bus ảo qua pty)
+        # Chạy cả khi bước trên lỗi để thấy đủ kết quả của hai phần.
+        if: ${{ !cancelled() && hashFiles('tools/compat/pyproject.toml') != '' && hashFiles('tools/compat/bus/run.sh') != '' }}
+        env:
+          COMPAT_PYTHON: ${{ github.workspace }}/.venv/bin/python
+        run: sh tools/compat/bus/run.sh
+      - name: Kịch bản job train (T4.1 ACT 200 bước CPU, T4.3)
+        if: ${{ !cancelled() && hashFiles('tools/compat/pyproject.toml') != '' }}
+        env:
+          COMPAT_PYTHON: ${{ github.workspace }}/.venv/bin/python
+        run: sh tools/train-job/run.sh
+      - name: Chưa có tools/compat
+        if: hashFiles('tools/compat/pyproject.toml') == ''
+        run: echo "tools/compat chưa có pyproject.toml (gói việc đối chiếu chưa xong), bỏ qua."

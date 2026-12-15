@@ -1,0 +1,152 @@
+{
+  "$comment": "Ngân sách tải của Studio. initial: mọi tài sản trừ các nhóm worker tải lười, đo gzip. workers: mỗi nhóm khớp theo tên file, đo gzip cho .js và brotli cho .wasm (host phải bật brotli cho .wasm). Số của worker là ước lượng ban đầu, đo lại ở WP-503/GĐ3; ORT wasm bản WebGPU đo 4,3 MB brotli ở bài thử COOP/COEP. twin: chunk cảnh 3D (three), chỉ nạp bằng import() ở màn Teleop, đo 165.440 B gzip 21/11 (khi còn chứa three); twin-three: three và three/examples (OrbitControls, GLTFLoader) gom vào một chunk tên cố định dùng chung cảnh SO-101 và cảnh Faibot M1 (apps/studio/src/build/chunks.ts) để không rơi vào initial dưới tên tự sinh (ví dụ GLTFLoader-*.js), tải lười, đúng một file, trần 256 KB gzip; mọi nhóm trong workers đều tải lười nên index.html không được tham chiếu (preload) file của nhóm nào. forbidStatic: gói không được nằm trong đồ thị import tĩnh từ file vào (tooling/import-graph.mjs). hub-lib: chunk @huggingface/hub (đường commitIter, đo 37.863 B gzip 21/11), tải lười; Studio đặt tên chunk hub-lib qua manualChunks. ort-wasm: đúng một file wasm của ORT (bản WebGPU), trần 5 MB brotli. Phần tải ban đầu không chứa @faibotic/{runtime,hal,feetech,transport}. recorder.worker (apps/studio/src/recorder/recorder.worker.ts, WP-308a): chỉ ghi dataset qua lerobot-compat, nối control.worker và camera.worker bằng MessagePort; không kéo runtime, driver, sim, policy, three, hub, ORT. so101-glb, m1-glb: lưới 3D (.glb) của twin, chỉ nạp bằng import ?url trong chunk cảnh nên tải lười, đo brotli; so101.glb 199.928 B thô, m1.glb theo robot v0.5 (commit b690e93, tay AM-ARM200 6+1) 3.672.724 B thô, 1.160.866 B brotli mức 11 (1.133,7 KB, đo 25/11; v0.4.5 1.476.988 B thô, 465.127 B brotli): v0.5 thay cả hai tay bằng lưới AM-ARM200 từ URDF upstream (khâu J1-J4, thân servo STS3095/STS3215, servo yaw cổ tay mới, kẹp gốc J7), tay phải là bản gương riêng, nên GLB to gấp 2,5 lần; core chép nguyên byte theo sha256 của manifest robot nên không nén lại lưới được; trần 1.200.000 B brotli bằng đúng trần max_bytes_glb_brotli trong manifest của repo robot (chừa ~3,3%), nâng từ 480 KB ở lần đồng bộ v0.5 vì GLB do robot quyết, core chỉ giữ trần bằng trần của robot để GLB vượt trần robot thì build đỏ; đổi lại khi m1-sync đổi GLB. m1-lite-glb: lưới Faibot M1 v0.5 bản gọn cấu hình P-L (packages/sim/assets/m1-lite/m1-lite.glb, tooling/m1lite-sync.mjs, commit robot f8720f4) 1.428.828 B thô, 508.464 B brotli mức 11 (đo 23/11), trần 540 KB brotli (chừa ~8%); đứng trước m1-glb vì luật khớp đầu tiên thắng và tên m1-lite-* cũng khớp mẫu m1-*; twin Studio chưa nạp file này. m1-scene: chunk cảnh Faibot M1 (apps/studio/src/twin/m1/m1-scene.ts), chỉ nạp bằng import() khi chọn M1, không gồm three (Rolldown tách three dùng chung với twin-scene khi cả hai được nạp lười), đo 3,1 KB gzip 22/11, trần 32 KB. ort-js: chunk JS của onnxruntime-web (tên bắt đầu bằng `ort.`), tải lười trong policy.worker, trần 64 KB gzip và đúng một file để thấy ngay khi lọt bản ORT thứ hai (đo 38,9 KB gzip 21/11).",
+  "initial": {
+    "maxGzipBytes": 2097152
+  },
+  "workers": [
+    {
+      "name": "twin",
+      "match": "twin-scene-[^/]*\\.js$",
+      "maxGzipBytes": 262144
+    },
+    {
+      "name": "twin-three",
+      "match": "twin-three-[^/]*\\.js$",
+      "maxGzipBytes": 262144,
+      "maxFiles": 1
+    },
+    {
+      "name": "m1-scene",
+      "match": "m1-scene-[^/]*\\.js$",
+      "maxGzipBytes": 32768,
+      "maxFiles": 1
+    },
+    {
+      "name": "so101-glb",
+      "match": "(?:^|/)so101-[^/]*\\.glb$",
+      "maxBrotliBytes": 262144,
+      "maxFiles": 1
+    },
+    {
+      "name": "m1-lite-glb",
+      "match": "(?:^|/)m1-lite-[^/]*\\.glb$",
+      "maxBrotliBytes": 552960,
+      "maxFiles": 1
+    },
+    {
+      "name": "m1-glb",
+      "match": "(?:^|/)m1-[^/]*\\.glb$",
+      "maxBrotliBytes": 1200000,
+      "maxFiles": 1
+    },
+    {
+      "name": "hub-lib",
+      "match": "hub-lib-[^/]*\\.js$",
+      "maxGzipBytes": 65536
+    },
+    {
+      "name": "control.worker",
+      "match": "control\\.worker-[^/]*\\.js$",
+      "maxGzipBytes": 262144
+    },
+    {
+      "name": "recorder.worker",
+      "match": "recorder\\.worker-[^/]*\\.js$",
+      "maxGzipBytes": 1572864
+    },
+    {
+      "name": "ort-js",
+      "match": "(?:^|/)ort\\.[^/]*\\.js$",
+      "maxGzipBytes": 65536,
+      "maxFiles": 1
+    },
+    {
+      "name": "policy.worker",
+      "match": "policy\\.worker-[^/]*\\.js$",
+      "maxGzipBytes": 524288
+    },
+    {
+      "name": "ort-wasm",
+      "match": "ort-wasm[^/]*\\.wasm$",
+      "maxBrotliBytes": 5242880,
+      "maxFiles": 1
+    },
+    {
+      "name": "parquet-wasm",
+      "match": "parquet[^/]*\\.wasm$",
+      "maxBrotliBytes": 3145728
+    },
+    {
+      "name": "other-wasm",
+      "match": "\\.wasm$",
+      "maxBrotliBytes": 1048576
+    }
+  ],
+  "forbidStatic": [
+    {
+      "name": "studio initial",
+      "entry": "apps/studio/index.html",
+      "packages": [
+        "three",
+        "@uwdata/flechette",
+        "parquet-wasm",
+        "mediabunny",
+        "@huggingface/hub",
+        "onnxruntime-web",
+        "onnxruntime-common",
+        "@faibotic/runtime",
+        "@faibotic/hal",
+        "@faibotic/feetech",
+        "@faibotic/transport"
+      ]
+    },
+    {
+      "name": "control.worker",
+      "entry": "apps/studio/src/runtime/control.worker.ts",
+      "packages": [
+        "three",
+        "@uwdata/flechette",
+        "parquet-wasm",
+        "mediabunny",
+        "@huggingface/hub",
+        "onnxruntime-web",
+        "onnxruntime-common"
+      ]
+    },
+    {
+      "name": "recorder.worker",
+      "entry": "apps/studio/src/recorder/recorder.worker.ts",
+      "packages": [
+        "three",
+        "@huggingface/hub",
+        "onnxruntime-web",
+        "onnxruntime-common",
+        "@faibotic/runtime",
+        "@faibotic/hal",
+        "@faibotic/feetech",
+        "@faibotic/transport",
+        "@faibotic/sim",
+        "@faibotic/policy",
+        "@faibotic/train"
+      ]
+    },
+    {
+      "name": "policy/hub-model",
+      "entry": "packages/policy/src/hub-model.ts",
+      "packages": [
+        "onnxruntime-web",
+        "onnxruntime-common",
+        "three",
+        "@faibotic/runtime",
+        "@faibotic/hal",
+        "@faibotic/feetech",
+        "@faibotic/transport"
+      ]
+    },
+    {
+      "name": "policy/link",
+      "entry": "packages/policy/src/link/index.ts",
+      "packages": ["onnxruntime-web", "onnxruntime-common", "three", "@huggingface/hub"]
+    }
+  ]
+}

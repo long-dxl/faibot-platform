@@ -1,0 +1,115 @@
+{
+  "format": "faibot-m1-lite-servos/1",
+  "name": "single",
+  "hardwareVerified": false,
+  "note": "Cấu hình mặc định (servo đơn, đã chốt). Bus, ID, model CHƯA XÁC MINH trên phần cứng. Tay AM-ARM200 nguyên (STS3095 ở pan, vai, khuỷu; STS3215 còn lại), bus và ID theo AlohaMini (câu R-3): bus left là tay trái, bánh 8-10, lift 11; bus right là tay phải. ID 5 để trống vì là wrist_yaw của AlohaMini, khoá cơ khí ở bản 5+1. Model bánh chờ câu R-2.",
+  "buses": ["left", "right"],
+  "arm": {
+    "arm_left_shoulder_pan": {
+      "a": {
+        "bus": "left",
+        "id": 1,
+        "model": "sts3095"
+      }
+    },
+    "arm_left_shoulder_lift": {
+      "a": {
+        "bus": "left",
+        "id": 2,
+        "model": "sts3095"
+      }
+    },
+    "arm_left_elbow_flex": {
+      "a": {
+        "bus": "left",
+        "id": 3,
+        "model": "sts3095"
+      }
+    },
+    "arm_left_wrist_flex": {
+      "a": {
+        "bus": "left",
+        "id": 4,
+        "model": "sts3215"
+      }
+    },
+    "arm_left_wrist_roll": {
+      "a": {
+        "bus": "left",
+        "id": 6,
+        "model": "sts3215"
+      }
+    },
+    "arm_left_gripper": {
+      "a": {
+        "bus": "left",
+        "id": 7,
+        "model": "sts3215"
+      }
+    },
+    "arm_right_shoulder_pan": {
+      "a": {
+        "bus": "right",
+        "id": 1,
+        "model": "sts3095"
+      }
+    },
+    "arm_right_shoulder_lift": {
+      "a": {
+        "bus": "right",
+        "id": 2,
+        "model": "sts3095"
+      }
+    },
+    "arm_right_elbow_flex": {
+      "a": {
+        "bus": "right",
+        "id": 3,
+        "model": "sts3095"
+      }
+    },
+    "arm_right_wrist_flex": {
+      "a": {
+        "bus": "right",
+        "id": 4,
+        "model": "sts3215"
+      }
+    },
+    "arm_right_wrist_roll": {
+      "a": {
+        "bus": "right",
+        "id": 6,
+        "model": "sts3215"
+      }
+    },
+    "arm_right_gripper": {
+      "a": {
+        "bus": "right",
+        "id": 7,
+        "model": "sts3215"
+      }
+    }
+  },
+  "wheels": {
+    "base_left_wheel": {
+      "bus": "left",
+      "id": 8,
+      "model": "sts3215"
+    },
+    "base_back_wheel": {
+      "bus": "left",
+      "id": 9,
+      "model": "sts3215"
+    },
+    "base_right_wheel": {
+      "bus": "left",
+      "id": 10,
+      "model": "sts3215"
+    }
+  },
+  "lift": {
+    "bus": "left",
+    "id": 11,
+    "model": "sts3095"
+  }
+}

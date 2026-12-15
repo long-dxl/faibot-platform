@@ -1,0 +1,23 @@
+{
+  "faultDetectMs": 200,
+  "faultStopMs": 200,
+  "faultHoldMs": 3000,
+  "estopMs": 400,
+  "baseWatchdogMs": 250,
+  "holdToleranceSteps": 8,
+  "injectPhases": [0.05, 0.5, 0.95],
+  "tickMs": 33.333333333333336,
+  "realClockSamples": 20,
+  "realClockWarnP95Ms": 400,
+  "cameraStaleTicks": 3,
+  "memGrowthMax": 0.1,
+  "soakMinutes": 120,
+  "soakWarmupMinutes": 10,
+  "soakSampleSeconds": 60,
+  "missRateMax": 0.01,
+  "missTrendMaxPp": 0.5,
+  "simSeeds": 20,
+  "simPassMin": 18,
+  "fuzzRuns": 10000,
+  "fuzzSeed": 20261124
+}

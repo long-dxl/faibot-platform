@@ -1,0 +1,388 @@
+{
+  "format": "faibotic-compat/calibration@1",
+  "lerobot_version": "0.6.1",
+  "producer": "lerobot",
+  "bus": "feetech",
+  "motors": {
+    "shoulder_pan": {
+      "id": 1,
+      "model": "sts3215"
+    },
+    "shoulder_lift": {
+      "id": 2,
+      "model": "sts3215"
+    },
+    "elbow_flex": {
+      "id": 3,
+      "model": "sts3215"
+    },
+    "wrist_flex": {
+      "id": 4,
+      "model": "sts3215"
+    },
+    "wrist_roll": {
+      "id": 5,
+      "model": "sts3215"
+    },
+    "gripper": {
+      "id": 6,
+      "model": "sts3215"
+    }
+  },
+  "cases": [
+    {
+      "text": "{\n    \"shoulder_pan\": {\n        \"id\": 1,\n        \"drive_mode\": 0,\n        \"homing_offset\": -1470,\n        \"range_min\": 757,\n        \"range_max\": 3292\n    },\n    \"shoulder_lift\": {\n        \"id\": 2,\n        \"drive_mode\": 0,\n        \"homing_offset\": 1025,\n        \"range_min\": 815,\n        \"range_max\": 3195\n    },\n    \"elbow_flex\": {\n        \"id\": 3,\n        \"drive_mode\": 0,\n        \"homing_offset\": -15,\n        \"range_min\": 901,\n        \"range_max\": 3070\n    },\n    \"wrist_flex\": {\n        \"id\": 4,\n        \"drive_mode\": 0,\n        \"homing_offset\": 588,\n        \"range_min\": 865,\n        \"range_max\": 3175\n    },\n    \"wrist_roll\": {\n        \"id\": 5,\n        \"drive_mode\": 0,\n        \"homing_offset\": -1906,\n        \"range_min\": 120,\n        \"range_max\": 3990\n    },\n    \"gripper\": {\n        \"id\": 6,\n        \"drive_mode\": 0,\n        \"homing_offset\": 1001,\n        \"range_min\": 1987,\n        \"range_max\": 3401\n    }\n}",
+      "calibration": {
+        "shoulder_pan": {
+          "id": 1,
+          "drive_mode": 0,
+          "homing_offset": -1470,
+          "range_min": 757,
+          "range_max": 3292
+        },
+        "shoulder_lift": {
+          "id": 2,
+          "drive_mode": 0,
+          "homing_offset": 1025,
+          "range_min": 815,
+          "range_max": 3195
+        },
+        "elbow_flex": {
+          "id": 3,
+          "drive_mode": 0,
+          "homing_offset": -15,
+          "range_min": 901,
+          "range_max": 3070
+        },
+        "wrist_flex": {
+          "id": 4,
+          "drive_mode": 0,
+          "homing_offset": 588,
+          "range_min": 865,
+          "range_max": 3175
+        },
+        "wrist_roll": {
+          "id": 5,
+          "drive_mode": 0,
+          "homing_offset": -1906,
+          "range_min": 120,
+          "range_max": 3990
+        },
+        "gripper": {
+          "id": 6,
+          "drive_mode": 0,
+          "homing_offset": 1001,
+          "range_min": 1987,
+          "range_max": 3401
+        }
+      },
+      "writes": [
+        {
+          "motor": "shoulder_pan",
+          "id": 1,
+          "data_name": "Homing_Offset",
+          "address": 31,
+          "length": 2,
+          "value": 3518,
+          "bytes": [190, 13]
+        },
+        {
+          "motor": "shoulder_pan",
+          "id": 1,
+          "data_name": "Min_Position_Limit",
+          "address": 9,
+          "length": 2,
+          "value": 757,
+          "bytes": [245, 2]
+        },
+        {
+          "motor": "shoulder_pan",
+          "id": 1,
+          "data_name": "Max_Position_Limit",
+          "address": 11,
+          "length": 2,
+          "value": 3292,
+          "bytes": [220, 12]
+        },
+        {
+          "motor": "shoulder_lift",
+          "id": 2,
+          "data_name": "Homing_Offset",
+          "address": 31,
+          "length": 2,
+          "value": 1025,
+          "bytes": [1, 4]
+        },
+        {
+          "motor": "shoulder_lift",
+          "id": 2,
+          "data_name": "Min_Position_Limit",
+          "address": 9,
+          "length": 2,
+          "value": 815,
+          "bytes": [47, 3]
+        },
+        {
+          "motor": "shoulder_lift",
+          "id": 2,
+          "data_name": "Max_Position_Limit",
+          "address": 11,
+          "length": 2,
+          "value": 3195,
+          "bytes": [123, 12]
+        },
+        {
+          "motor": "elbow_flex",
+          "id": 3,
+          "data_name": "Homing_Offset",
+          "address": 31,
+          "length": 2,
+          "value": 2063,
+          "bytes": [15, 8]
+        },
+        {
+          "motor": "elbow_flex",
+          "id": 3,
+          "data_name": "Min_Position_Limit",
+          "address": 9,
+          "length": 2,
+          "value": 901,
+          "bytes": [133, 3]
+        },
+        {
+          "motor": "elbow_flex",
+          "id": 3,
+          "data_name": "Max_Position_Limit",
+          "address": 11,
+          "length": 2,
+          "value": 3070,
+          "bytes": [254, 11]
+        },
+        {
+          "motor": "wrist_flex",
+          "id": 4,
+          "data_name": "Homing_Offset",
+          "address": 31,
+          "length": 2,
+          "value": 588,
+          "bytes": [76, 2]
+        },
+        {
+          "motor": "wrist_flex",
+          "id": 4,
+          "data_name": "Min_Position_Limit",
+          "address": 9,
+          "length": 2,
+          "value": 865,
+          "bytes": [97, 3]
+        },
+        {
+          "motor": "wrist_flex",
+          "id": 4,
+          "data_name": "Max_Position_Limit",
+          "address": 11,
+          "length": 2,
+          "value": 3175,
+          "bytes": [103, 12]
+        },
+        {
+          "motor": "wrist_roll",
+          "id": 5,
+          "data_name": "Homing_Offset",
+          "address": 31,
+          "length": 2,
+          "value": 3954,
+          "bytes": [114, 15]
+        },
+        {
+          "motor": "wrist_roll",
+          "id": 5,
+          "data_name": "Min_Position_Limit",
+          "address": 9,
+          "length": 2,
+          "value": 120,
+          "bytes": [120, 0]
+        },
+        {
+          "motor": "wrist_roll",
+          "id": 5,
+          "data_name": "Max_Position_Limit",
+          "address": 11,
+          "length": 2,
+          "value": 3990,
+          "bytes": [150, 15]
+        },
+        {
+          "motor": "gripper",
+          "id": 6,
+          "data_name": "Homing_Offset",
+          "address": 31,
+          "length": 2,
+          "value": 1001,
+          "bytes": [233, 3]
+        },
+        {
+          "motor": "gripper",
+          "id": 6,
+          "data_name": "Min_Position_Limit",
+          "address": 9,
+          "length": 2,
+          "value": 1987,
+          "bytes": [195, 7]
+        },
+        {
+          "motor": "gripper",
+          "id": 6,
+          "data_name": "Max_Position_Limit",
+          "address": 11,
+          "length": 2,
+          "value": 3401,
+          "bytes": [73, 13]
+        }
+      ]
+    },
+    {
+      "text": "{\n    \"gripper\": {\n        \"id\": 6,\n        \"drive_mode\": 1,\n        \"homing_offset\": -2047,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    },\n    \"shoulder_pan\": {\n        \"id\": 1,\n        \"drive_mode\": 1,\n        \"homing_offset\": 2047,\n        \"range_min\": 1,\n        \"range_max\": 4094\n    },\n    \"wrist_roll\": {\n        \"id\": 5,\n        \"drive_mode\": 0,\n        \"homing_offset\": 0,\n        \"range_min\": 2047,\n        \"range_max\": 2048\n    },\n    \"elbow_flex\": {\n        \"id\": 3,\n        \"drive_mode\": 0,\n        \"homing_offset\": -1,\n        \"range_min\": 255,\n        \"range_max\": 256\n    }\n}",
+      "calibration": {
+        "gripper": {
+          "id": 6,
+          "drive_mode": 1,
+          "homing_offset": -2047,
+          "range_min": 0,
+          "range_max": 4095
+        },
+        "shoulder_pan": {
+          "id": 1,
+          "drive_mode": 1,
+          "homing_offset": 2047,
+          "range_min": 1,
+          "range_max": 4094
+        },
+        "wrist_roll": {
+          "id": 5,
+          "drive_mode": 0,
+          "homing_offset": 0,
+          "range_min": 2047,
+          "range_max": 2048
+        },
+        "elbow_flex": {
+          "id": 3,
+          "drive_mode": 0,
+          "homing_offset": -1,
+          "range_min": 255,
+          "range_max": 256
+        }
+      },
+      "writes": [
+        {
+          "motor": "gripper",
+          "id": 6,
+          "data_name": "Homing_Offset",
+          "address": 31,
+          "length": 2,
+          "value": 4095,
+          "bytes": [255, 15]
+        },
+        {
+          "motor": "gripper",
+          "id": 6,
+          "data_name": "Min_Position_Limit",
+          "address": 9,
+          "length": 2,
+          "value": 0,
+          "bytes": [0, 0]
+        },
+        {
+          "motor": "gripper",
+          "id": 6,
+          "data_name": "Max_Position_Limit",
+          "address": 11,
+          "length": 2,
+          "value": 4095,
+          "bytes": [255, 15]
+        },
+        {
+          "motor": "shoulder_pan",
+          "id": 1,
+          "data_name": "Homing_Offset",
+          "address": 31,
+          "length": 2,
+          "value": 2047,
+          "bytes": [255, 7]
+        },
+        {
+          "motor": "shoulder_pan",
+          "id": 1,
+          "data_name": "Min_Position_Limit",
+          "address": 9,
+          "length": 2,
+          "value": 1,
+          "bytes": [1, 0]
+        },
+        {
+          "motor": "shoulder_pan",
+          "id": 1,
+          "data_name": "Max_Position_Limit",
+          "address": 11,
+          "length": 2,
+          "value": 4094,
+          "bytes": [254, 15]
+        },
+        {
+          "motor": "wrist_roll",
+          "id": 5,
+          "data_name": "Homing_Offset",
+          "address": 31,
+          "length": 2,
+          "value": 0,
+          "bytes": [0, 0]
+        },
+        {
+          "motor": "wrist_roll",
+          "id": 5,
+          "data_name": "Min_Position_Limit",
+          "address": 9,
+          "length": 2,
+          "value": 2047,
+          "bytes": [255, 7]
+        },
+        {
+          "motor": "wrist_roll",
+          "id": 5,
+          "data_name": "Max_Position_Limit",
+          "address": 11,
+          "length": 2,
+          "value": 2048,
+          "bytes": [0, 8]
+        },
+        {
+          "motor": "elbow_flex",
+          "id": 3,
+          "data_name": "Homing_Offset",
+          "address": 31,
+          "length": 2,
+          "value": 2049,
+          "bytes": [1, 8]
+        },
+        {
+          "motor": "elbow_flex",
+          "id": 3,
+          "data_name": "Min_Position_Limit",
+          "address": 9,
+          "length": 2,
+          "value": 255,
+          "bytes": [255, 0]
+        },
+        {
+          "motor": "elbow_flex",
+          "id": 3,
+          "data_name": "Max_Position_Limit",
+          "address": 11,
+          "length": 2,
+          "value": 256,
+          "bytes": [0, 1]
+        }
+      ]
+    }
+  ]
+}

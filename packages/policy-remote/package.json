@@ -1,0 +1,19 @@
+{
+  "name": "@faibotic/policy-remote",
+  "version": "0.0.0",
+  "private": true,
+  "description": "RemotePolicyRuntime: client WebSocket của policy-bridge.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/fake-bridge.ts"
+  },
+  "dependencies": {
+    "@faibotic/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@faibotic/runtime": "workspace:*"
+  }
+}

@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+# Dùng toàn bộ luật mặc định của gitleaks, thêm luật cho token Hugging Face và khoá bridge.
+title = "faibotic-core"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "huggingface-token"
+description = "Hugging Face access token"
+regex = '''\bhf_[A-Za-z]{34}\b'''
+keywords = ["hf_"]
+
+[[rules]]
+id = "policy-bridge-shared-key"
+description = "Khoá chia sẻ của policy-bridge ghi thẳng vào file"
+regex = '''(?i)bridge[_-]?(shared[_-]?)?key\s*[:=]\s*['"]?[A-Za-z0-9+/_-]{24,}'''
+keywords = ["bridge"]
+
+# Báo nhầm: thuộc tính `aria-keyshortcuts` có chữ "key" nên luật generic-api-key coi giá trị
+# (tổ hợp phím như "Shift+Escape") là khoá API. Chỉ bỏ qua khi giá trị gồm toàn tên phím chuẩn
+# nối bằng "+" hoặc dấu cách; chuỗi ngẫu nhiên trong thuộc tính này vẫn bị bắt.
+[[allowlists]]
+description = "aria-keyshortcuts chỉ chứa tên phím"
+targetRules = ["generic-api-key"]
+regexTarget = "match"
+regexes = [
+  '''^aria-keyshortcuts=["'](?:Shift|Control|Alt|Meta|Escape|Enter|Space|Tab|Delete|Backspace|Home|End|PageUp|PageDown|ArrowUp|ArrowDown|ArrowLeft|ArrowRight|F[1-9]|F1[0-2]|[A-Za-z0-9])(?:[+ ](?:Shift|Control|Alt|Meta|Escape|Enter|Space|Tab|Delete|Backspace|Home|End|PageUp|PageDown|ArrowUp|ArrowDown|ArrowLeft|ArrowRight|F[1-9]|F1[0-2]|[A-Za-z0-9]))*["']$''',
+]
+
+# Báo nhầm: khoá thông điệp i18n (`messageKey: 'calibrate.so101.prepare'`) có chữ "key" nên luật
+# generic-api-key coi giá trị là khoá API. Chỉ bỏ qua khi giá trị là tên khoá dạng chữ thường,
+# số và dấu chấm/gạch, có ít nhất một dấu chấm; chuỗi ngẫu nhiên vẫn bị bắt.
+[[allowlists]]
+description = "messageKey i18n dạng a.b.c"
+targetRules = ["generic-api-key"]
+regexTarget = "match"
+regexes = [
+  '''^messageKey["']?\s*[:=]\s*["'][a-z][a-z0-9_-]*(?:\.[a-z0-9_-]+)+["']$''',
+]

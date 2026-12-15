@@ -1,0 +1,10 @@
+{
+  "name": "hello-key",
+  "kind": "text",
+  "hex": "7b2274797065223a2268656c6c6f222c2276223a312c226b6579223a226b686fc3a12d636869612d73e1babb2d64c3a0692dc491e1bba72d32342d6bc3bd2d74e1bbb1227d",
+  "value": {
+    "type": "hello",
+    "v": 1,
+    "key": "khoá-chia-sẻ-dài-đủ-24-ký-tự"
+  }
+}

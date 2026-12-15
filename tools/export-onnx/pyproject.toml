@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# Công cụ xuất ACT ra ONNX (WP-502). Không tạo venv riêng: chạy bằng Python đã cài lerobot==0.6.1
+# (biến COMPAT_PYTHON) cộng requirements.txt.
+[project]
+name = "faibotic-export-onnx"
+version = "0.0.0"
+description = "Xuất policy ACT của LeRobot 0.6.1 ra ONNX fp32 kèm chuẩn hoá, tự kiểm sai lệch"
+license = "Apache-2.0"
+requires-python = "==3.12.*"
+dependencies = ["lerobot[training]==0.6.1", "onnx==1.23.2", "onnxruntime==1.32.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers -p no:cacheprovider"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["tiny"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ANN", "PT", "SIM", "RUF"]
+# Đối tượng của LeRobot (policy, pipeline, processor step) không có kiểu công khai.
+ignore = ["ANN401"]

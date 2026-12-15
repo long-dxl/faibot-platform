@@ -1,0 +1,11 @@
+# Văn bản Markdown giữ nguyên định dạng tay
+*.md
+pnpm-lock.yaml
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.worktrees/
+.venv/
+**/.venv/**

@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# Bộ đối chiếu với LeRobot 0.6.1. Không tạo venv riêng: chạy bằng Python của môi trường đã cài
+# lerobot==0.6.1 (biến COMPAT_PYTHON). CI cài môi trường này bằng uv.
+[project]
+name = "faibotic-compat"
+version = "0.0.0"
+description = "Test đối chiếu thư viện TypeScript của Faibotic với LeRobot 0.6.1"
+license = "Apache-2.0"
+requires-python = "==3.12.*"
+# Extra `dataset`, `training`: đối chiếu dataset v3 và kịch bản job train (T4.1). CI cài đúng danh sách này.
+dependencies = ["lerobot[feetech,dataset,training]==0.6.1"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["faibotic_compat"]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers -p no:cacheprovider"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ANN", "PT", "SIM", "RUF"]

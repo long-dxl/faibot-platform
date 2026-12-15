@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: Apache-2.0
+# e2e Studio trên Chrome stable (Playwright + axe + header bảo mật), ngân sách bundle và CSP của bản build.
+# Chạy mỗi đêm nếu main có commit trong 26 giờ qua, chạy tay, và khi phát hành (release.yml).
+# Hai shard song song để thời gian chờ dưới 15 phút trên runner 2 nhân. Không dùng secret.
+name: e2e
+
+on:
+  schedule:
+    - cron: '47 19 * * *' # 02:47 giờ Việt Nam
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.workflow_ref }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      run: ${{ steps.g.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: g
+        name: Lượt theo lịch chỉ chạy khi có commit mới
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          age=$(( $(date +%s) - $(git log -1 --format=%ct) ))
+          if [ "$EVENT" = "schedule" ] && [ "$age" -gt 93600 ]; then
+            echo "Commit cuối cách đây ${age}s (> 26 giờ): bỏ qua lượt đêm nay."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  e2e:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    env:
+      E2E_BROWSERS: chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Chrome stable (Playwright cài lại bản mới nhất khi CI=true)
+        run: |
+          pnpm --filter @faibotic/studio exec playwright install --with-deps chrome
+          google-chrome --version
+      - name: Build Studio
+        run: pnpm --filter @faibotic/studio run build
+      - name: Ngân sách bundle và CSP của bản build
+        if: matrix.shard == 1
+        run: |
+          node tooling/bundle-budget.mjs
+          node tooling/check-dist-csp.mjs
+      - name: e2e (shard ${{ matrix.shard }}/2)
+        run: pnpm --filter @faibotic/studio exec playwright test --shard=${{ matrix.shard }}/2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-report-${{ matrix.shard }}
+          path: apps/studio/playwright-report
+          retention-days: 7

@@ -1,0 +1,6 @@
+{
+  "name": "bad-ping-no-v",
+  "kind": "text",
+  "hex": "7b2274797065223a2270696e67222c22736571223a317d",
+  "reject": "version_mismatch"
+}

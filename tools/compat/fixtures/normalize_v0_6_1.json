@@ -1,0 +1,5070 @@
+{
+  "format": "faibotic-compat/normalize@1",
+  "lerobot_version": "0.6.1",
+  "producer": "lerobot",
+  "bus": "feetech",
+  "motors": {
+    "shoulder_pan": {
+      "id": 1,
+      "model": "sts3215",
+      "norm": "degrees"
+    },
+    "wrist_roll": {
+      "id": 5,
+      "model": "sts3215",
+      "norm": "degrees"
+    },
+    "elbow_flex": {
+      "id": 3,
+      "model": "sts3215",
+      "norm": "range_m100_100"
+    },
+    "gripper": {
+      "id": 6,
+      "model": "sts3215",
+      "norm": "range_0_100"
+    }
+  },
+  "calibration": {
+    "shoulder_pan": {
+      "id": 1,
+      "drive_mode": 0,
+      "homing_offset": -1470,
+      "range_min": 757,
+      "range_max": 3292
+    },
+    "wrist_roll": {
+      "id": 5,
+      "drive_mode": 1,
+      "homing_offset": 1234,
+      "range_min": 120,
+      "range_max": 3990
+    },
+    "elbow_flex": {
+      "id": 3,
+      "drive_mode": 1,
+      "homing_offset": -15,
+      "range_min": 901,
+      "range_max": 3070
+    },
+    "gripper": {
+      "id": 6,
+      "drive_mode": 0,
+      "homing_offset": 1001,
+      "range_min": 1987,
+      "range_max": 3401
+    }
+  },
+  "cases": [
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 0,
+      "output": -177.97802197802199
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 41,
+      "output": -174.37362637362637
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 82,
+      "output": -170.76923076923077
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 123,
+      "output": -167.16483516483515
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 164,
+      "output": -163.56043956043956
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 205,
+      "output": -159.95604395604394
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 246,
+      "output": -156.35164835164835
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 287,
+      "output": -152.74725274725276
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 328,
+      "output": -149.14285714285714
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 369,
+      "output": -145.53846153846155
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 410,
+      "output": -141.93406593406593
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 451,
+      "output": -138.32967032967034
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 492,
+      "output": -134.72527472527472
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 533,
+      "output": -131.12087912087912
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 574,
+      "output": -127.51648351648352
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 615,
+      "output": -123.91208791208791
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 656,
+      "output": -120.3076923076923
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 697,
+      "output": -116.7032967032967
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 738,
+      "output": -113.0989010989011
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 756,
+      "output": -111.51648351648352
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 757,
+      "output": -111.42857142857143
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 758,
+      "output": -111.34065934065934
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 779,
+      "output": -109.49450549450549
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 820,
+      "output": -105.89010989010988
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 861,
+      "output": -102.28571428571429
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 902,
+      "output": -98.68131868131869
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 943,
+      "output": -95.07692307692308
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 984,
+      "output": -91.47252747252747
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1025,
+      "output": -87.86813186813187
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1066,
+      "output": -84.26373626373626
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1107,
+      "output": -80.65934065934066
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1148,
+      "output": -77.05494505494505
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1189,
+      "output": -73.45054945054945
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1230,
+      "output": -69.84615384615384
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1271,
+      "output": -66.24175824175825
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1312,
+      "output": -62.637362637362635
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1353,
+      "output": -59.032967032967036
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1394,
+      "output": -55.42857142857143
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1435,
+      "output": -51.824175824175825
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1476,
+      "output": -48.21978021978022
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1517,
+      "output": -44.61538461538461
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1558,
+      "output": -41.010989010989015
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1599,
+      "output": -37.40659340659341
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1640,
+      "output": -33.8021978021978
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1681,
+      "output": -30.197802197802197
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1722,
+      "output": -26.593406593406595
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1763,
+      "output": -22.98901098901099
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1804,
+      "output": -19.384615384615383
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1845,
+      "output": -15.780219780219781
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1886,
+      "output": -12.175824175824175
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1927,
+      "output": -8.571428571428571
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 1968,
+      "output": -4.967032967032967
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2009,
+      "output": -1.3626373626373627
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2024,
+      "output": -0.04395604395604396
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2050,
+      "output": 2.241758241758242
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2091,
+      "output": 5.846153846153846
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2132,
+      "output": 9.45054945054945
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2173,
+      "output": 13.054945054945055
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2214,
+      "output": 16.65934065934066
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2255,
+      "output": 20.263736263736263
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2296,
+      "output": 23.86813186813187
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2337,
+      "output": 27.47252747252747
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2378,
+      "output": 31.076923076923077
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2419,
+      "output": 34.68131868131868
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2460,
+      "output": 38.285714285714285
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2501,
+      "output": 41.89010989010989
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2542,
+      "output": 45.494505494505496
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2583,
+      "output": 49.0989010989011
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2624,
+      "output": 52.7032967032967
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2665,
+      "output": 56.30769230769231
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2706,
+      "output": 59.91208791208791
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2747,
+      "output": 63.51648351648352
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2788,
+      "output": 67.12087912087912
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2829,
+      "output": 70.72527472527473
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2870,
+      "output": 74.32967032967034
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2911,
+      "output": 77.93406593406593
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2952,
+      "output": 81.53846153846153
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 2993,
+      "output": 85.14285714285714
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3034,
+      "output": 88.74725274725274
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3075,
+      "output": 92.35164835164835
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3116,
+      "output": 95.95604395604396
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3157,
+      "output": 99.56043956043956
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3198,
+      "output": 103.16483516483517
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3239,
+      "output": 106.76923076923077
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3280,
+      "output": 110.37362637362638
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3291,
+      "output": 111.34065934065934
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3292,
+      "output": 111.42857142857143
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3293,
+      "output": 111.51648351648352
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3321,
+      "output": 113.97802197802197
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3362,
+      "output": 117.58241758241758
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3403,
+      "output": 121.18681318681318
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3444,
+      "output": 124.79120879120879
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3485,
+      "output": 128.3956043956044
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3526,
+      "output": 132.0
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3567,
+      "output": 135.6043956043956
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3608,
+      "output": 139.2087912087912
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3649,
+      "output": 142.8131868131868
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3690,
+      "output": 146.41758241758242
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3731,
+      "output": 150.02197802197801
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3772,
+      "output": 153.62637362637363
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3813,
+      "output": 157.23076923076923
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3854,
+      "output": 160.83516483516485
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3895,
+      "output": 164.43956043956044
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3936,
+      "output": 168.04395604395606
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 3977,
+      "output": 171.64835164835165
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 4018,
+      "output": 175.25274725274724
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 4059,
+      "output": 178.85714285714286
+    },
+    {
+      "op": "normalize",
+      "motor": "shoulder_pan",
+      "input": 4095,
+      "output": 182.02197802197801
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -200.0,
+      "output": -250
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -196.0,
+      "output": -205
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -192.0,
+      "output": -159
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -188.0,
+      "output": -114
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -184.0,
+      "output": -68
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -180.0,
+      "output": -23
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -176.0,
+      "output": 22
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -172.0,
+      "output": 68
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -168.0,
+      "output": 113
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -164.0,
+      "output": 159
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -160.0,
+      "output": 204
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -156.0,
+      "output": 250
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -152.0,
+      "output": 295
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -148.0,
+      "output": 341
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -144.0,
+      "output": 386
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -140.0,
+      "output": 432
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -136.0,
+      "output": 477
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -132.0,
+      "output": 523
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -128.0,
+      "output": 568
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -124.0,
+      "output": 614
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -120.0,
+      "output": 659
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -116.0,
+      "output": 705
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -112.0,
+      "output": 750
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -108.0,
+      "output": 796
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -104.0,
+      "output": 841
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -100.0,
+      "output": 887
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -96.0,
+      "output": 932
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -92.0,
+      "output": 978
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -88.0,
+      "output": 1023
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -84.0,
+      "output": 1069
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -80.0,
+      "output": 1114
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -76.0,
+      "output": 1160
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -72.0,
+      "output": 1205
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -68.0,
+      "output": 1251
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -64.0,
+      "output": 1296
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -60.0,
+      "output": 1342
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -56.0,
+      "output": 1387
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -52.0,
+      "output": 1433
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -48.0,
+      "output": 1478
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -44.0,
+      "output": 1524
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -40.0,
+      "output": 1569
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -36.0,
+      "output": 1615
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -32.0,
+      "output": 1660
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -28.0,
+      "output": 1706
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -24.0,
+      "output": 1751
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -20.0,
+      "output": 1797
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -16.0,
+      "output": 1842
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -12.0,
+      "output": 1888
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -8.0,
+      "output": 1933
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": -4.0,
+      "output": 1979
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 0.0,
+      "output": 2024
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 4.0,
+      "output": 2070
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 8.0,
+      "output": 2115
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 12.0,
+      "output": 2161
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 16.0,
+      "output": 2206
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 20.0,
+      "output": 2252
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 24.0,
+      "output": 2297
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 28.0,
+      "output": 2343
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 32.0,
+      "output": 2388
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 36.0,
+      "output": 2434
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 40.0,
+      "output": 2479
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 44.0,
+      "output": 2525
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 48.0,
+      "output": 2570
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 52.0,
+      "output": 2616
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 56.0,
+      "output": 2661
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 60.0,
+      "output": 2707
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 64.0,
+      "output": 2752
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 68.0,
+      "output": 2798
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 72.0,
+      "output": 2843
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 76.0,
+      "output": 2889
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 80.0,
+      "output": 2934
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 84.0,
+      "output": 2980
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 88.0,
+      "output": 3025
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 92.0,
+      "output": 3071
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 96.0,
+      "output": 3116
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 100.0,
+      "output": 3162
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 104.0,
+      "output": 3207
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 108.0,
+      "output": 3253
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 112.0,
+      "output": 3298
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 116.0,
+      "output": 3344
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 120.0,
+      "output": 3389
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 124.0,
+      "output": 3435
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 128.0,
+      "output": 3480
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 132.0,
+      "output": 3526
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 136.0,
+      "output": 3571
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 140.0,
+      "output": 3617
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 144.0,
+      "output": 3662
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 148.0,
+      "output": 3708
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 152.0,
+      "output": 3753
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 156.0,
+      "output": 3799
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 160.0,
+      "output": 3844
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 164.0,
+      "output": 3890
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 168.0,
+      "output": 3935
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 172.0,
+      "output": 3981
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 176.0,
+      "output": 4026
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 180.0,
+      "output": 4072
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 184.0,
+      "output": 4117
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 188.0,
+      "output": 4163
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 192.0,
+      "output": 4208
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 196.0,
+      "output": 4254
+    },
+    {
+      "op": "unnormalize",
+      "motor": "shoulder_pan",
+      "input": 200.0,
+      "output": 4299
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 0,
+      "output": -180.65934065934067
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 41,
+      "output": -177.05494505494505
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 82,
+      "output": -173.45054945054946
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 119,
+      "output": -170.1978021978022
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 120,
+      "output": -170.1098901098901
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 121,
+      "output": -170.02197802197801
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 123,
+      "output": -169.84615384615384
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 164,
+      "output": -166.24175824175825
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 205,
+      "output": -162.63736263736263
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 246,
+      "output": -159.03296703296704
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 287,
+      "output": -155.42857142857142
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 328,
+      "output": -151.82417582417582
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 369,
+      "output": -148.21978021978023
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 410,
+      "output": -144.6153846153846
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 451,
+      "output": -141.01098901098902
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 492,
+      "output": -137.4065934065934
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 533,
+      "output": -133.8021978021978
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 574,
+      "output": -130.1978021978022
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 615,
+      "output": -126.5934065934066
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 656,
+      "output": -122.98901098901099
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 697,
+      "output": -119.38461538461539
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 738,
+      "output": -115.78021978021978
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 779,
+      "output": -112.17582417582418
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 820,
+      "output": -108.57142857142857
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 861,
+      "output": -104.96703296703296
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 902,
+      "output": -101.36263736263736
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 943,
+      "output": -97.75824175824175
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 984,
+      "output": -94.15384615384616
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1025,
+      "output": -90.54945054945055
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1066,
+      "output": -86.94505494505495
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1107,
+      "output": -83.34065934065934
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1148,
+      "output": -79.73626373626374
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1189,
+      "output": -76.13186813186813
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1230,
+      "output": -72.52747252747253
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1271,
+      "output": -68.92307692307692
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1312,
+      "output": -65.31868131868131
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1353,
+      "output": -61.714285714285715
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1394,
+      "output": -58.10989010989011
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1435,
+      "output": -54.505494505494504
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1476,
+      "output": -50.9010989010989
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1517,
+      "output": -47.2967032967033
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1558,
+      "output": -43.69230769230769
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1599,
+      "output": -40.08791208791209
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1640,
+      "output": -36.48351648351648
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1681,
+      "output": -32.879120879120876
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1722,
+      "output": -29.274725274725274
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1763,
+      "output": -25.67032967032967
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1804,
+      "output": -22.065934065934066
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1845,
+      "output": -18.46153846153846
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1886,
+      "output": -14.857142857142858
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1927,
+      "output": -11.252747252747254
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 1968,
+      "output": -7.648351648351649
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2009,
+      "output": -4.043956043956044
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2050,
+      "output": -0.43956043956043955
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2055,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2091,
+      "output": 3.1648351648351647
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2132,
+      "output": 6.769230769230769
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2173,
+      "output": 10.373626373626374
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2214,
+      "output": 13.978021978021978
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2255,
+      "output": 17.582417582417584
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2296,
+      "output": 21.186813186813186
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2337,
+      "output": 24.791208791208792
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2378,
+      "output": 28.395604395604394
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2419,
+      "output": 32.0
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2460,
+      "output": 35.604395604395606
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2501,
+      "output": 39.20879120879121
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2542,
+      "output": 42.81318681318681
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2583,
+      "output": 46.417582417582416
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2624,
+      "output": 50.02197802197802
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2665,
+      "output": 53.62637362637363
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2706,
+      "output": 57.23076923076923
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2747,
+      "output": 60.83516483516483
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2788,
+      "output": 64.43956043956044
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2829,
+      "output": 68.04395604395604
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2870,
+      "output": 71.64835164835165
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2911,
+      "output": 75.25274725274726
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2952,
+      "output": 78.85714285714286
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 2993,
+      "output": 82.46153846153847
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3034,
+      "output": 86.06593406593407
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3075,
+      "output": 89.67032967032966
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3116,
+      "output": 93.27472527472527
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3157,
+      "output": 96.87912087912088
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3198,
+      "output": 100.48351648351648
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3239,
+      "output": 104.08791208791209
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3280,
+      "output": 107.6923076923077
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3321,
+      "output": 111.2967032967033
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3362,
+      "output": 114.9010989010989
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3403,
+      "output": 118.50549450549451
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3444,
+      "output": 122.10989010989012
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3485,
+      "output": 125.71428571428571
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3526,
+      "output": 129.3186813186813
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3567,
+      "output": 132.92307692307693
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3608,
+      "output": 136.52747252747253
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3649,
+      "output": 140.13186813186815
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3690,
+      "output": 143.73626373626374
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3731,
+      "output": 147.34065934065933
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3772,
+      "output": 150.94505494505495
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3813,
+      "output": 154.54945054945054
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3854,
+      "output": 158.15384615384616
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3895,
+      "output": 161.75824175824175
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3936,
+      "output": 165.36263736263737
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3977,
+      "output": 168.96703296703296
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3989,
+      "output": 170.02197802197801
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3990,
+      "output": 170.1098901098901
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 3991,
+      "output": 170.1978021978022
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 4018,
+      "output": 172.57142857142858
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 4059,
+      "output": 176.17582417582418
+    },
+    {
+      "op": "normalize",
+      "motor": "wrist_roll",
+      "input": 4095,
+      "output": 179.34065934065933
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -200.0,
+      "output": -220
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -196.0,
+      "output": -174
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -192.0,
+      "output": -129
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -188.0,
+      "output": -83
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -184.0,
+      "output": -38
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -180.0,
+      "output": 7
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -176.0,
+      "output": 53
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -172.0,
+      "output": 98
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -168.0,
+      "output": 144
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -164.0,
+      "output": 189
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -160.0,
+      "output": 235
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -156.0,
+      "output": 280
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -152.0,
+      "output": 326
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -148.0,
+      "output": 371
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -144.0,
+      "output": 417
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -140.0,
+      "output": 462
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -136.0,
+      "output": 508
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -132.0,
+      "output": 553
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -128.0,
+      "output": 599
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -124.0,
+      "output": 644
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -120.0,
+      "output": 690
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -116.0,
+      "output": 735
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -112.0,
+      "output": 781
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -108.0,
+      "output": 826
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -104.0,
+      "output": 872
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -100.0,
+      "output": 917
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -96.0,
+      "output": 963
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -92.0,
+      "output": 1008
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -88.0,
+      "output": 1054
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -84.0,
+      "output": 1099
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -80.0,
+      "output": 1145
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -76.0,
+      "output": 1190
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -72.0,
+      "output": 1236
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -68.0,
+      "output": 1281
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -64.0,
+      "output": 1327
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -60.0,
+      "output": 1372
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -56.0,
+      "output": 1418
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -52.0,
+      "output": 1463
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -48.0,
+      "output": 1509
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -44.0,
+      "output": 1554
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -40.0,
+      "output": 1600
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -36.0,
+      "output": 1645
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -32.0,
+      "output": 1691
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -28.0,
+      "output": 1736
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -24.0,
+      "output": 1782
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -20.0,
+      "output": 1827
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -16.0,
+      "output": 1873
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -12.0,
+      "output": 1918
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -8.0,
+      "output": 1964
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": -4.0,
+      "output": 2009
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 0.0,
+      "output": 2055
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 4.0,
+      "output": 2100
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 8.0,
+      "output": 2146
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 12.0,
+      "output": 2191
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 16.0,
+      "output": 2237
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 20.0,
+      "output": 2282
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 24.0,
+      "output": 2328
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 28.0,
+      "output": 2373
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 32.0,
+      "output": 2419
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 36.0,
+      "output": 2464
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 40.0,
+      "output": 2510
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 44.0,
+      "output": 2555
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 48.0,
+      "output": 2601
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 52.0,
+      "output": 2646
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 56.0,
+      "output": 2692
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 60.0,
+      "output": 2737
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 64.0,
+      "output": 2783
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 68.0,
+      "output": 2828
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 72.0,
+      "output": 2874
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 76.0,
+      "output": 2919
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 80.0,
+      "output": 2965
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 84.0,
+      "output": 3010
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 88.0,
+      "output": 3056
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 92.0,
+      "output": 3101
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 96.0,
+      "output": 3147
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 100.0,
+      "output": 3192
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 104.0,
+      "output": 3238
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 108.0,
+      "output": 3283
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 112.0,
+      "output": 3329
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 116.0,
+      "output": 3374
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 120.0,
+      "output": 3420
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 124.0,
+      "output": 3465
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 128.0,
+      "output": 3511
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 132.0,
+      "output": 3556
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 136.0,
+      "output": 3602
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 140.0,
+      "output": 3647
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 144.0,
+      "output": 3693
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 148.0,
+      "output": 3738
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 152.0,
+      "output": 3784
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 156.0,
+      "output": 3829
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 160.0,
+      "output": 3875
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 164.0,
+      "output": 3920
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 168.0,
+      "output": 3966
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 172.0,
+      "output": 4011
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 176.0,
+      "output": 4057
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 180.0,
+      "output": 4102
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 184.0,
+      "output": 4148
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 188.0,
+      "output": 4193
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 192.0,
+      "output": 4239
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 196.0,
+      "output": 4284
+    },
+    {
+      "op": "unnormalize",
+      "motor": "wrist_roll",
+      "input": 200.0,
+      "output": 4330
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 0,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 41,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 82,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 123,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 164,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 205,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 246,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 287,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 328,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 369,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 410,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 451,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 492,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 533,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 574,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 615,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 656,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 697,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 738,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 779,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 820,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 861,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 900,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 901,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 902,
+      "output": 99.90779160903642
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 943,
+      "output": 96.12724757952974
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 984,
+      "output": 92.34670355002305
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1025,
+      "output": 88.56615952051636
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1066,
+      "output": 84.78561549100968
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1107,
+      "output": 81.005071461503
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1148,
+      "output": 77.22452743199631
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1189,
+      "output": 73.44398340248962
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1230,
+      "output": 69.66343937298294
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1271,
+      "output": 65.88289534347626
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1312,
+      "output": 62.10235131396957
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1353,
+      "output": 58.321807284462885
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1394,
+      "output": 54.5412632549562
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1435,
+      "output": 50.76071922544951
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1476,
+      "output": 46.98017519594283
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1517,
+      "output": 43.19963116643615
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1558,
+      "output": 39.41908713692946
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1599,
+      "output": 35.63854310742278
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1640,
+      "output": 31.85799907791609
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1681,
+      "output": 28.077455048409405
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1722,
+      "output": 24.29691101890272
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1763,
+      "output": 20.516366989396033
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1804,
+      "output": 16.735822959889347
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1845,
+      "output": 12.955278930382661
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1886,
+      "output": 9.174734900875976
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1927,
+      "output": 5.394190871369304
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1968,
+      "output": 1.613646841862618
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 1985,
+      "output": 0.04610419548178868
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2009,
+      "output": -2.166897187644068
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2050,
+      "output": -5.947441217150768
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2091,
+      "output": -9.727985246657454
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2132,
+      "output": -13.508529276164126
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2173,
+      "output": -17.289073305670826
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2214,
+      "output": -21.069617335177497
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2255,
+      "output": -24.850161364684183
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2296,
+      "output": -28.63070539419087
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2337,
+      "output": -32.41124942369754
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2378,
+      "output": -36.19179345320424
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2419,
+      "output": -39.97233748271091
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2460,
+      "output": -43.75288151221761
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2501,
+      "output": -47.53342554172431
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2542,
+      "output": -51.313969571230984
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2583,
+      "output": -55.094513600737685
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2624,
+      "output": -58.875057630244356
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2665,
+      "output": -62.65560165975103
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2706,
+      "output": -66.43614568925773
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2747,
+      "output": -70.2166897187644
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2788,
+      "output": -73.9972337482711
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2829,
+      "output": -77.77777777777777
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2870,
+      "output": -81.55832180728447
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2911,
+      "output": -85.33886583679114
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2952,
+      "output": -89.11940986629781
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 2993,
+      "output": -92.89995389580452
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3034,
+      "output": -96.68049792531119
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3069,
+      "output": -99.90779160903642
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3070,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3071,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3075,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3116,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3157,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3198,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3239,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3280,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3321,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3362,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3403,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3444,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3485,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3526,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3567,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3608,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3649,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3690,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3731,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3772,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3813,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3854,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3895,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3936,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 3977,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 4018,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 4059,
+      "output": -100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "elbow_flex",
+      "input": 4095,
+      "output": -100.0
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -125.0,
+      "output": 3070
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -122.5,
+      "output": 3070
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -120.0,
+      "output": 3070
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -117.5,
+      "output": 3070
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -115.0,
+      "output": 3070
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -112.5,
+      "output": 3070
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -110.0,
+      "output": 3070
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -107.5,
+      "output": 3070
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -105.0,
+      "output": 3070
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -102.5,
+      "output": 3070
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -100.0,
+      "output": 3070
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -97.5,
+      "output": 3042
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -95.0,
+      "output": 3015
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -92.5,
+      "output": 2988
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -90.0,
+      "output": 2961
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -87.5,
+      "output": 2934
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -85.0,
+      "output": 2907
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -82.5,
+      "output": 2880
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -80.0,
+      "output": 2853
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -77.5,
+      "output": 2825
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -75.0,
+      "output": 2798
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -72.5,
+      "output": 2771
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -70.0,
+      "output": 2744
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -67.5,
+      "output": 2717
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -65.0,
+      "output": 2690
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -62.5,
+      "output": 2663
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -60.0,
+      "output": 2636
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -57.5,
+      "output": 2609
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -55.0,
+      "output": 2581
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -52.5,
+      "output": 2554
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -50.0,
+      "output": 2527
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -47.5,
+      "output": 2500
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -45.0,
+      "output": 2473
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -42.5,
+      "output": 2446
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -40.0,
+      "output": 2419
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -37.5,
+      "output": 2392
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -35.0,
+      "output": 2365
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -32.5,
+      "output": 2337
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -30.0,
+      "output": 2310
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -27.5,
+      "output": 2283
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -25.0,
+      "output": 2256
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -22.5,
+      "output": 2229
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -20.0,
+      "output": 2202
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -17.5,
+      "output": 2175
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -15.0,
+      "output": 2148
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -12.5,
+      "output": 2121
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -10.0,
+      "output": 2093
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -7.5,
+      "output": 2066
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -5.0,
+      "output": 2039
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": -2.5,
+      "output": 2012
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 0.0,
+      "output": 1985
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 2.5,
+      "output": 1958
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 5.0,
+      "output": 1931
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 7.5,
+      "output": 1904
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 10.0,
+      "output": 1877
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 12.5,
+      "output": 1849
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 15.0,
+      "output": 1822
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 17.5,
+      "output": 1795
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 20.0,
+      "output": 1768
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 22.5,
+      "output": 1741
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 25.0,
+      "output": 1714
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 27.5,
+      "output": 1687
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 30.0,
+      "output": 1660
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 32.5,
+      "output": 1633
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 35.0,
+      "output": 1605
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 37.5,
+      "output": 1578
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 40.0,
+      "output": 1551
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 42.5,
+      "output": 1524
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 45.0,
+      "output": 1497
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 47.5,
+      "output": 1470
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 50.0,
+      "output": 1443
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 52.5,
+      "output": 1416
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 55.0,
+      "output": 1389
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 57.5,
+      "output": 1361
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 60.0,
+      "output": 1334
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 62.5,
+      "output": 1307
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 65.0,
+      "output": 1280
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 67.5,
+      "output": 1253
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 70.0,
+      "output": 1226
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 72.5,
+      "output": 1199
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 75.0,
+      "output": 1172
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 77.5,
+      "output": 1145
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 80.0,
+      "output": 1117
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 82.5,
+      "output": 1090
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 85.0,
+      "output": 1063
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 87.5,
+      "output": 1036
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 90.0,
+      "output": 1009
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 92.5,
+      "output": 982
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 95.0,
+      "output": 955
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 97.5,
+      "output": 928
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 100.0,
+      "output": 901
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 102.5,
+      "output": 901
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 105.0,
+      "output": 901
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 107.5,
+      "output": 901
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 110.0,
+      "output": 901
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 112.5,
+      "output": 901
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 115.0,
+      "output": 901
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 117.5,
+      "output": 901
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 120.0,
+      "output": 901
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 122.5,
+      "output": 901
+    },
+    {
+      "op": "unnormalize",
+      "motor": "elbow_flex",
+      "input": 125.0,
+      "output": 901
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 0,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 41,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 82,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 123,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 164,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 205,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 246,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 287,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 328,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 369,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 410,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 451,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 492,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 533,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 574,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 615,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 656,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 697,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 738,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 779,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 820,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 861,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 902,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 943,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 984,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1025,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1066,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1107,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1148,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1189,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1230,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1271,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1312,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1353,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1394,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1435,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1476,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1517,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1558,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1599,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1640,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1681,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1722,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1763,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1804,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1845,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1886,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1927,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1968,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1986,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1987,
+      "output": 0.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 1988,
+      "output": 0.07072135785007072
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2009,
+      "output": 1.5558698727015559
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2050,
+      "output": 4.455445544554455
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2091,
+      "output": 7.355021216407355
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2132,
+      "output": 10.254596888260254
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2173,
+      "output": 13.154172560113153
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2214,
+      "output": 16.053748231966054
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2255,
+      "output": 18.95332390381895
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2296,
+      "output": 21.852899575671852
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2337,
+      "output": 24.752475247524753
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2378,
+      "output": 27.65205091937765
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2419,
+      "output": 30.55162659123055
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2460,
+      "output": 33.45120226308345
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2501,
+      "output": 36.35077793493635
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2542,
+      "output": 39.250353606789254
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2583,
+      "output": 42.14992927864215
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2624,
+      "output": 45.04950495049505
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2665,
+      "output": 47.94908062234795
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2694,
+      "output": 50.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2706,
+      "output": 50.84865629420084
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2747,
+      "output": 53.74823196605375
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2788,
+      "output": 56.647807637906645
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2829,
+      "output": 59.54738330975955
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2870,
+      "output": 62.44695898161245
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2911,
+      "output": 65.34653465346535
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2952,
+      "output": 68.24611032531824
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 2993,
+      "output": 71.14568599717114
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3034,
+      "output": 74.04526166902404
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3075,
+      "output": 76.94483734087694
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3116,
+      "output": 79.84441301272985
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3157,
+      "output": 82.74398868458275
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3198,
+      "output": 85.64356435643565
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3239,
+      "output": 88.54314002828855
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3280,
+      "output": 91.44271570014143
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3321,
+      "output": 94.34229137199435
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3362,
+      "output": 97.24186704384724
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3400,
+      "output": 99.92927864214994
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3401,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3402,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3403,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3444,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3485,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3526,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3567,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3608,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3649,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3690,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3731,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3772,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3813,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3854,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3895,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3936,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 3977,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 4018,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 4059,
+      "output": 100.0
+    },
+    {
+      "op": "normalize",
+      "motor": "gripper",
+      "input": 4095,
+      "output": 100.0
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -125.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -122.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -120.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -117.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -115.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -112.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -110.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -107.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -105.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -102.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -100.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -97.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -95.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -92.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -90.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -87.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -85.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -82.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -80.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -77.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -75.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -72.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -70.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -67.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -65.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -62.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -60.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -57.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -55.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -52.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -50.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -47.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -45.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -42.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -40.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -37.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -35.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -32.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -30.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -27.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -25.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -22.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -20.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -17.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -15.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -12.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -10.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -7.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -5.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": -2.5,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 0.0,
+      "output": 1987
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 2.5,
+      "output": 2022
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 5.0,
+      "output": 2057
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 7.5,
+      "output": 2093
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 10.0,
+      "output": 2128
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 12.5,
+      "output": 2163
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 15.0,
+      "output": 2199
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 17.5,
+      "output": 2234
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 20.0,
+      "output": 2269
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 22.5,
+      "output": 2305
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 25.0,
+      "output": 2340
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 27.5,
+      "output": 2375
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 30.0,
+      "output": 2411
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 32.5,
+      "output": 2446
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 35.0,
+      "output": 2481
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 37.5,
+      "output": 2517
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 40.0,
+      "output": 2552
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 42.5,
+      "output": 2587
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 45.0,
+      "output": 2623
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 47.5,
+      "output": 2658
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 50.0,
+      "output": 2694
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 52.5,
+      "output": 2729
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 55.0,
+      "output": 2764
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 57.5,
+      "output": 2800
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 60.0,
+      "output": 2835
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 62.5,
+      "output": 2870
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 65.0,
+      "output": 2906
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 67.5,
+      "output": 2941
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 70.0,
+      "output": 2976
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 72.5,
+      "output": 3012
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 75.0,
+      "output": 3047
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 77.5,
+      "output": 3082
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 80.0,
+      "output": 3118
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 82.5,
+      "output": 3153
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 85.0,
+      "output": 3188
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 87.5,
+      "output": 3224
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 90.0,
+      "output": 3259
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 92.5,
+      "output": 3294
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 95.0,
+      "output": 3330
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 97.5,
+      "output": 3365
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 100.0,
+      "output": 3401
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 102.5,
+      "output": 3401
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 105.0,
+      "output": 3401
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 107.5,
+      "output": 3401
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 110.0,
+      "output": 3401
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 112.5,
+      "output": 3401
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 115.0,
+      "output": 3401
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 117.5,
+      "output": 3401
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 120.0,
+      "output": 3401
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 122.5,
+      "output": 3401
+    },
+    {
+      "op": "unnormalize",
+      "motor": "gripper",
+      "input": 125.0,
+      "output": 3401
+    }
+  ]
+}

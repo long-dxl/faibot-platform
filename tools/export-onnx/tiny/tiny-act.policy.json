@@ -1,0 +1,35 @@
+{
+  "policyType": "act",
+  "stateNames": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+  ],
+  "actionNames": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+  ],
+  "cameras": [
+    {
+      "name": "front",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "name": "wrist",
+      "width": 640,
+      "height": 480
+    }
+  ],
+  "chunkSize": 100,
+  "nActionSteps": 100,
+  "fps": 30,
+  "needsTask": false
+}

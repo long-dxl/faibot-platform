@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0
+[project]
+name = "faibotic-policy-bridge"
+version = "0.1.0"
+description = "Cầu nối WebSocket giữa Faibotic Studio và policy LeRobot 0.6.1"
+license = "Apache-2.0"
+requires-python = "==3.12.*"
+# websockets: BSD-3-Clause. numpy: BSD-3-Clause. pillow: MIT-CMU (HPND).
+dependencies = ["websockets==15.0.1", "numpy==2.2.6", "pillow==12.3.0"]
+
+[project.optional-dependencies]
+# Policy thật (ACT, SmolVLA...) trên máy GPU; máy dev dùng policy giả hoặc ACT tí hon trên CPU.
+lerobot = ["lerobot==0.6.1"]
+dev = ["pytest==9.2.0", "ruff==0.17.6", "mypy==1.18.2"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers -p no:cacheprovider"
+markers = ["lerobot: cần lerobot==0.6.1 và torch (bỏ qua nếu thiếu)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ANN", "PT", "SIM", "RUF", "S"]
+ignore = ["RUF001", "RUF002", "RUF003", "ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603", "S108"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+# Không để cache trong cây mã nguồn.
+cache_dir = "/dev/null"
+mypy_path = "src"
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["lerobot.*", "torch.*", "PIL.*"]
+ignore_missing_imports = true
+follow_imports = "skip"

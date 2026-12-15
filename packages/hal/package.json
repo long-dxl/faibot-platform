@@ -1,0 +1,21 @@
+{
+  "name": "@faibotic/hal",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Lớp trừu tượng tay robot: ArmPlugin, ArmDevice, plugin SO-101.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@faibotic/contracts": "workspace:*",
+    "@faibotic/feetech": "workspace:*",
+    "@faibotic/lerobot-compat": "workspace:*"
+  },
+  "devDependencies": {
+    "@faibotic/sim": "workspace:*",
+    "@faibotic/transport": "workspace:*"
+  }
+}

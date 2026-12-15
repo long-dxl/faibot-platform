@@ -1,0 +1,18 @@
+tools/export-onnx
+Copyright 2026 Faibotic. Licensed under the Apache License, Version 2.0 (LICENSE at the repository root).
+
+This directory includes work derived from:
+
+- Hugging Face LeRobot 0.6.1, https://github.com/huggingface/lerobot,
+  file lerobot/policies/act/modeling_act.py, "Copyright 2024 Tony Z. Zhao and The HuggingFace Inc. team",
+  Apache License, Version 2.0.
+  act_eval_forward() in export_act.py re-implements the inference path of ACT.forward (eval mode, no VAE)
+  with the same token order and operations. Modified by Faibotic: camera tokens are concatenated as one
+  block with torch.cat instead of a per-token list + torch.stack, so the exported ONNX graph runs on
+  the ONNX Runtime WebGPU execution provider.
+  LeRobot itself (policy classes, processors, lerobot-train) is called at runtime, not copied.
+
+Not stored in this repository: trained weights, checkpoints and datasets. Test checkpoints are trained
+from scratch in the test run (--policy.pretrained_backbone_weights=null, no ImageNet weights).
+
+Test-only, optional, not a dependency: onnxconverter-common 1.16.0 (MIT) for the fp16 measurement.

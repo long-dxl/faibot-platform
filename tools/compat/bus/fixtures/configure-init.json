@@ -1,0 +1,9 @@
+{
+  "note": "Trạng thái thanh ghi đầu của bus ảo cho T1.8 (giá trị thô, theo ID). Phase bit 4 bật ở servo 2 và 5 để configure_motors phải ghi Phase; servo 3 đang bật torque.",
+  "servos": {
+    "1": { "Acceleration": 10 },
+    "2": { "Phase": 20 },
+    "3": { "Torque_Enable": 1 },
+    "5": { "Phase": 16 }
+  }
+}

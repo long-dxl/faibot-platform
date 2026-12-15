@@ -1,0 +1,40 @@
+{
+  "$comment": "Ngoại lệ license. Mỗi mục: package (tên npm), license, reason, approvedBy, date. Thêm mục cần người duyệt kỹ thuật đồng ý.",
+  "exceptions": [
+    {
+      "package": "@fontsource/inter",
+      "license": "OFL-1.1",
+      "reason": "Phông chữ tự host cho Studio (CSP không cho nguồn ngoài). OFL-1.1 cho phép nhúng và phân phối kèm phần mềm; không bán riêng phông, giữ nguyên tên và file license.",
+      "approvedBy": "người duyệt kỹ thuật",
+      "date": "2026-11-21"
+    },
+    {
+      "package": "@fontsource/be-vietnam-pro",
+      "license": "OFL-1.1",
+      "reason": "Phông chữ tự host cho Studio (CSP không cho nguồn ngoài). OFL-1.1 cho phép nhúng và phân phối kèm phần mềm; không bán riêng phông, giữ nguyên tên và file license.",
+      "approvedBy": "người duyệt kỹ thuật",
+      "date": "2026-11-21"
+    },
+    {
+      "package": "@fontsource/jetbrains-mono",
+      "license": "OFL-1.1",
+      "reason": "Phông chữ tự host cho Studio (CSP không cho nguồn ngoài). OFL-1.1 cho phép nhúng và phân phối kèm phần mềm; không bán riêng phông, giữ nguyên tên và file license.",
+      "approvedBy": "người duyệt kỹ thuật",
+      "date": "2026-11-21"
+    },
+    {
+      "package": "@fontsource-variable/inter",
+      "license": "OFL-1.1",
+      "reason": "Phông chữ tự host cho Studio (CSP không cho nguồn ngoài). OFL-1.1 cho phép nhúng và phân phối kèm phần mềm; không bán riêng phông, giữ nguyên tên và file license.",
+      "approvedBy": "người duyệt kỹ thuật",
+      "date": "2026-11-21"
+    },
+    {
+      "package": "@fontsource-variable/jetbrains-mono",
+      "license": "OFL-1.1",
+      "reason": "Phông chữ tự host cho Studio (CSP không cho nguồn ngoài). OFL-1.1 cho phép nhúng và phân phối kèm phần mềm; không bán riêng phông, giữ nguyên tên và file license.",
+      "approvedBy": "người duyệt kỹ thuật",
+      "date": "2026-11-21"
+    }
+  ]
+}

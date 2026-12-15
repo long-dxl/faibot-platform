@@ -1,0 +1,1246 @@
+{
+  "version": 1,
+  "source": "ACCEPTANCE-M1 (duyệt 24/11/2026), chỉ các dòng phần mềm",
+  "criteria": [
+    {
+      "id": "PC.1",
+      "group": "Điều khiển",
+      "title": "Vòng teleop 30 Hz",
+      "threshold": "30 Hz, lỡ khung ≤ 1%",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/m1lite-runtime.test.ts",
+          "match": "ML.8.one_leader",
+          "code": "ML.8.one_leader.{left,right,mirror}"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/m1lite-sim.test.ts",
+          "match": "ML.8.sim",
+          "code": "ML.8.sim"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/teleop.spec.ts",
+          "match": "teleop 30 Hz",
+          "code": "teleop 30 Hz (e2e)"
+        }
+      ],
+      "command": "pnpm exec vitest run packages/runtime/test/m1lite-runtime.test.ts -t ML.8",
+      "note": "ML.8 assert 0 lần lỡ hạn trong 60 s (chặt hơn 1%) và hz trong 30 ± 0,5, trên đồng hồ ảo và robot ảo. ML.15 (e2e/ml15-perf.spec.ts, E2E_PERF=1) có expect.soft lỡ khung camera ≤ 1% nhưng chỉ đo, không chặn, không chạy ở CI: chưa có số đo trên máy tham chiếu.",
+      "tier": "1",
+      "partial": "mới đo trên đồng hồ ảo và robot ảo; chưa có e2e trên đồng hồ thật, ML.15 (E2E_PERF) không chạy trong CI"
+    },
+    {
+      "id": "PC.2",
+      "group": "Điều khiển",
+      "title": "Dừng khẩn phần mềm",
+      "threshold": "≤ 400 ms tới khi cắt lực",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/hal/test/m1-lite.test.ts",
+          "match": "ml3.all.",
+          "code": "ml3.all.{layout}"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/safety.test.ts",
+          "match": "gọi đường khẩn mọi tay",
+          "code": "safety.estop"
+        }
+      ],
+      "command": "pnpm exec vitest run packages/hal/test/m1-lite.test.ts packages/runtime/test/safety.test.ts -t 'ml3.all|safety.estop'",
+      "note": "Đo bằng đồng hồ ảo trên bus mô phỏng: gói quảng bá tắt torque, có xác nhận, tới ≤ 400 ms. Chưa đo độ trễ thật trên bus Feetech (thuộc Tầng 2, ngưỡng phần cứng 100 ms).",
+      "tier": "1",
+      "partial": "mới đo trên đồng hồ ảo và bus mô phỏng; chưa có e2e đo từ nút Dừng khẩn trên đồng hồ thật"
+    },
+    {
+      "id": "PC.3",
+      "group": "Điều khiển",
+      "title": "Calibrate đúng định dạng LeRobot 0.6.1",
+      "threshold": "file calibration TS = LeRobot Python",
+      "tests": [
+        {
+          "kind": "pytest",
+          "file": "tools/compat/tests/test_calibration.py",
+          "match": "test_t1_4_ts_calibration_matches_lerobot",
+          "code": "T1.4"
+        },
+        {
+          "kind": "pytest",
+          "file": "tools/compat/bus/tests/test_m1lite_calib.py",
+          "match": "test_calibration_file",
+          "code": "ML.4"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/calibrate.spec.ts",
+          "match": "lưu file đúng dạng LeRobot",
+          "code": "calibrate e2e"
+        }
+      ],
+      "command": "COMPAT_PYTHON=~/lerobot-env/bin/python sh tools/compat/run.sh",
+      "tier": "1"
+    },
+    {
+      "id": "PD.1",
+      "group": "Dữ liệu",
+      "title": "Dataset mở bằng LeRobotDataset 0.6.1, đủ 3 camera",
+      "threshold": "mở được, 3 camera, có đế và lift",
+      "tests": [
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/td.spec.ts",
+          "match": "TD.2",
+          "code": "TD.2"
+        },
+        {
+          "kind": "pytest",
+          "file": "tools/compat/tests/test_dataset_v3_m1_lite.py",
+          "match": "test_ml11_loads_iterates_decodes",
+          "code": "ML.11"
+        },
+        {
+          "kind": "pytest",
+          "file": "tools/compat/tests/test_dataset_v3_m1_lite.py",
+          "match": "test_ml11_info_matches_lerobot",
+          "code": "ML.11"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/d1.spec.ts",
+          "match": "TD.1",
+          "code": "TD.1"
+        }
+      ],
+      "command": "COMPAT_PYTHON=~/lerobot-env/bin/python E2E_BROWSERS=chromium pnpm --filter @faibotic/studio exec playwright test e2e/td.spec.ts",
+      "note": "TD.2 trong e2e chỉ chạy bước nạp LeRobotDataset khi có COMPAT_PYTHON; thiếu thì in 'bỏ qua' mà vẫn xanh, nên PD.1 chỉ tính ĐẠT khi cả ML.11 (pytest) cũng xanh.",
+      "tier": "1"
+    },
+    {
+      "id": "PD.2",
+      "group": "Dữ liệu",
+      "title": "Dataset 7 chiều mỗi tay + đế + lift",
+      "threshold": "7 chiều mỗi tay (6+1)",
+      "tests": [],
+      "fixed": {
+        "status": "KHONG_DAT",
+        "note": "Layout hiện tại là 5+1: 6 chiều mỗi tay, tổng 16 chiều (ML.11 kiểm 16 chiều). Phía robot đang chuyển sang 6+1; core phải đổi layout và meta dataset (ARM_FEATURES, m1LiteDatasetMeta, fixture ML.11, plugin Python). Phụ thuộc mốc 6+1 của robot."
+      },
+      "todo": "Sau khi đổi layout: thêm test ML.11.dims7 kiểm 7 chiều mỗi tay (tổng 18) và bỏ trạng thái cố định này.",
+      "command": "(chưa có)",
+      "tier": "1"
+    },
+    {
+      "id": "PD.3",
+      "group": "Dữ liệu",
+      "title": "Train ACT và chạy policy trên sim",
+      "threshold": "Pick & place ≥ 80% trong 20 lần",
+      "tests": [
+        {
+          "kind": "pytest",
+          "file": "tools/export-onnx/tests/test_m1lite_act.py",
+          "match": "test_",
+          "code": "ML.12 (xuất ONNX, khớp LeRobot)"
+        },
+        {
+          "kind": "pytest",
+          "file": "tools/sim-m1lite/tests/test_sim.py",
+          "match": "test_sim3_chuyen_gia_pick_place",
+          "code": "SIM.3 (chuyên gia)"
+        }
+      ],
+      "fixed": {
+        "status": "KHONG_DAT",
+        "note": "Policy ACT sim đo 4/20 (20%) ở 3000 bước train CPU, ngưỡng ≥ 80% (docs/M1-LITE-policy.md). ML.12 và SIM.3 chỉ chứng minh đường ống đúng, không đo tỉ lệ policy."
+      },
+      "todo": "Thêm assert tỉ lệ ≥ 16/20 vào đầu ra e2e.sh (EVAL_EPISODES=20) khi policy đạt; nghi nguyên nhân: lệch miền ảnh demo (mã hoá video) và ảnh rollout (thô).",
+      "command": "COMPAT_PYTHON=~/lerobot-env/bin/python EPISODES=40 TRAIN_STEPS=3000 EVAL_EPISODES=20 sh tools/sim-m1lite/e2e.sh",
+      "tier": "1"
+    },
+    {
+      "id": "PD.4",
+      "group": "Dữ liệu",
+      "title": "E2E một lệnh",
+      "threshold": "kết nối → ghi → train dry-run → chạy policy, không lỗi",
+      "tests": [],
+      "fixed": {
+        "status": "CHUA_CO_TEST",
+        "note": "tools/sim-m1lite/e2e.sh làm demo → train → xuất → rollout nhưng không có bước kết nối và ghi qua Studio/runtime, không có test tự động gọi nó (không có trong CI), và không assert tỉ lệ. e2e/d1.spec.ts (TD.1) phủ kết nối → ghi → nạp dataset nhưng không train và không chạy policy."
+      },
+      "todo": "Viết một lệnh nối hai nửa (kết nối + ghi trên VirtualM1Lite → dataset v3 → e2e.sh train dry-run → rollout) và một test chạy nó, exit 0.",
+      "command": "COMPAT_PYTHON=~/lerobot-env/bin/python sh tools/sim-m1lite/e2e.sh",
+      "tier": "1"
+    },
+    {
+      "id": "Q.1",
+      "group": "Chất lượng code",
+      "title": "Unit test",
+      "threshold": "100% xanh",
+      "tests": [
+        {
+          "kind": "vitest-all",
+          "code": "pnpm test",
+          "min": 1000
+        }
+      ],
+      "command": "pnpm test",
+      "tier": "1"
+    },
+    {
+      "id": "Q.2",
+      "group": "Chất lượng code",
+      "title": "E2E Studio",
+      "threshold": "100% xanh",
+      "tests": [
+        {
+          "kind": "playwright-all",
+          "code": "pnpm e2e",
+          "min": 80
+        }
+      ],
+      "command": "E2E_BROWSERS=chromium pnpm e2e",
+      "tier": "1"
+    },
+    {
+      "id": "Q.3",
+      "group": "Chất lượng code",
+      "title": "Quét secret (gitleaks)",
+      "threshold": "0 secret",
+      "tests": [
+        {
+          "kind": "exit",
+          "name": "secrets",
+          "code": "pnpm secrets"
+        }
+      ],
+      "command": "pnpm secrets",
+      "tier": "1"
+    },
+    {
+      "id": "Q.4",
+      "group": "Chất lượng code",
+      "title": "Audit phụ thuộc",
+      "threshold": "0 lỗi high/critical",
+      "tests": [
+        {
+          "kind": "exit",
+          "name": "audit",
+          "code": "pnpm audit"
+        }
+      ],
+      "command": "pnpm audit",
+      "tier": "1"
+    },
+    {
+      "id": "EC.P.1",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Rút USB giữa teleop",
+      "threshold": "fault ≤ 200 ms, không lệnh nào sau đó, không mất dữ liệu, 0 crash",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/worker.test.ts",
+          "match": "T2.4",
+          "code": "T2.4"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/feetech/test/faults.test.ts",
+          "match": "fault.unplug",
+          "code": "fault.unplug"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/transport/test/webserial.test.ts",
+          "match": "webserial.discardInput",
+          "code": "webserial.discardInput"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/ec/harness.test.ts",
+          "match": "EC.P.1:",
+          "code": "EC.P.1 (rig đồng hồ ảo, mọi pha)"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/safety.spec.ts",
+          "match": "fault giữa teleop",
+          "code": "safety.spec (fault giữa teleop)"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/ec/ec-harness.spec.ts",
+          "match": "EC.P.1:",
+          "code": "EC.P.1 (e2e)"
+        }
+      ]
+    },
+    {
+      "id": "EC.P.2",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Rút USB giữa lúc ghi",
+      "threshold": "episode dở bị bỏ, episode trước còn nguyên",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/record.test.ts",
+          "match": "T3.11f",
+          "code": "T3.11f"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/record.spec.ts",
+          "match": "mất kết nối follower giữa lúc ghi",
+          "code": "mất kết nối follower giữa lúc ghi"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/ec/record-unplug.test.ts",
+          "match": "EC.P.2:",
+          "code": "EC.P.2"
+        }
+      ]
+    },
+    {
+      "id": "EC.P.3",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Camera rớt khung",
+      "threshold": "rớt lẻ: dùng lại khung, đếm reusedImages; cũ quá 3 chu kỳ: bỏ episode",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/recorder.test.ts",
+          "match": "T3.11d",
+          "code": "T3.11d"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/recorder.test.ts",
+          "match": "camera trả null",
+          "code": "camera trả null"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/ec-platform.spec.ts",
+          "match": "EC.P.3:",
+          "code": "EC.P.3",
+          "planned": true
+        }
+      ]
+    },
+    {
+      "id": "EC.P.4",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Camera mất hẳn (ghi, chạy policy)",
+      "threshold": "ghi: bỏ episode dở; rollout: fault ≤ 1 tick, không lệnh sau đó",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/record.test.ts",
+          "match": "camera.disconnected",
+          "code": "camera.disconnected"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/rollout.test.ts",
+          "match": "camera treo",
+          "code": "camera treo"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/rollout-camera.test.ts",
+          "match": "stale",
+          "code": "stale"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/ec-platform.spec.ts",
+          "match": "EC.P.4:",
+          "code": "EC.P.4",
+          "planned": true
+        }
+      ]
+    },
+    {
+      "id": "EC.P.5",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Đầy ổ đĩa khi ghi",
+      "threshold": "từ chối mở episode khi thiếu chỗ; đầy giữa episode: bỏ episode dở, episode đã chốt đọc lại trùng",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/recorder.test.ts",
+          "match": "dataset.quota",
+          "code": "dataset.quota"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/opfs-store.test.ts",
+          "match": "QuotaExceededError",
+          "code": "QuotaExceededError"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/recovery.test.ts",
+          "match": "kho đầy",
+          "code": "kho đầy"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/ec-platform.spec.ts",
+          "match": "EC.P.5:",
+          "code": "EC.P.5",
+          "planned": true
+        }
+      ]
+    },
+    {
+      "id": "EC.P.6",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Tab ngủ hoặc đổi tab",
+      "threshold": "phát hiện ngay ở tick kế; đang ghi thì bỏ episode; đế dừng qua deadman",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/scheduler.test.ts",
+          "match": "T2.2",
+          "code": "T2.2"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/record.test.ts",
+          "match": "T3.11c",
+          "code": "T3.11c"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/m1lite.spec.ts",
+          "match": "deadman",
+          "code": "deadman"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/ec-platform.spec.ts",
+          "match": "EC.P.6:",
+          "code": "EC.P.6",
+          "planned": true
+        }
+      ]
+    },
+    {
+      "id": "EC.P.7",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Mất mạng khi upload",
+      "threshold": "dừng có câu báo; bấm lại thì xong; Hub nhận đúng từng byte, không file trùng",
+      "tests": [
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/upload.spec.ts",
+          "match": "lỗi Hub thì bấm lại được",
+          "code": "upload.spec (lỗi Hub, bấm lại)"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/ec-platform.spec.ts",
+          "match": "EC.P.7:",
+          "code": "EC.P.7",
+          "planned": true
+        }
+      ]
+    },
+    {
+      "id": "EC.P.8",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Mất mạng khi train",
+      "threshold": "không tạo job trùng; có mạng lại thấy đúng trạng thái; token không lọt ra",
+      "tests": [
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/train.spec.ts",
+          "match": "T4.4",
+          "code": "T4.4"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/ec-platform.spec.ts",
+          "match": "EC.P.8:",
+          "code": "EC.P.8",
+          "planned": true
+        }
+      ]
+    },
+    {
+      "id": "EC.P.9",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Policy quá hạn",
+      "threshold": "fault policy.timeout hoặc runtime.watchdog ≤ 200 ms, lệnh cuối là giữ vị trí",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/robustness.test.ts",
+          "match": "policy treo",
+          "code": "policy treo"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/rollout.test.ts",
+          "match": "policy.timeout",
+          "code": "policy.timeout"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/policy-remote/test/rollout-bridge.test.ts",
+          "match": "T6.4",
+          "code": "T6.4"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/ec-platform.spec.ts",
+          "match": "EC.P.9:",
+          "code": "EC.P.9",
+          "planned": true
+        }
+      ]
+    },
+    {
+      "id": "EC.P.10",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Policy xuất NaN",
+      "threshold": "cụm không bao giờ vào hàng đợi; 3 lần liền thì fault",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/rollout-queue.test.ts",
+          "match": "sai chiều hoặc có NaN",
+          "code": "sai chiều hoặc có NaN"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/rollout.test.ts",
+          "match": "cụm có NaN",
+          "code": "cụm có NaN"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/ec-platform.spec.ts",
+          "match": "EC.P.10:",
+          "code": "EC.P.10",
+          "planned": true
+        }
+      ]
+    },
+    {
+      "id": "EC.P.11",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Nạp policy sai chiều (5+1 và 6+1)",
+      "threshold": "từ chối trước khi configure, không bật torque, nêu số chiều mong đợi và nhận được",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/rollout.test.ts",
+          "match": "policy.unsupported_model",
+          "code": "policy.unsupported_model"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/run.spec.ts",
+          "match": "chữ ký",
+          "code": "chữ ký"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/ec/ec-platform.test.ts",
+          "match": "EC.P.11:",
+          "code": "EC.P.11",
+          "planned": true
+        }
+      ],
+      "partial": "ca robot 6+1 nạp policy 5+1 chỉ viết được khi layout 6+1 vào core (PD.2)"
+    },
+    {
+      "id": "EC.P.12",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Hai tab cùng mở cổng",
+      "threshold": "tab thứ hai nhận câu báo cổng đang được tab khác dùng, tab đầu không gián đoạn; kho chỉ một tab ghi",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/recovery.test.ts",
+          "match": "locked",
+          "code": "locked"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/opfs-store.test.ts",
+          "match": "Web Locks",
+          "code": "Web Locks"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/dataset.spec.ts",
+          "match": "tab khác",
+          "code": "tab khác"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/transport/test/webserial.test.ts",
+          "match": "EC.P.12:",
+          "code": "EC.P.12",
+          "planned": true
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/ec-platform.spec.ts",
+          "match": "EC.P.12:",
+          "code": "EC.P.12",
+          "planned": true
+        }
+      ],
+      "partial": "phần cổng serial chưa có test; transport chưa có mã lỗi riêng cho cổng bị chiếm"
+    },
+    {
+      "id": "EC.P.13",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Reload giữa episode",
+      "threshold": "episode đã chốt đọc lại trùng; episode dở có dấu và hiện ở màn Dataset; nhắc trạng thái lực",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/recovery.test.ts",
+          "match": "T3.6",
+          "code": "T3.6"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/dataset.spec.ts",
+          "match": "chết giữa chừng",
+          "code": "chết giữa chừng"
+        },
+        {
+          "kind": "pytest",
+          "file": "tools/compat/tests/test_dataset_v3_recovery.py",
+          "match": "test_t3_6_browser_kill_recovered",
+          "code": "test_t3_6_browser_kill_recovered"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/unplug-reload.spec.ts",
+          "match": "tải lại trang giữ cảnh báo",
+          "code": "tải lại trang giữ cảnh báo"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/ec-platform.spec.ts",
+          "match": "EC.P.13:",
+          "code": "EC.P.13",
+          "planned": true
+        }
+      ]
+    },
+    {
+      "id": "EC.P.14",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Một servo follower im lặng giữa teleop",
+      "threshold": "fault ≤ 200 ms, ngừng lệnh ≤ 200 ms, giữ vị trí rồi tắt lực, mọi pha",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/ec/faults.test.ts",
+          "match": "EC.P.14:",
+          "code": "EC.P.14:"
+        }
+      ]
+    },
+    {
+      "id": "EC.P.15",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Quá nhiệt giữa teleop (OVERHEAT)",
+      "threshold": "fault bus.overheat ≤ 200 ms; nhiễu một gói không fault",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/ec/faults.test.ts",
+          "match": "EC.P.15:",
+          "code": "EC.P.15:"
+        }
+      ]
+    },
+    {
+      "id": "EC.P.16",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Quá tải khớp tay (OVERLOAD)",
+      "threshold": "fault ≤ 200 ms; kẹp giữ vật miễn OVERLOAD (chốt 25/11/2026)",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/ec/faults.test.ts",
+          "match": "EC.P.16:",
+          "code": "EC.P.16:"
+        }
+      ],
+      "note": "Ngoại lệ kẹp miễn quá tải chốt 25/11/2026."
+    },
+    {
+      "id": "EC.P.17",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Điện áp tụt",
+      "threshold": "chỉ cảnh báo, không dừng phiên",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/ec/faults.test.ts",
+          "match": "EC.P.17:",
+          "code": "EC.P.17:"
+        }
+      ]
+    },
+    {
+      "id": "EC.P.18",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Lift kẹt hoặc chạm cữ (M1 bản gọn)",
+      "threshold": "fault ≤ 200 ms, dừng lift, giữ vị trí",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/ec/faults.test.ts",
+          "match": "EC.P.18:",
+          "code": "EC.P.18:"
+        }
+      ]
+    },
+    {
+      "id": "EC.P.19",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Lệnh đế NaN (M1 bản gọn)",
+      "threshold": "lệnh bị từ chối, báo một lần mỗi cửa sổ, đế dừng trong hạn watchdog",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/ec/faults.test.ts",
+          "match": "EC.P.19:",
+          "code": "EC.P.19:"
+        }
+      ]
+    },
+    {
+      "id": "EC.P.20",
+      "tier": "1b",
+      "group": "Platform",
+      "title": "Worker treo khi đế đang chạy (M1 bản gọn)",
+      "threshold": "tỉnh lại thì fault ngay, đế về 0 trong hạn watchdog đế",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/ec/faults.test.ts",
+          "match": "EC.P.20:",
+          "code": "EC.P.20:"
+        }
+      ],
+      "partial": "giới hạn đã biết R-5: trong lúc worker treo đế vẫn giữ lệnh cuối; test ghi nhận, không bảo đảm ≤ 200 ms trong lúc treo"
+    },
+    {
+      "id": "EC.D.1",
+      "tier": "1b",
+      "group": "Dataset",
+      "title": "File hỏng",
+      "threshold": "mở, ghi tiếp, khôi phục, upload trả mã dataset.* có tên file; không xoá và không ghi đè file nào",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/m1-lite-dataset.test.ts",
+          "match": "kho rỗng và dataset hỏng",
+          "code": "kho rỗng và dataset hỏng"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/recovery.test.ts",
+          "match": "meta_invalid",
+          "code": "meta_invalid"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/ec-dataset.test.ts",
+          "match": "EC.D.1:",
+          "code": "EC.D.1"
+        }
+      ],
+      "partial": "ma trận 72 ca đã có (24 từ chối đúng); 48 ca khoá hành vi lỗi hiện tại, là lỗi sản phẩm chưa sửa (29 nhận im lặng, 19 ném lỗi không có mã dataset.*; mở ghi tiếp và khôi phục không kiểm data, stats, mp4; lỗi giải mã tasks/meta/data thô); chưa có kiểm dataset trước upload (studio uploadDataset chỉ liệt kê file)"
+    },
+    {
+      "id": "EC.D.2",
+      "tier": "1b",
+      "group": "Dataset",
+      "title": "Thiếu khung",
+      "threshold": "phát hiện lệch số hàng và số khung khi mở để ghi tiếp và trước upload; từ chối",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/recorder.test.ts",
+          "match": "T3.11a",
+          "code": "T3.11a"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/ec-dataset.test.ts",
+          "match": "EC.D.2:",
+          "code": "EC.D.2"
+        },
+        {
+          "kind": "pytest",
+          "file": "tools/compat/tests/test_ec_dataset.py",
+          "match": "test_ec_d_2",
+          "code": "EC.D.2",
+          "planned": true
+        }
+      ],
+      "partial": "đã có test mở ghi tiếp và đọc lại; 7 ca khoá hành vi lỗi hiện tại (resume không kiểm số hàng, length, total_frames, số khung mp4; đọc lại không kiểm mp4 và không báo tên file khi data thiếu hàng); chưa có kiểm trước upload; đối chiếu pytest chưa viết"
+    },
+    {
+      "id": "EC.D.3",
+      "tier": "1b",
+      "group": "Dataset",
+      "title": "Chiều state/action lệch cấu hình",
+      "threshold": "từ chối, nêu đúng trường lệch, kho trùng từng byte",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/m1-lite-dataset.test.ts",
+          "match": "checkM1LiteMeta",
+          "code": "checkM1LiteMeta"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/dataset-v3.test.ts",
+          "match": "khung sai",
+          "code": "khung sai"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/record.test.ts",
+          "match": "fps lệch phiên",
+          "code": "fps lệch phiên"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/ec/dataset-sample.test.ts",
+          "match": "EC.D.3:",
+          "code": "EC.D.3:"
+        },
+        {
+          "kind": "pytest",
+          "file": "python/lerobot-robot-faibot-m1-lite/tests/test_robot.py",
+          "match": "test_send_action_rejects_bad_action",
+          "code": "test_send_action_rejects_bad_action"
+        }
+      ]
+    },
+    {
+      "id": "EC.D.4",
+      "tier": "1b",
+      "group": "Dataset",
+      "title": "Đổi tram_ban và di_dong giữa phiên",
+      "threshold": "từ chối ghi tiếp, gợi ý chế độ đúng, kho trùng từng byte",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/hal/test/m1lite-mode.test.ts",
+          "match": "mode.mismatch",
+          "code": "mode.mismatch"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/m1lite-mode.test.ts",
+          "match": "mode.rt.mismatch",
+          "code": "mode.rt.mismatch"
+        },
+        {
+          "kind": "playwright",
+          "file": "apps/studio/e2e/m1lite-tram-ban.spec.ts",
+          "match": "ML.10",
+          "code": "ML.10"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/m1-lite-dataset.test.ts",
+          "match": "tram_ban.mismatch",
+          "code": "tram_ban.mismatch"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/ec/ec-platform.test.ts",
+          "match": "EC.D.4:",
+          "code": "EC.D.4",
+          "planned": true
+        }
+      ],
+      "partial": "thiếu kịch bản đổi chế độ giữa phiên và kiểm kho trùng từng byte"
+    },
+    {
+      "id": "EC.S.1",
+      "tier": "1b",
+      "group": "Mô phỏng",
+      "title": "Vị trí vật ±3 cm",
+      "threshold": "≥ 18/20 seed (chuyên gia kịch bản)",
+      "tests": [
+        {
+          "kind": "pytest",
+          "file": "tools/sim-m1lite/tests/test_sim.py",
+          "match": "test_sim3_chuyen_gia_pick_place",
+          "code": "SIM.3 (5 seed, 4/5)"
+        },
+        {
+          "kind": "pytest",
+          "file": "tools/sim-m1lite/tests/test_ec_sim.py",
+          "match": "test_ec_s_1",
+          "code": "EC.S.1",
+          "planned": true
+        }
+      ],
+      "partial": "SIM.3 chỉ chạy 5 seed, ngưỡng 4/5; chưa có 20 seed"
+    },
+    {
+      "id": "EC.S.2",
+      "tier": "1b",
+      "group": "Mô phỏng",
+      "title": "Ma sát ±30%",
+      "threshold": "≥ 18/20 seed",
+      "tests": [],
+      "fixed": {
+        "status": "CHUA_CO_TEST",
+        "note": "Chưa có test nào chạm tới ca này."
+      },
+      "todo": "test_ec_sim.py: nhân geom_friction theo seed trong [0,7; 1,3], 20 seed."
+    },
+    {
+      "id": "EC.S.3",
+      "tier": "1b",
+      "group": "Mô phỏng",
+      "title": "Khối lượng vật ±50%",
+      "threshold": "≥ 18/20 seed",
+      "tests": [],
+      "fixed": {
+        "status": "CHUA_CO_TEST",
+        "note": "Chưa có test nào chạm tới ca này."
+      },
+      "todo": "test_ec_sim.py: nhân body_mass và quán tính trong [0,5; 1,5], 20 seed."
+    },
+    {
+      "id": "EC.S.4",
+      "tier": "1b",
+      "group": "Mô phỏng",
+      "title": "Trễ điều khiển 0–100 ms",
+      "threshold": "≥ 18/20 seed",
+      "tests": [],
+      "fixed": {
+        "status": "CHUA_CO_TEST",
+        "note": "Chưa có test nào chạm tới ca này."
+      },
+      "todo": "test_ec_sim.py: hàng đợi lệnh trong env.apply, trễ 0–100 ms theo seed."
+    },
+    {
+      "id": "EC.S.5",
+      "tier": "1b",
+      "group": "Mô phỏng",
+      "title": "Không xuyên vật, không nổ",
+      "threshold": "qpos/qvel/qacc hữu hạn, 0 cảnh báo MuJoCo, lún ≤ 2 mm, khối không dưới mặt bàn",
+      "tests": [],
+      "fixed": {
+        "status": "CHUA_CO_TEST",
+        "note": "Chưa có test nào chạm tới ca này."
+      },
+      "todo": "test_ec_sim.py: bộ kiểm ổn định dùng chung cho mọi ca S."
+    },
+    {
+      "id": "EC.K.1",
+      "tier": "1b",
+      "group": "Chạy dài",
+      "title": "Teleop 2 giờ (đồng hồ ảo)",
+      "threshold": "lỡ hạn ≤ 1% ở mọi cửa sổ 10 phút, không tăng dần; heap ≤ +10%",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/scheduler.test.ts",
+          "match": "T2.1",
+          "code": "T2.1"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/worker.test.ts",
+          "match": "T2.3",
+          "code": "T2.3"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/feetech/test/faults.test.ts",
+          "match": "fault.soak",
+          "code": "fault.soak"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/ec/ec-soak.test.ts",
+          "match": "EC.K.1:",
+          "code": "EC.K.1",
+          "planned": true
+        }
+      ],
+      "partial": "test hiện có chỉ chạy 10 phút ảo; chưa có 2 giờ và số đo heap"
+    },
+    {
+      "id": "EC.K.2",
+      "tier": "1b",
+      "group": "Chạy dài",
+      "title": "Ghi lặp 2 giờ (đồng hồ ảo)",
+      "threshold": "số mẫu đúng; handle và khung mở về 0 sau mỗi episode; heap ≤ +10%",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/twin-record.test.ts",
+          "match": "3 episode × 60 s",
+          "code": "3 episode × 60 s"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/ec/ec-soak.test.ts",
+          "match": "EC.K.2:",
+          "code": "EC.K.2",
+          "planned": true
+        }
+      ],
+      "partial": "test hiện có chỉ 3 episode; ML.15 (E2E_PERF) chỉ đo, không chặn"
+    },
+    {
+      "id": "EC.K.3",
+      "tier": "1b",
+      "group": "Chạy dài",
+      "title": "Chạy policy 2 giờ (đồng hồ ảo)",
+      "threshold": "hàng đợi ≥ 1 ở mọi tick; 0 lệnh ngoài biên; heap ≤ +10%",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/policy-remote/test/rollout-bridge.test.ts",
+          "match": "T5.2",
+          "code": "T5.2"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/runtime/test/ec/ec-soak.test.ts",
+          "match": "EC.K.3:",
+          "code": "EC.K.3",
+          "planned": true
+        }
+      ],
+      "partial": "test hiện có chỉ 5 phút ảo"
+    },
+    {
+      "id": "EC.K.4",
+      "tier": "1b",
+      "group": "Chạy dài",
+      "title": "Studio trong trình duyệt, 2 giờ đồng hồ thật",
+      "threshold": "heap trang và worker ≤ +10%; lỡ khung không tăng dần; 0 lỗi console, 0 crash",
+      "tests": [],
+      "fixed": {
+        "status": "CHUA_CO_TEST",
+        "note": "Chưa có test nào chạm tới ca này."
+      },
+      "todo": "apps/studio/e2e/ec-soak.spec.ts (E2E_SOAK=1), đo heap qua CDP."
+    },
+    {
+      "id": "EC.K.5",
+      "tier": "1b",
+      "group": "Chạy dài",
+      "title": "Sim MuJoCo 2 giờ",
+      "threshold": "RSS ≤ +10% sau khởi động; thời gian mỗi bước không tăng dần; 0 cảnh báo",
+      "tests": [],
+      "fixed": {
+        "status": "CHUA_CO_TEST",
+        "note": "Chưa có test nào chạm tới ca này."
+      },
+      "todo": "tools/sim-m1lite/soak.py kèm một test bản rút gọn 2 phút."
+    },
+    {
+      "id": "EC.F.1",
+      "tier": "1b",
+      "group": "Fuzz",
+      "title": "Giao thức servo, tầng gói",
+      "threshold": "0 crash sau 10.000 ca",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/feetech/test/vbus-e2e.test.ts",
+          "match": "e2e.garbage",
+          "code": "e2e.garbage"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/feetech/test/vbus-e2e.test.ts",
+          "match": "e2e.checksum",
+          "code": "e2e.checksum"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/feetech/test/ec-fuzz.test.ts",
+          "match": "EC.F.1:",
+          "code": "EC.F.1"
+        }
+      ]
+    },
+    {
+      "id": "EC.F.2",
+      "tier": "1b",
+      "group": "Fuzz",
+      "title": "Giao thức servo, tầng bus",
+      "threshold": "0 crash; lỗi luôn là BusError mã bus.*; retry ≤ giới hạn",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/feetech/test/faults.test.ts",
+          "match": "fault.soak",
+          "code": "fault.soak"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/feetech/test/ec-fuzz.test.ts",
+          "match": "EC.F.2:",
+          "code": "EC.F.2"
+        }
+      ]
+    },
+    {
+      "id": "EC.F.3",
+      "tier": "1b",
+      "group": "Fuzz",
+      "title": "Layout M1 bản gọn (JSON)",
+      "threshold": "0 crash sau 10.000 ca; TS và Python cùng phán quyết",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/hal/test/m1-lite-layout.test.ts",
+          "match": "fail closed",
+          "code": "fail closed"
+        },
+        {
+          "kind": "pytest",
+          "file": "python/lerobot-robot-faibot-m1-lite/tests/test_layout.py",
+          "match": "test_same_verdict_as_ts",
+          "code": "test_same_verdict_as_ts"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/hal/test/ec-fuzz-layout.test.ts",
+          "match": "EC.F.3:",
+          "code": "EC.F.3"
+        }
+      ],
+      "partial": "thiếu đối chiếu Python trên cùng ca fuzz (kho ca dùng chung, chạy đêm)"
+    },
+    {
+      "id": "EC.F.4",
+      "tier": "1b",
+      "group": "Fuzz",
+      "title": "File calibration (JSON)",
+      "threshold": "0 crash sau 10.000 ca trên 3 bộ đọc",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/ec/fuzz-calibration.test.ts",
+          "match": "EC.F.4:",
+          "code": "EC.F.4 (bộ đọc lerobot-compat)"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/calibration.test.ts",
+          "match": "từ chối file sai",
+          "code": "từ chối file sai"
+        },
+        {
+          "kind": "vitest",
+          "file": "apps/studio/src/calibration/ec-fuzz.test.ts",
+          "match": "EC.F.4:",
+          "code": "EC.F.4 (bộ đọc Studio)"
+        }
+      ]
+    },
+    {
+      "id": "EC.F.5",
+      "tier": "1b",
+      "group": "Fuzz",
+      "title": "Meta dataset (JSON)",
+      "threshold": "0 crash sau 10.000 ca; kho không đổi khi bị từ chối",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/m1-lite-dataset.test.ts",
+          "match": "checkM1LiteInfo",
+          "code": "checkM1LiteInfo"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/recovery.test.ts",
+          "match": "meta_invalid",
+          "code": "meta_invalid"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/lerobot-compat/test/ec-fuzz.test.ts",
+          "match": "EC.F.5:",
+          "code": "EC.F.5"
+        }
+      ]
+    },
+    {
+      "id": "EC.F.6",
+      "tier": "1b",
+      "group": "Fuzz",
+      "title": "Policy và bridge",
+      "threshold": "0 crash sau 10.000 ca",
+      "tests": [
+        {
+          "kind": "vitest",
+          "file": "packages/policy-remote/src/protocol.test.ts",
+          "match": "mẫu phải từ chối",
+          "code": "mẫu phải từ chối"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/policy-remote/src/bridge-url.test.ts",
+          "match": "không mở đường cho bridge",
+          "code": "không mở đường cho bridge"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/policy-remote/src/ec-fuzz.test.ts",
+          "match": "EC.F.6:",
+          "code": "EC.F.6 (bridge)"
+        },
+        {
+          "kind": "vitest",
+          "file": "packages/policy/src/onnx/ec-fuzz-model-policy.test.ts",
+          "match": "EC.F.6:",
+          "code": "EC.F.6 (model.policy.json)"
+        }
+      ]
+    }
+  ]
+}

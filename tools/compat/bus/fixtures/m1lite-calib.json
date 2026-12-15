@@ -1,0 +1,3285 @@
+{
+  "format": "faibotic-compat/m1lite-calib@1",
+  "lerobot_version": "0.6.1",
+  "producer": "lerobot",
+  "sts3095": {
+    "model_number": 2569,
+    "resolution": 4096,
+    "verified": false
+  },
+  "cases": [
+    {
+      "name": "single",
+      "layout": {
+        "format": "faibot-m1-lite-servos/1",
+        "name": "single",
+        "hardwareVerified": false,
+        "note": "Cấu hình mặc định (servo đơn, đã chốt). Bus, ID, model CHƯA XÁC MINH trên phần cứng. Tay AM-ARM200 nguyên (STS3095 ở pan, vai, khuỷu; STS3215 còn lại), bus và ID theo AlohaMini (câu R-3): bus left là tay trái, bánh 8-10, lift 11; bus right là tay phải. ID 5 để trống vì là wrist_yaw của AlohaMini, khoá cơ khí ở bản 5+1. Model bánh chờ câu R-2.",
+        "buses": ["left", "right"],
+        "arm": {
+          "arm_left_shoulder_pan": {
+            "a": {
+              "bus": "left",
+              "id": 1,
+              "model": "sts3095"
+            }
+          },
+          "arm_left_shoulder_lift": {
+            "a": {
+              "bus": "left",
+              "id": 2,
+              "model": "sts3095"
+            }
+          },
+          "arm_left_elbow_flex": {
+            "a": {
+              "bus": "left",
+              "id": 3,
+              "model": "sts3095"
+            }
+          },
+          "arm_left_wrist_flex": {
+            "a": {
+              "bus": "left",
+              "id": 4,
+              "model": "sts3215"
+            }
+          },
+          "arm_left_wrist_roll": {
+            "a": {
+              "bus": "left",
+              "id": 6,
+              "model": "sts3215"
+            }
+          },
+          "arm_left_gripper": {
+            "a": {
+              "bus": "left",
+              "id": 7,
+              "model": "sts3215"
+            }
+          },
+          "arm_right_shoulder_pan": {
+            "a": {
+              "bus": "right",
+              "id": 1,
+              "model": "sts3095"
+            }
+          },
+          "arm_right_shoulder_lift": {
+            "a": {
+              "bus": "right",
+              "id": 2,
+              "model": "sts3095"
+            }
+          },
+          "arm_right_elbow_flex": {
+            "a": {
+              "bus": "right",
+              "id": 3,
+              "model": "sts3095"
+            }
+          },
+          "arm_right_wrist_flex": {
+            "a": {
+              "bus": "right",
+              "id": 4,
+              "model": "sts3215"
+            }
+          },
+          "arm_right_wrist_roll": {
+            "a": {
+              "bus": "right",
+              "id": 6,
+              "model": "sts3215"
+            }
+          },
+          "arm_right_gripper": {
+            "a": {
+              "bus": "right",
+              "id": 7,
+              "model": "sts3215"
+            }
+          }
+        },
+        "wheels": {
+          "base_left_wheel": {
+            "bus": "left",
+            "id": 8,
+            "model": "sts3215"
+          },
+          "base_back_wheel": {
+            "bus": "left",
+            "id": 9,
+            "model": "sts3215"
+          },
+          "base_right_wheel": {
+            "bus": "left",
+            "id": 10,
+            "model": "sts3215"
+          }
+        },
+        "lift": {
+          "bus": "left",
+          "id": 11,
+          "model": "sts3095"
+        }
+      },
+      "scenario": {
+        "init": {
+          "arm_left_shoulder_pan": {
+            "actual": 1500,
+            "Homing_Offset": -400,
+            "Min_Position_Limit": 10,
+            "Max_Position_Limit": 4000,
+            "Operating_Mode": 3
+          },
+          "arm_left_shoulder_lift": {
+            "actual": 1537,
+            "Homing_Offset": -227,
+            "Min_Position_Limit": 11,
+            "Max_Position_Limit": 3999,
+            "Operating_Mode": 0
+          },
+          "arm_left_elbow_flex": {
+            "actual": 1574,
+            "Homing_Offset": -54,
+            "Min_Position_Limit": 12,
+            "Max_Position_Limit": 3998,
+            "Operating_Mode": 0
+          },
+          "arm_left_wrist_flex": {
+            "actual": 1611,
+            "Homing_Offset": 119,
+            "Min_Position_Limit": 13,
+            "Max_Position_Limit": 3997,
+            "Operating_Mode": 3
+          },
+          "arm_left_wrist_roll": {
+            "actual": 1648,
+            "Homing_Offset": 292,
+            "Min_Position_Limit": 14,
+            "Max_Position_Limit": 3996,
+            "Operating_Mode": 0
+          },
+          "arm_left_gripper": {
+            "actual": 1685,
+            "Homing_Offset": -336,
+            "Min_Position_Limit": 15,
+            "Max_Position_Limit": 3995,
+            "Operating_Mode": 0
+          },
+          "arm_right_shoulder_pan": {
+            "actual": 1722,
+            "Homing_Offset": -163,
+            "Min_Position_Limit": 16,
+            "Max_Position_Limit": 3994,
+            "Operating_Mode": 3
+          },
+          "arm_right_shoulder_lift": {
+            "actual": 1759,
+            "Homing_Offset": 10,
+            "Min_Position_Limit": 17,
+            "Max_Position_Limit": 3993,
+            "Operating_Mode": 0
+          },
+          "arm_right_elbow_flex": {
+            "actual": 1796,
+            "Homing_Offset": 183,
+            "Min_Position_Limit": 18,
+            "Max_Position_Limit": 3992,
+            "Operating_Mode": 0
+          },
+          "arm_right_wrist_flex": {
+            "actual": 1833,
+            "Homing_Offset": 356,
+            "Min_Position_Limit": 19,
+            "Max_Position_Limit": 3991,
+            "Operating_Mode": 3
+          },
+          "arm_right_wrist_roll": {
+            "actual": 1870,
+            "Homing_Offset": -272,
+            "Min_Position_Limit": 20,
+            "Max_Position_Limit": 3990,
+            "Operating_Mode": 0
+          },
+          "arm_right_gripper": {
+            "actual": 1907,
+            "Homing_Offset": -99,
+            "Min_Position_Limit": 21,
+            "Max_Position_Limit": 3989,
+            "Operating_Mode": 0
+          },
+          "base_left_wheel": {
+            "actual": 1944,
+            "Homing_Offset": 74,
+            "Min_Position_Limit": 22,
+            "Max_Position_Limit": 3988,
+            "Operating_Mode": 1
+          },
+          "base_back_wheel": {
+            "actual": 1981,
+            "Homing_Offset": 247,
+            "Min_Position_Limit": 23,
+            "Max_Position_Limit": 3987,
+            "Operating_Mode": 1
+          },
+          "base_right_wheel": {
+            "actual": 2018,
+            "Homing_Offset": -381,
+            "Min_Position_Limit": 24,
+            "Max_Position_Limit": 3986,
+            "Operating_Mode": 1
+          }
+        },
+        "center": {
+          "arm_left_shoulder_pan": 1200,
+          "arm_left_shoulder_lift": 1597,
+          "arm_left_elbow_flex": 1994,
+          "arm_left_wrist_flex": 2391,
+          "arm_left_wrist_roll": 2788,
+          "arm_left_gripper": 1485,
+          "arm_right_shoulder_pan": 1882,
+          "arm_right_shoulder_lift": 2279,
+          "arm_right_elbow_flex": 2676,
+          "arm_right_wrist_flex": 1373,
+          "arm_right_wrist_roll": 1770,
+          "arm_right_gripper": 2167,
+          "base_left_wheel": 3012,
+          "base_back_wheel": 3013,
+          "base_right_wheel": 3014
+        },
+        "range": [
+          {
+            "arm_left_shoulder_pan": 1200,
+            "arm_left_shoulder_lift": 1597,
+            "arm_left_elbow_flex": 1994,
+            "arm_left_wrist_flex": 2391,
+            "arm_left_wrist_roll": 2788,
+            "arm_left_gripper": 1485,
+            "arm_right_shoulder_pan": 1882,
+            "arm_right_shoulder_lift": 2279,
+            "arm_right_elbow_flex": 2676,
+            "arm_right_wrist_flex": 1373,
+            "arm_right_wrist_roll": 1770,
+            "arm_right_gripper": 2167,
+            "base_left_wheel": 3012,
+            "base_back_wheel": 3013,
+            "base_right_wheel": 3014
+          },
+          {
+            "arm_left_shoulder_pan": 900,
+            "arm_left_shoulder_lift": 1280,
+            "arm_left_elbow_flex": 1660,
+            "arm_left_wrist_flex": 2040,
+            "arm_left_wrist_roll": 2420,
+            "arm_left_gripper": 1100,
+            "arm_right_shoulder_pan": 1480,
+            "arm_right_shoulder_lift": 1860,
+            "arm_right_elbow_flex": 2240,
+            "arm_right_wrist_flex": 920,
+            "arm_right_wrist_roll": 1300,
+            "arm_right_gripper": 1680,
+            "base_left_wheel": 3112,
+            "base_back_wheel": 3113,
+            "base_right_wheel": 3114
+          },
+          {
+            "arm_left_shoulder_pan": 1480,
+            "arm_left_shoulder_lift": 1900,
+            "arm_left_elbow_flex": 2320,
+            "arm_left_wrist_flex": 2740,
+            "arm_left_wrist_roll": 3160,
+            "arm_left_gripper": 1880,
+            "arm_right_shoulder_pan": 2300,
+            "arm_right_shoulder_lift": 2720,
+            "arm_right_elbow_flex": 3140,
+            "arm_right_wrist_flex": 1860,
+            "arm_right_wrist_roll": 2280,
+            "arm_right_gripper": 2700,
+            "base_left_wheel": 3212,
+            "base_back_wheel": 3213,
+            "base_right_wheel": 3214
+          },
+          {
+            "arm_left_shoulder_pan": 1050,
+            "arm_left_shoulder_lift": 1446,
+            "arm_left_elbow_flex": 1842,
+            "arm_left_wrist_flex": 2238,
+            "arm_left_wrist_roll": 2634,
+            "arm_left_gripper": 1330,
+            "arm_right_shoulder_pan": 1726,
+            "arm_right_shoulder_lift": 2122,
+            "arm_right_elbow_flex": 2518,
+            "arm_right_wrist_flex": 1214,
+            "arm_right_wrist_roll": 1610,
+            "arm_right_gripper": 2006,
+            "base_left_wheel": 3312,
+            "base_back_wheel": 3313,
+            "base_right_wheel": 3314
+          },
+          {
+            "arm_left_shoulder_pan": 1700,
+            "arm_left_shoulder_lift": 2108,
+            "arm_left_elbow_flex": 2516,
+            "arm_left_wrist_flex": 2924,
+            "arm_left_wrist_roll": 3332,
+            "arm_left_gripper": 2040,
+            "arm_right_shoulder_pan": 2448,
+            "arm_right_shoulder_lift": 2856,
+            "arm_right_elbow_flex": 3264,
+            "arm_right_wrist_flex": 1972,
+            "arm_right_wrist_roll": 2380,
+            "arm_right_gripper": 2788,
+            "base_left_wheel": 3412,
+            "base_back_wheel": 3413,
+            "base_right_wheel": 3414
+          },
+          {
+            "arm_left_shoulder_pan": 1200,
+            "arm_left_shoulder_lift": 1597,
+            "arm_left_elbow_flex": 1994,
+            "arm_left_wrist_flex": 2391,
+            "arm_left_wrist_roll": 2788,
+            "arm_left_gripper": 1485,
+            "arm_right_shoulder_pan": 1882,
+            "arm_right_shoulder_lift": 2279,
+            "arm_right_elbow_flex": 2676,
+            "arm_right_wrist_flex": 3473,
+            "arm_right_wrist_roll": 1770,
+            "arm_right_gripper": 2167,
+            "base_left_wheel": 3512,
+            "base_back_wheel": 3513,
+            "base_right_wheel": 3514
+          }
+        ],
+        "state": {
+          "arm_left_shoulder_pan": 1000,
+          "arm_left_shoulder_lift": 1458,
+          "arm_left_elbow_flex": 1916,
+          "arm_left_wrist_flex": 2374,
+          "arm_left_wrist_roll": 2832,
+          "arm_left_gripper": 1590,
+          "arm_right_shoulder_pan": 2048,
+          "arm_right_shoulder_lift": 2106,
+          "arm_right_elbow_flex": 2564,
+          "arm_right_wrist_flex": 1322,
+          "arm_right_wrist_roll": 1780,
+          "arm_right_gripper": 2238,
+          "base_left_wheel": 3012,
+          "base_back_wheel": 3013,
+          "base_right_wheel": 3014
+        },
+        "action": {
+          "arm_left_shoulder_pan.pos": 5.5,
+          "arm_left_shoulder_lift.pos": -7.25,
+          "arm_left_elbow_flex.pos": 12.345,
+          "arm_left_wrist_flex.pos": -0.05,
+          "arm_left_wrist_roll.pos": 19.99,
+          "arm_left_gripper.pos": 37.5,
+          "arm_right_shoulder_pan.pos": 5.5,
+          "arm_right_shoulder_lift.pos": -7.25,
+          "arm_right_elbow_flex.pos": 12.345,
+          "arm_right_wrist_flex.pos": -0.05,
+          "arm_right_wrist_roll.pos": 19.99,
+          "arm_right_gripper.pos": 62.25
+        }
+      },
+      "calibration_json": "{\n    \"arm_left_shoulder_pan\": {\n        \"id\": 1,\n        \"drive_mode\": 0,\n        \"homing_offset\": -847,\n        \"range_min\": 1747,\n        \"range_max\": 2547\n    },\n    \"arm_left_shoulder_lift\": {\n        \"id\": 2,\n        \"drive_mode\": 0,\n        \"homing_offset\": -450,\n        \"range_min\": 1730,\n        \"range_max\": 2558\n    },\n    \"arm_left_elbow_flex\": {\n        \"id\": 3,\n        \"drive_mode\": 0,\n        \"homing_offset\": -53,\n        \"range_min\": 1713,\n        \"range_max\": 2569\n    },\n    \"arm_left_wrist_flex\": {\n        \"id\": 4,\n        \"drive_mode\": 0,\n        \"homing_offset\": 344,\n        \"range_min\": 1696,\n        \"range_max\": 2580\n    },\n    \"arm_left_wrist_roll\": {\n        \"id\": 6,\n        \"drive_mode\": 0,\n        \"homing_offset\": 741,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    },\n    \"arm_left_gripper\": {\n        \"id\": 7,\n        \"drive_mode\": 0,\n        \"homing_offset\": -562,\n        \"range_min\": 1662,\n        \"range_max\": 2602\n    },\n    \"arm_right_shoulder_pan\": {\n        \"id\": 1,\n        \"drive_mode\": 0,\n        \"homing_offset\": -165,\n        \"range_min\": 1645,\n        \"range_max\": 2613\n    },\n    \"arm_right_shoulder_lift\": {\n        \"id\": 2,\n        \"drive_mode\": 0,\n        \"homing_offset\": 232,\n        \"range_min\": 1628,\n        \"range_max\": 2624\n    },\n    \"arm_right_elbow_flex\": {\n        \"id\": 3,\n        \"drive_mode\": 0,\n        \"homing_offset\": 629,\n        \"range_min\": 1611,\n        \"range_max\": 2635\n    },\n    \"arm_right_wrist_flex\": {\n        \"id\": 4,\n        \"drive_mode\": 0,\n        \"homing_offset\": -674,\n        \"range_min\": 51,\n        \"range_max\": 2646\n    },\n    \"arm_right_wrist_roll\": {\n        \"id\": 6,\n        \"drive_mode\": 0,\n        \"homing_offset\": -277,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    },\n    \"arm_right_gripper\": {\n        \"id\": 7,\n        \"drive_mode\": 0,\n        \"homing_offset\": 120,\n        \"range_min\": 1560,\n        \"range_max\": 2668\n    },\n    \"base_left_wheel\": {\n        \"id\": 8,\n        \"drive_mode\": 0,\n        \"homing_offset\": 0,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    },\n    \"base_back_wheel\": {\n        \"id\": 9,\n        \"drive_mode\": 0,\n        \"homing_offset\": 0,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    },\n    \"base_right_wheel\": {\n        \"id\": 10,\n        \"drive_mode\": 0,\n        \"homing_offset\": 0,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    }\n}",
+      "writes": {
+        "arm_left_shoulder_pan": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2895],
+          ["Homing_Offset", 2895],
+          ["Min_Position_Limit", 1747],
+          ["Max_Position_Limit", 2547]
+        ],
+        "arm_left_shoulder_lift": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2498],
+          ["Homing_Offset", 2498],
+          ["Min_Position_Limit", 1730],
+          ["Max_Position_Limit", 2558]
+        ],
+        "arm_left_elbow_flex": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2101],
+          ["Homing_Offset", 2101],
+          ["Min_Position_Limit", 1713],
+          ["Max_Position_Limit", 2569]
+        ],
+        "arm_left_wrist_flex": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 344],
+          ["Homing_Offset", 344],
+          ["Min_Position_Limit", 1696],
+          ["Max_Position_Limit", 2580]
+        ],
+        "arm_left_wrist_roll": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 741],
+          ["Homing_Offset", 741],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095]
+        ],
+        "arm_left_gripper": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2610],
+          ["Homing_Offset", 2610],
+          ["Min_Position_Limit", 1662],
+          ["Max_Position_Limit", 2602]
+        ],
+        "arm_right_shoulder_pan": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2213],
+          ["Homing_Offset", 2213],
+          ["Min_Position_Limit", 1645],
+          ["Max_Position_Limit", 2613]
+        ],
+        "arm_right_shoulder_lift": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 232],
+          ["Homing_Offset", 232],
+          ["Min_Position_Limit", 1628],
+          ["Max_Position_Limit", 2624]
+        ],
+        "arm_right_elbow_flex": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 629],
+          ["Homing_Offset", 629],
+          ["Min_Position_Limit", 1611],
+          ["Max_Position_Limit", 2635]
+        ],
+        "arm_right_wrist_flex": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2722],
+          ["Homing_Offset", 2722],
+          ["Min_Position_Limit", 51],
+          ["Max_Position_Limit", 2646]
+        ],
+        "arm_right_wrist_roll": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2325],
+          ["Homing_Offset", 2325],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095]
+        ],
+        "arm_right_gripper": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 120],
+          ["Homing_Offset", 120],
+          ["Min_Position_Limit", 1560],
+          ["Max_Position_Limit", 2668]
+        ],
+        "base_left_wheel": [
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095]
+        ],
+        "base_back_wheel": [
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095]
+        ],
+        "base_right_wheel": [
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095]
+        ]
+      },
+      "registers": {
+        "arm_left_shoulder_pan": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2895,
+          "Min_Position_Limit": 1747,
+          "Max_Position_Limit": 2547
+        },
+        "arm_left_shoulder_lift": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2498,
+          "Min_Position_Limit": 1730,
+          "Max_Position_Limit": 2558
+        },
+        "arm_left_elbow_flex": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2101,
+          "Min_Position_Limit": 1713,
+          "Max_Position_Limit": 2569
+        },
+        "arm_left_wrist_flex": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 344,
+          "Min_Position_Limit": 1696,
+          "Max_Position_Limit": 2580
+        },
+        "arm_left_wrist_roll": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 741,
+          "Min_Position_Limit": 0,
+          "Max_Position_Limit": 4095
+        },
+        "arm_left_gripper": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2610,
+          "Min_Position_Limit": 1662,
+          "Max_Position_Limit": 2602
+        },
+        "base_left_wheel": {
+          "Operating_Mode": 1,
+          "Homing_Offset": 0,
+          "Min_Position_Limit": 0,
+          "Max_Position_Limit": 4095
+        },
+        "base_back_wheel": {
+          "Operating_Mode": 1,
+          "Homing_Offset": 0,
+          "Min_Position_Limit": 0,
+          "Max_Position_Limit": 4095
+        },
+        "base_right_wheel": {
+          "Operating_Mode": 1,
+          "Homing_Offset": 0,
+          "Min_Position_Limit": 0,
+          "Max_Position_Limit": 4095
+        },
+        "arm_right_shoulder_pan": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2213,
+          "Min_Position_Limit": 1645,
+          "Max_Position_Limit": 2613
+        },
+        "arm_right_shoulder_lift": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 232,
+          "Min_Position_Limit": 1628,
+          "Max_Position_Limit": 2624
+        },
+        "arm_right_elbow_flex": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 629,
+          "Min_Position_Limit": 1611,
+          "Max_Position_Limit": 2635
+        },
+        "arm_right_wrist_flex": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2722,
+          "Min_Position_Limit": 51,
+          "Max_Position_Limit": 2646
+        },
+        "arm_right_wrist_roll": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2325,
+          "Min_Position_Limit": 0,
+          "Max_Position_Limit": 4095
+        },
+        "arm_right_gripper": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 120,
+          "Min_Position_Limit": 1560,
+          "Max_Position_Limit": 2668
+        }
+      },
+      "normalize": {
+        "arm_left_shoulder_pan": [
+          [0, -188.74725274725276],
+          [1, -188.65934065934067],
+          [1746, -35.252747252747255],
+          [1747, -35.16483516483517],
+          [1748, -35.07692307692308],
+          [2047, -8.791208791208792],
+          [2147, 0.0],
+          [2148, 0.08791208791208792],
+          [2546, 35.07692307692308],
+          [2547, 35.16483516483517],
+          [2548, 35.252747252747255],
+          [4095, 171.25274725274724]
+        ],
+        "arm_left_shoulder_lift": [
+          [0, -188.4835164835165],
+          [1, -188.3956043956044],
+          [1729, -36.48351648351648],
+          [1730, -36.395604395604394],
+          [1731, -36.30769230769231],
+          [2047, -8.527472527472527],
+          [2144, 0.0],
+          [2145, 0.08791208791208792],
+          [2557, 36.30769230769231],
+          [2558, 36.395604395604394],
+          [2559, 36.48351648351648],
+          [4095, 171.5164835164835]
+        ],
+        "arm_left_elbow_flex": [
+          [0, -188.21978021978023],
+          [1, -188.13186813186815],
+          [1712, -37.714285714285715],
+          [1713, -37.62637362637363],
+          [1714, -37.53846153846154],
+          [2047, -8.263736263736265],
+          [2141, 0.0],
+          [2142, 0.08791208791208792],
+          [2568, 37.53846153846154],
+          [2569, 37.62637362637363],
+          [2570, 37.714285714285715],
+          [4095, 171.78021978021977]
+        ],
+        "arm_left_wrist_flex": [
+          [0, -187.95604395604394],
+          [1, -187.86813186813185],
+          [1695, -38.94505494505494],
+          [1696, -38.857142857142854],
+          [1697, -38.76923076923077],
+          [2047, -8.0],
+          [2138, 0.0],
+          [2139, 0.08791208791208792],
+          [2579, 38.76923076923077],
+          [2580, 38.857142857142854],
+          [2581, 38.94505494505494],
+          [4095, 172.04395604395606]
+        ],
+        "arm_left_wrist_roll": [
+          [0, -180.0],
+          [1, -179.9120879120879],
+          [2047, -0.04395604395604396],
+          [2048, 0.04395604395604396],
+          [4094, 179.9120879120879],
+          [4095, 180.0]
+        ],
+        "arm_left_gripper": [
+          [0, 0.0],
+          [1, 0.0],
+          [1661, 0.0],
+          [1662, 0.0],
+          [1663, 0.10638297872340426],
+          [2047, 40.95744680851064],
+          [2132, 50.0],
+          [2133, 50.10638297872341],
+          [2601, 99.8936170212766],
+          [2602, 100.0],
+          [2603, 100.0],
+          [4095, 100.0]
+        ],
+        "base_left_wheel": [
+          [0, -100.0],
+          [1, -99.95115995115995],
+          [2047, -0.024420024420024333],
+          [2048, 0.024420024420024333],
+          [4094, 99.95115995115995],
+          [4095, 100.0]
+        ],
+        "base_back_wheel": [
+          [0, -100.0],
+          [1, -99.95115995115995],
+          [2047, -0.024420024420024333],
+          [2048, 0.024420024420024333],
+          [4094, 99.95115995115995],
+          [4095, 100.0]
+        ],
+        "base_right_wheel": [
+          [0, -100.0],
+          [1, -99.95115995115995],
+          [2047, -0.024420024420024333],
+          [2048, 0.024420024420024333],
+          [4094, 99.95115995115995],
+          [4095, 100.0]
+        ],
+        "arm_right_shoulder_pan": [
+          [0, -187.16483516483515],
+          [1, -187.07692307692307],
+          [1644, -42.637362637362635],
+          [1645, -42.54945054945055],
+          [1646, -42.46153846153846],
+          [2047, -7.208791208791209],
+          [2129, 0.0],
+          [2130, 0.08791208791208792],
+          [2612, 42.46153846153846],
+          [2613, 42.54945054945055],
+          [2614, 42.637362637362635],
+          [4095, 172.83516483516485]
+        ],
+        "arm_right_shoulder_lift": [
+          [0, -186.9010989010989],
+          [1, -186.8131868131868],
+          [1627, -43.86813186813187],
+          [1628, -43.78021978021978],
+          [1629, -43.69230769230769],
+          [2047, -6.945054945054945],
+          [2126, 0.0],
+          [2127, 0.08791208791208792],
+          [2623, 43.69230769230769],
+          [2624, 43.78021978021978],
+          [2625, 43.86813186813187],
+          [4095, 173.0989010989011]
+        ],
+        "arm_right_elbow_flex": [
+          [0, -186.63736263736263],
+          [1, -186.54945054945054],
+          [1610, -45.0989010989011],
+          [1611, -45.010989010989015],
+          [1612, -44.92307692307692],
+          [2047, -6.681318681318682],
+          [2123, 0.0],
+          [2124, 0.08791208791208792],
+          [2634, 44.92307692307692],
+          [2635, 45.010989010989015],
+          [2636, 45.0989010989011],
+          [4095, 173.36263736263737]
+        ],
+        "arm_right_wrist_flex": [
+          [0, -118.54945054945055],
+          [1, -118.46153846153847],
+          [50, -114.15384615384616],
+          [51, -114.06593406593407],
+          [52, -113.97802197802197],
+          [1348, -0.04395604395604396],
+          [1349, 0.04395604395604396],
+          [2047, 61.40659340659341],
+          [2645, 113.97802197802197],
+          [2646, 114.06593406593407],
+          [2647, 114.15384615384616],
+          [4095, 241.45054945054946]
+        ],
+        "arm_right_wrist_roll": [
+          [0, -180.0],
+          [1, -179.9120879120879],
+          [2047, -0.04395604395604396],
+          [2048, 0.04395604395604396],
+          [4094, 179.9120879120879],
+          [4095, 180.0]
+        ],
+        "arm_right_gripper": [
+          [0, 0.0],
+          [1, 0.0],
+          [1559, 0.0],
+          [1560, 0.0],
+          [1561, 0.09025270758122744],
+          [2047, 43.95306859205776],
+          [2114, 50.0],
+          [2115, 50.09025270758123],
+          [2667, 99.90974729241877],
+          [2668, 100.0],
+          [2669, 100.0],
+          [4095, 100.0]
+        ]
+      },
+      "unnormalize": {
+        "arm_left_shoulder_pan": [
+          [-180.0, 99],
+          [-90.5, 1117],
+          [-20.0, 1919],
+          [-0.05, 2146],
+          [0.0, 2147],
+          [0.05, 2147],
+          [0.3333333333333333, 2150],
+          [12.345, 2287],
+          [20.0, 2374],
+          [90.5, 3176],
+          [180.0, 4194]
+        ],
+        "arm_left_shoulder_lift": [
+          [-180.0, 96],
+          [-90.5, 1114],
+          [-20.0, 1916],
+          [-0.05, 2143],
+          [0.0, 2144],
+          [0.05, 2144],
+          [0.3333333333333333, 2147],
+          [12.345, 2284],
+          [20.0, 2371],
+          [90.5, 3173],
+          [180.0, 4191]
+        ],
+        "arm_left_elbow_flex": [
+          [-180.0, 93],
+          [-90.5, 1111],
+          [-20.0, 1913],
+          [-0.05, 2140],
+          [0.0, 2141],
+          [0.05, 2141],
+          [0.3333333333333333, 2144],
+          [12.345, 2281],
+          [20.0, 2368],
+          [90.5, 3170],
+          [180.0, 4188]
+        ],
+        "arm_left_wrist_flex": [
+          [-180.0, 90],
+          [-90.5, 1108],
+          [-20.0, 1910],
+          [-0.05, 2137],
+          [0.0, 2138],
+          [0.05, 2138],
+          [0.3333333333333333, 2141],
+          [12.345, 2278],
+          [20.0, 2365],
+          [90.5, 3167],
+          [180.0, 4185]
+        ],
+        "arm_left_wrist_roll": [
+          [-180.0, 0],
+          [-90.5, 1018],
+          [-20.0, 1820],
+          [-0.05, 2046],
+          [0.0, 2047],
+          [0.05, 2048],
+          [0.3333333333333333, 2051],
+          [12.345, 2187],
+          [20.0, 2275],
+          [90.5, 3076],
+          [180.0, 4095]
+        ],
+        "arm_left_gripper": [
+          [-5.0, 1662],
+          [0.0, 1662],
+          [0.1, 1662],
+          [33.333333333333336, 1975],
+          [50.0, 2132],
+          [99.9, 2601],
+          [100.0, 2602],
+          [105.0, 2602]
+        ],
+        "base_left_wheel": [
+          [-105.0, 0],
+          [-100.0, 0],
+          [-33.3, 1365],
+          [0.0, 2047],
+          [0.05, 2048],
+          [50.5, 3081],
+          [100.0, 4095],
+          [105.0, 4095]
+        ],
+        "base_back_wheel": [
+          [-105.0, 0],
+          [-100.0, 0],
+          [-33.3, 1365],
+          [0.0, 2047],
+          [0.05, 2048],
+          [50.5, 3081],
+          [100.0, 4095],
+          [105.0, 4095]
+        ],
+        "base_right_wheel": [
+          [-105.0, 0],
+          [-100.0, 0],
+          [-33.3, 1365],
+          [0.0, 2047],
+          [0.05, 2048],
+          [50.5, 3081],
+          [100.0, 4095],
+          [105.0, 4095]
+        ],
+        "arm_right_shoulder_pan": [
+          [-180.0, 81],
+          [-90.5, 1099],
+          [-20.0, 1901],
+          [-0.05, 2128],
+          [0.0, 2129],
+          [0.05, 2129],
+          [0.3333333333333333, 2132],
+          [12.345, 2269],
+          [20.0, 2356],
+          [90.5, 3158],
+          [180.0, 4176]
+        ],
+        "arm_right_shoulder_lift": [
+          [-180.0, 78],
+          [-90.5, 1096],
+          [-20.0, 1898],
+          [-0.05, 2125],
+          [0.0, 2126],
+          [0.05, 2126],
+          [0.3333333333333333, 2129],
+          [12.345, 2266],
+          [20.0, 2353],
+          [90.5, 3155],
+          [180.0, 4173]
+        ],
+        "arm_right_elbow_flex": [
+          [-180.0, 75],
+          [-90.5, 1093],
+          [-20.0, 1895],
+          [-0.05, 2122],
+          [0.0, 2123],
+          [0.05, 2123],
+          [0.3333333333333333, 2126],
+          [12.345, 2263],
+          [20.0, 2350],
+          [90.5, 3152],
+          [180.0, 4170]
+        ],
+        "arm_right_wrist_flex": [
+          [-180.0, -699],
+          [-90.5, 319],
+          [-20.0, 1121],
+          [-0.05, 1347],
+          [0.0, 1348],
+          [0.05, 1349],
+          [0.3333333333333333, 1352],
+          [12.345, 1488],
+          [20.0, 1576],
+          [90.5, 2377],
+          [180.0, 3396]
+        ],
+        "arm_right_wrist_roll": [
+          [-180.0, 0],
+          [-90.5, 1018],
+          [-20.0, 1820],
+          [-0.05, 2046],
+          [0.0, 2047],
+          [0.05, 2048],
+          [0.3333333333333333, 2051],
+          [12.345, 2187],
+          [20.0, 2275],
+          [90.5, 3076],
+          [180.0, 4095]
+        ],
+        "arm_right_gripper": [
+          [-5.0, 1560],
+          [0.0, 1560],
+          [0.1, 1561],
+          [33.333333333333336, 1929],
+          [50.0, 2114],
+          [99.9, 2666],
+          [100.0, 2668],
+          [105.0, 2668]
+        ]
+      },
+      "state": {
+        "arm_left_shoulder_pan": -26.373626373626372,
+        "arm_left_shoulder_lift": -20.747252747252748,
+        "arm_left_elbow_flex": -15.12087912087912,
+        "arm_left_wrist_flex": -9.494505494505495,
+        "arm_left_wrist_roll": 3.8241758241758244,
+        "arm_left_gripper": 52.12765957446809,
+        "arm_right_shoulder_pan": 7.384615384615385,
+        "arm_right_shoulder_lift": -22.153846153846153,
+        "arm_right_elbow_flex": -16.52747252747253,
+        "arm_right_wrist_flex": 56.92307692307692,
+        "arm_right_wrist_roll": 0.8351648351648352,
+        "arm_right_gripper": 50.361010830324915
+      },
+      "goals": {
+        "arm_left_shoulder_pan": 2209,
+        "arm_left_shoulder_lift": 2061,
+        "arm_left_elbow_flex": 2281,
+        "arm_left_wrist_flex": 2137,
+        "arm_left_wrist_roll": 2274,
+        "arm_left_gripper": 2014,
+        "arm_right_shoulder_pan": 2191,
+        "arm_right_shoulder_lift": 2043,
+        "arm_right_elbow_flex": 2263,
+        "arm_right_wrist_flex": 1347,
+        "arm_right_wrist_roll": 2274,
+        "arm_right_gripper": 2249
+      }
+    },
+    {
+      "name": "paired",
+      "layout": {
+        "format": "faibot-m1-lite-servos/1",
+        "name": "paired",
+        "hardwareVerified": false,
+        "note": "Tuỳ chọn đã qua test bộ nạp, KHÔNG phải cấu hình bán (cấu hình bán là single, servo đơn). CHƯA XÁC MINH trên phần cứng. Như single, thêm servo B (STS3095, ID 12 vai nâng, 13 khuỷu, cùng bus với tay, lắp đối xứng nên sign -1) cho shoulder_lift và elbow_flex mỗi tay. ID B, dấu và ngưỡng cặp (mặc định SDK) là đề xuất, chưa đo.",
+        "buses": ["left", "right"],
+        "arm": {
+          "arm_left_shoulder_pan": {
+            "a": {
+              "bus": "left",
+              "id": 1,
+              "model": "sts3095"
+            }
+          },
+          "arm_left_shoulder_lift": {
+            "a": {
+              "bus": "left",
+              "id": 2,
+              "model": "sts3095"
+            },
+            "b": {
+              "bus": "left",
+              "id": 12,
+              "model": "sts3095",
+              "sign": -1
+            }
+          },
+          "arm_left_elbow_flex": {
+            "a": {
+              "bus": "left",
+              "id": 3,
+              "model": "sts3095"
+            },
+            "b": {
+              "bus": "left",
+              "id": 13,
+              "model": "sts3095",
+              "sign": -1
+            }
+          },
+          "arm_left_wrist_flex": {
+            "a": {
+              "bus": "left",
+              "id": 4,
+              "model": "sts3215"
+            }
+          },
+          "arm_left_wrist_roll": {
+            "a": {
+              "bus": "left",
+              "id": 6,
+              "model": "sts3215"
+            }
+          },
+          "arm_left_gripper": {
+            "a": {
+              "bus": "left",
+              "id": 7,
+              "model": "sts3215"
+            }
+          },
+          "arm_right_shoulder_pan": {
+            "a": {
+              "bus": "right",
+              "id": 1,
+              "model": "sts3095"
+            }
+          },
+          "arm_right_shoulder_lift": {
+            "a": {
+              "bus": "right",
+              "id": 2,
+              "model": "sts3095"
+            },
+            "b": {
+              "bus": "right",
+              "id": 12,
+              "model": "sts3095",
+              "sign": -1
+            }
+          },
+          "arm_right_elbow_flex": {
+            "a": {
+              "bus": "right",
+              "id": 3,
+              "model": "sts3095"
+            },
+            "b": {
+              "bus": "right",
+              "id": 13,
+              "model": "sts3095",
+              "sign": -1
+            }
+          },
+          "arm_right_wrist_flex": {
+            "a": {
+              "bus": "right",
+              "id": 4,
+              "model": "sts3215"
+            }
+          },
+          "arm_right_wrist_roll": {
+            "a": {
+              "bus": "right",
+              "id": 6,
+              "model": "sts3215"
+            }
+          },
+          "arm_right_gripper": {
+            "a": {
+              "bus": "right",
+              "id": 7,
+              "model": "sts3215"
+            }
+          }
+        },
+        "wheels": {
+          "base_left_wheel": {
+            "bus": "left",
+            "id": 8,
+            "model": "sts3215"
+          },
+          "base_back_wheel": {
+            "bus": "left",
+            "id": 9,
+            "model": "sts3215"
+          },
+          "base_right_wheel": {
+            "bus": "left",
+            "id": 10,
+            "model": "sts3215"
+          }
+        },
+        "lift": {
+          "bus": "left",
+          "id": 11,
+          "model": "sts3095"
+        },
+        "pairMonitor": {
+          "maxPosDiffDeg": 3,
+          "faultCycles": 3,
+          "maxLoadDiffRatio": 0.2,
+          "loadFloorPermille": 100
+        }
+      },
+      "scenario": {
+        "init": {
+          "arm_left_shoulder_pan": {
+            "actual": 1500,
+            "Homing_Offset": -400,
+            "Min_Position_Limit": 10,
+            "Max_Position_Limit": 4000,
+            "Operating_Mode": 3
+          },
+          "arm_left_shoulder_lift": {
+            "actual": 1537,
+            "Homing_Offset": -227,
+            "Min_Position_Limit": 11,
+            "Max_Position_Limit": 3999,
+            "Operating_Mode": 0
+          },
+          "arm_left_shoulder_lift_b": {
+            "actual": 1574,
+            "Homing_Offset": -54,
+            "Min_Position_Limit": 12,
+            "Max_Position_Limit": 3998,
+            "Operating_Mode": 0
+          },
+          "arm_left_elbow_flex": {
+            "actual": 1611,
+            "Homing_Offset": 119,
+            "Min_Position_Limit": 13,
+            "Max_Position_Limit": 3997,
+            "Operating_Mode": 3
+          },
+          "arm_left_elbow_flex_b": {
+            "actual": 1648,
+            "Homing_Offset": 292,
+            "Min_Position_Limit": 14,
+            "Max_Position_Limit": 3996,
+            "Operating_Mode": 0
+          },
+          "arm_left_wrist_flex": {
+            "actual": 1685,
+            "Homing_Offset": -336,
+            "Min_Position_Limit": 15,
+            "Max_Position_Limit": 3995,
+            "Operating_Mode": 0
+          },
+          "arm_left_wrist_roll": {
+            "actual": 1722,
+            "Homing_Offset": -163,
+            "Min_Position_Limit": 16,
+            "Max_Position_Limit": 3994,
+            "Operating_Mode": 3
+          },
+          "arm_left_gripper": {
+            "actual": 1759,
+            "Homing_Offset": 10,
+            "Min_Position_Limit": 17,
+            "Max_Position_Limit": 3993,
+            "Operating_Mode": 0
+          },
+          "arm_right_shoulder_pan": {
+            "actual": 1796,
+            "Homing_Offset": 183,
+            "Min_Position_Limit": 18,
+            "Max_Position_Limit": 3992,
+            "Operating_Mode": 0
+          },
+          "arm_right_shoulder_lift": {
+            "actual": 1833,
+            "Homing_Offset": 356,
+            "Min_Position_Limit": 19,
+            "Max_Position_Limit": 3991,
+            "Operating_Mode": 3
+          },
+          "arm_right_shoulder_lift_b": {
+            "actual": 1870,
+            "Homing_Offset": -272,
+            "Min_Position_Limit": 20,
+            "Max_Position_Limit": 3990,
+            "Operating_Mode": 0
+          },
+          "arm_right_elbow_flex": {
+            "actual": 1907,
+            "Homing_Offset": -99,
+            "Min_Position_Limit": 21,
+            "Max_Position_Limit": 3989,
+            "Operating_Mode": 0
+          },
+          "arm_right_elbow_flex_b": {
+            "actual": 1944,
+            "Homing_Offset": 74,
+            "Min_Position_Limit": 22,
+            "Max_Position_Limit": 3988,
+            "Operating_Mode": 3
+          },
+          "arm_right_wrist_flex": {
+            "actual": 1981,
+            "Homing_Offset": 247,
+            "Min_Position_Limit": 23,
+            "Max_Position_Limit": 3987,
+            "Operating_Mode": 0
+          },
+          "arm_right_wrist_roll": {
+            "actual": 2018,
+            "Homing_Offset": -381,
+            "Min_Position_Limit": 24,
+            "Max_Position_Limit": 3986,
+            "Operating_Mode": 0
+          },
+          "arm_right_gripper": {
+            "actual": 2055,
+            "Homing_Offset": -208,
+            "Min_Position_Limit": 25,
+            "Max_Position_Limit": 3985,
+            "Operating_Mode": 3
+          },
+          "base_left_wheel": {
+            "actual": 2092,
+            "Homing_Offset": -35,
+            "Min_Position_Limit": 26,
+            "Max_Position_Limit": 3984,
+            "Operating_Mode": 1
+          },
+          "base_back_wheel": {
+            "actual": 2129,
+            "Homing_Offset": 138,
+            "Min_Position_Limit": 27,
+            "Max_Position_Limit": 3983,
+            "Operating_Mode": 1
+          },
+          "base_right_wheel": {
+            "actual": 2166,
+            "Homing_Offset": 311,
+            "Min_Position_Limit": 28,
+            "Max_Position_Limit": 3982,
+            "Operating_Mode": 1
+          }
+        },
+        "center": {
+          "arm_left_shoulder_pan": 1200,
+          "arm_left_shoulder_lift": 1597,
+          "arm_left_shoulder_lift_b": 1994,
+          "arm_left_elbow_flex": 2391,
+          "arm_left_elbow_flex_b": 2788,
+          "arm_left_wrist_flex": 1485,
+          "arm_left_wrist_roll": 1882,
+          "arm_left_gripper": 2279,
+          "arm_right_shoulder_pan": 2676,
+          "arm_right_shoulder_lift": 1373,
+          "arm_right_shoulder_lift_b": 1770,
+          "arm_right_elbow_flex": 2167,
+          "arm_right_elbow_flex_b": 2564,
+          "arm_right_wrist_flex": 1261,
+          "arm_right_wrist_roll": 1658,
+          "arm_right_gripper": 2055,
+          "base_left_wheel": 3016,
+          "base_back_wheel": 3017,
+          "base_right_wheel": 3018
+        },
+        "range": [
+          {
+            "arm_left_shoulder_pan": 1200,
+            "arm_left_shoulder_lift": 1597,
+            "arm_left_shoulder_lift_b": 1994,
+            "arm_left_elbow_flex": 2391,
+            "arm_left_elbow_flex_b": 2788,
+            "arm_left_wrist_flex": 1485,
+            "arm_left_wrist_roll": 1882,
+            "arm_left_gripper": 2279,
+            "arm_right_shoulder_pan": 2676,
+            "arm_right_shoulder_lift": 1373,
+            "arm_right_shoulder_lift_b": 1770,
+            "arm_right_elbow_flex": 2167,
+            "arm_right_elbow_flex_b": 2564,
+            "arm_right_wrist_flex": 1261,
+            "arm_right_wrist_roll": 1658,
+            "arm_right_gripper": 2055,
+            "base_left_wheel": 3016,
+            "base_back_wheel": 3017,
+            "base_right_wheel": 3018
+          },
+          {
+            "arm_left_shoulder_pan": 900,
+            "arm_left_shoulder_lift": 1280,
+            "arm_left_shoulder_lift_b": 1660,
+            "arm_left_elbow_flex": 2040,
+            "arm_left_elbow_flex_b": 2420,
+            "arm_left_wrist_flex": 1100,
+            "arm_left_wrist_roll": 1480,
+            "arm_left_gripper": 1860,
+            "arm_right_shoulder_pan": 2240,
+            "arm_right_shoulder_lift": 920,
+            "arm_right_shoulder_lift_b": 1300,
+            "arm_right_elbow_flex": 1680,
+            "arm_right_elbow_flex_b": 2060,
+            "arm_right_wrist_flex": 740,
+            "arm_right_wrist_roll": 1120,
+            "arm_right_gripper": 1500,
+            "base_left_wheel": 3116,
+            "base_back_wheel": 3117,
+            "base_right_wheel": 3118
+          },
+          {
+            "arm_left_shoulder_pan": 1480,
+            "arm_left_shoulder_lift": 1900,
+            "arm_left_shoulder_lift_b": 2320,
+            "arm_left_elbow_flex": 2740,
+            "arm_left_elbow_flex_b": 3160,
+            "arm_left_wrist_flex": 1880,
+            "arm_left_wrist_roll": 2300,
+            "arm_left_gripper": 2720,
+            "arm_right_shoulder_pan": 3140,
+            "arm_right_shoulder_lift": 1860,
+            "arm_right_shoulder_lift_b": 2280,
+            "arm_right_elbow_flex": 2700,
+            "arm_right_elbow_flex_b": 3120,
+            "arm_right_wrist_flex": 1840,
+            "arm_right_wrist_roll": 2260,
+            "arm_right_gripper": 2680,
+            "base_left_wheel": 3216,
+            "base_back_wheel": 3217,
+            "base_right_wheel": 3218
+          },
+          {
+            "arm_left_shoulder_pan": 1050,
+            "arm_left_shoulder_lift": 1446,
+            "arm_left_shoulder_lift_b": 1842,
+            "arm_left_elbow_flex": 2238,
+            "arm_left_elbow_flex_b": 2634,
+            "arm_left_wrist_flex": 1330,
+            "arm_left_wrist_roll": 1726,
+            "arm_left_gripper": 2122,
+            "arm_right_shoulder_pan": 2518,
+            "arm_right_shoulder_lift": 1214,
+            "arm_right_shoulder_lift_b": 1610,
+            "arm_right_elbow_flex": 2006,
+            "arm_right_elbow_flex_b": 2402,
+            "arm_right_wrist_flex": 1098,
+            "arm_right_wrist_roll": 1494,
+            "arm_right_gripper": 1890,
+            "base_left_wheel": 3316,
+            "base_back_wheel": 3317,
+            "base_right_wheel": 3318
+          },
+          {
+            "arm_left_shoulder_pan": 1700,
+            "arm_left_shoulder_lift": 2108,
+            "arm_left_shoulder_lift_b": 2516,
+            "arm_left_elbow_flex": 2924,
+            "arm_left_elbow_flex_b": 3332,
+            "arm_left_wrist_flex": 2040,
+            "arm_left_wrist_roll": 2448,
+            "arm_left_gripper": 2856,
+            "arm_right_shoulder_pan": 3264,
+            "arm_right_shoulder_lift": 1972,
+            "arm_right_shoulder_lift_b": 2380,
+            "arm_right_elbow_flex": 2788,
+            "arm_right_elbow_flex_b": 3196,
+            "arm_right_wrist_flex": 1904,
+            "arm_right_wrist_roll": 2312,
+            "arm_right_gripper": 2720,
+            "base_left_wheel": 3416,
+            "base_back_wheel": 3417,
+            "base_right_wheel": 3418
+          },
+          {
+            "arm_left_shoulder_pan": 1200,
+            "arm_left_shoulder_lift": 1597,
+            "arm_left_shoulder_lift_b": 1994,
+            "arm_left_elbow_flex": 2391,
+            "arm_left_elbow_flex_b": 2788,
+            "arm_left_wrist_flex": 1485,
+            "arm_left_wrist_roll": 1882,
+            "arm_left_gripper": 2279,
+            "arm_right_shoulder_pan": 2676,
+            "arm_right_shoulder_lift": 1373,
+            "arm_right_shoulder_lift_b": 1770,
+            "arm_right_elbow_flex": 2167,
+            "arm_right_elbow_flex_b": 2564,
+            "arm_right_wrist_flex": 3361,
+            "arm_right_wrist_roll": 1658,
+            "arm_right_gripper": 2055,
+            "base_left_wheel": 3516,
+            "base_back_wheel": 3517,
+            "base_right_wheel": 3518
+          }
+        ],
+        "state": {
+          "arm_left_shoulder_pan": 1000,
+          "arm_left_shoulder_lift": 1458,
+          "arm_left_shoulder_lift_b": 1916,
+          "arm_left_elbow_flex": 2374,
+          "arm_left_elbow_flex_b": 2832,
+          "arm_left_wrist_flex": 1590,
+          "arm_left_wrist_roll": 2048,
+          "arm_left_gripper": 2106,
+          "arm_right_shoulder_pan": 2564,
+          "arm_right_shoulder_lift": 1322,
+          "arm_right_shoulder_lift_b": 1780,
+          "arm_right_elbow_flex": 2238,
+          "arm_right_elbow_flex_b": 2696,
+          "arm_right_wrist_flex": 1454,
+          "arm_right_wrist_roll": 1512,
+          "arm_right_gripper": 1970,
+          "base_left_wheel": 3016,
+          "base_back_wheel": 3017,
+          "base_right_wheel": 3018
+        },
+        "action": {
+          "arm_left_shoulder_pan.pos": 5.5,
+          "arm_left_shoulder_lift.pos": -7.25,
+          "arm_left_elbow_flex.pos": 12.345,
+          "arm_left_wrist_flex.pos": -0.05,
+          "arm_left_wrist_roll.pos": 19.99,
+          "arm_left_gripper.pos": 37.5,
+          "arm_right_shoulder_pan.pos": 5.5,
+          "arm_right_shoulder_lift.pos": -7.25,
+          "arm_right_elbow_flex.pos": 12.345,
+          "arm_right_wrist_flex.pos": -0.05,
+          "arm_right_wrist_roll.pos": 19.99,
+          "arm_right_gripper.pos": 62.25
+        }
+      },
+      "calibration_json": "{\n    \"arm_left_shoulder_pan\": {\n        \"id\": 1,\n        \"drive_mode\": 0,\n        \"homing_offset\": -847,\n        \"range_min\": 1747,\n        \"range_max\": 2547\n    },\n    \"arm_left_shoulder_lift\": {\n        \"id\": 2,\n        \"drive_mode\": 0,\n        \"homing_offset\": -450,\n        \"range_min\": 1730,\n        \"range_max\": 2558\n    },\n    \"arm_left_shoulder_lift_b\": {\n        \"id\": 12,\n        \"drive_mode\": 0,\n        \"homing_offset\": -53,\n        \"range_min\": 1713,\n        \"range_max\": 2569\n    },\n    \"arm_left_elbow_flex\": {\n        \"id\": 3,\n        \"drive_mode\": 0,\n        \"homing_offset\": 344,\n        \"range_min\": 1696,\n        \"range_max\": 2580\n    },\n    \"arm_left_elbow_flex_b\": {\n        \"id\": 13,\n        \"drive_mode\": 0,\n        \"homing_offset\": 741,\n        \"range_min\": 1679,\n        \"range_max\": 2591\n    },\n    \"arm_left_wrist_flex\": {\n        \"id\": 4,\n        \"drive_mode\": 0,\n        \"homing_offset\": -562,\n        \"range_min\": 1662,\n        \"range_max\": 2602\n    },\n    \"arm_left_wrist_roll\": {\n        \"id\": 6,\n        \"drive_mode\": 0,\n        \"homing_offset\": -165,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    },\n    \"arm_left_gripper\": {\n        \"id\": 7,\n        \"drive_mode\": 0,\n        \"homing_offset\": 232,\n        \"range_min\": 1628,\n        \"range_max\": 2624\n    },\n    \"arm_right_shoulder_pan\": {\n        \"id\": 1,\n        \"drive_mode\": 0,\n        \"homing_offset\": 629,\n        \"range_min\": 1611,\n        \"range_max\": 2635\n    },\n    \"arm_right_shoulder_lift\": {\n        \"id\": 2,\n        \"drive_mode\": 0,\n        \"homing_offset\": -674,\n        \"range_min\": 1594,\n        \"range_max\": 2646\n    },\n    \"arm_right_shoulder_lift_b\": {\n        \"id\": 12,\n        \"drive_mode\": 0,\n        \"homing_offset\": -277,\n        \"range_min\": 1577,\n        \"range_max\": 2657\n    },\n    \"arm_right_elbow_flex\": {\n        \"id\": 3,\n        \"drive_mode\": 0,\n        \"homing_offset\": 120,\n        \"range_min\": 1560,\n        \"range_max\": 2668\n    },\n    \"arm_right_elbow_flex_b\": {\n        \"id\": 13,\n        \"drive_mode\": 0,\n        \"homing_offset\": 517,\n        \"range_min\": 1543,\n        \"range_max\": 2679\n    },\n    \"arm_right_wrist_flex\": {\n        \"id\": 4,\n        \"drive_mode\": 0,\n        \"homing_offset\": -786,\n        \"range_min\": 51,\n        \"range_max\": 2690\n    },\n    \"arm_right_wrist_roll\": {\n        \"id\": 6,\n        \"drive_mode\": 0,\n        \"homing_offset\": -389,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    },\n    \"arm_right_gripper\": {\n        \"id\": 7,\n        \"drive_mode\": 0,\n        \"homing_offset\": 8,\n        \"range_min\": 1492,\n        \"range_max\": 2712\n    },\n    \"base_left_wheel\": {\n        \"id\": 8,\n        \"drive_mode\": 0,\n        \"homing_offset\": 0,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    },\n    \"base_back_wheel\": {\n        \"id\": 9,\n        \"drive_mode\": 0,\n        \"homing_offset\": 0,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    },\n    \"base_right_wheel\": {\n        \"id\": 10,\n        \"drive_mode\": 0,\n        \"homing_offset\": 0,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    }\n}",
+      "writes": {
+        "arm_left_shoulder_pan": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2895],
+          ["Homing_Offset", 2895],
+          ["Min_Position_Limit", 1747],
+          ["Max_Position_Limit", 2547]
+        ],
+        "arm_left_shoulder_lift": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2498],
+          ["Homing_Offset", 2498],
+          ["Min_Position_Limit", 1730],
+          ["Max_Position_Limit", 2558]
+        ],
+        "arm_left_shoulder_lift_b": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2101],
+          ["Homing_Offset", 2101],
+          ["Min_Position_Limit", 1713],
+          ["Max_Position_Limit", 2569]
+        ],
+        "arm_left_elbow_flex": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 344],
+          ["Homing_Offset", 344],
+          ["Min_Position_Limit", 1696],
+          ["Max_Position_Limit", 2580]
+        ],
+        "arm_left_elbow_flex_b": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 741],
+          ["Homing_Offset", 741],
+          ["Min_Position_Limit", 1679],
+          ["Max_Position_Limit", 2591]
+        ],
+        "arm_left_wrist_flex": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2610],
+          ["Homing_Offset", 2610],
+          ["Min_Position_Limit", 1662],
+          ["Max_Position_Limit", 2602]
+        ],
+        "arm_left_wrist_roll": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2213],
+          ["Homing_Offset", 2213],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095]
+        ],
+        "arm_left_gripper": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 232],
+          ["Homing_Offset", 232],
+          ["Min_Position_Limit", 1628],
+          ["Max_Position_Limit", 2624]
+        ],
+        "arm_right_shoulder_pan": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 629],
+          ["Homing_Offset", 629],
+          ["Min_Position_Limit", 1611],
+          ["Max_Position_Limit", 2635]
+        ],
+        "arm_right_shoulder_lift": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2722],
+          ["Homing_Offset", 2722],
+          ["Min_Position_Limit", 1594],
+          ["Max_Position_Limit", 2646]
+        ],
+        "arm_right_shoulder_lift_b": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2325],
+          ["Homing_Offset", 2325],
+          ["Min_Position_Limit", 1577],
+          ["Max_Position_Limit", 2657]
+        ],
+        "arm_right_elbow_flex": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 120],
+          ["Homing_Offset", 120],
+          ["Min_Position_Limit", 1560],
+          ["Max_Position_Limit", 2668]
+        ],
+        "arm_right_elbow_flex_b": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 517],
+          ["Homing_Offset", 517],
+          ["Min_Position_Limit", 1543],
+          ["Max_Position_Limit", 2679]
+        ],
+        "arm_right_wrist_flex": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2834],
+          ["Homing_Offset", 2834],
+          ["Min_Position_Limit", 51],
+          ["Max_Position_Limit", 2690]
+        ],
+        "arm_right_wrist_roll": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2437],
+          ["Homing_Offset", 2437],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095]
+        ],
+        "arm_right_gripper": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 8],
+          ["Homing_Offset", 8],
+          ["Min_Position_Limit", 1492],
+          ["Max_Position_Limit", 2712]
+        ],
+        "base_left_wheel": [
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095]
+        ],
+        "base_back_wheel": [
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095]
+        ],
+        "base_right_wheel": [
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095]
+        ]
+      },
+      "registers": {
+        "arm_left_shoulder_pan": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2895,
+          "Min_Position_Limit": 1747,
+          "Max_Position_Limit": 2547
+        },
+        "arm_left_shoulder_lift": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2498,
+          "Min_Position_Limit": 1730,
+          "Max_Position_Limit": 2558
+        },
+        "arm_left_shoulder_lift_b": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2101,
+          "Min_Position_Limit": 1713,
+          "Max_Position_Limit": 2569
+        },
+        "arm_left_elbow_flex": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 344,
+          "Min_Position_Limit": 1696,
+          "Max_Position_Limit": 2580
+        },
+        "arm_left_elbow_flex_b": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 741,
+          "Min_Position_Limit": 1679,
+          "Max_Position_Limit": 2591
+        },
+        "arm_left_wrist_flex": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2610,
+          "Min_Position_Limit": 1662,
+          "Max_Position_Limit": 2602
+        },
+        "arm_left_wrist_roll": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2213,
+          "Min_Position_Limit": 0,
+          "Max_Position_Limit": 4095
+        },
+        "arm_left_gripper": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 232,
+          "Min_Position_Limit": 1628,
+          "Max_Position_Limit": 2624
+        },
+        "base_left_wheel": {
+          "Operating_Mode": 1,
+          "Homing_Offset": 0,
+          "Min_Position_Limit": 0,
+          "Max_Position_Limit": 4095
+        },
+        "base_back_wheel": {
+          "Operating_Mode": 1,
+          "Homing_Offset": 0,
+          "Min_Position_Limit": 0,
+          "Max_Position_Limit": 4095
+        },
+        "base_right_wheel": {
+          "Operating_Mode": 1,
+          "Homing_Offset": 0,
+          "Min_Position_Limit": 0,
+          "Max_Position_Limit": 4095
+        },
+        "arm_right_shoulder_pan": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 629,
+          "Min_Position_Limit": 1611,
+          "Max_Position_Limit": 2635
+        },
+        "arm_right_shoulder_lift": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2722,
+          "Min_Position_Limit": 1594,
+          "Max_Position_Limit": 2646
+        },
+        "arm_right_shoulder_lift_b": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2325,
+          "Min_Position_Limit": 1577,
+          "Max_Position_Limit": 2657
+        },
+        "arm_right_elbow_flex": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 120,
+          "Min_Position_Limit": 1560,
+          "Max_Position_Limit": 2668
+        },
+        "arm_right_elbow_flex_b": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 517,
+          "Min_Position_Limit": 1543,
+          "Max_Position_Limit": 2679
+        },
+        "arm_right_wrist_flex": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2834,
+          "Min_Position_Limit": 51,
+          "Max_Position_Limit": 2690
+        },
+        "arm_right_wrist_roll": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2437,
+          "Min_Position_Limit": 0,
+          "Max_Position_Limit": 4095
+        },
+        "arm_right_gripper": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 8,
+          "Min_Position_Limit": 1492,
+          "Max_Position_Limit": 2712
+        }
+      },
+      "normalize": {
+        "arm_left_shoulder_pan": [
+          [0, -188.74725274725276],
+          [1, -188.65934065934067],
+          [1746, -35.252747252747255],
+          [1747, -35.16483516483517],
+          [1748, -35.07692307692308],
+          [2047, -8.791208791208792],
+          [2147, 0.0],
+          [2148, 0.08791208791208792],
+          [2546, 35.07692307692308],
+          [2547, 35.16483516483517],
+          [2548, 35.252747252747255],
+          [4095, 171.25274725274724]
+        ],
+        "arm_left_shoulder_lift": [
+          [0, -188.4835164835165],
+          [1, -188.3956043956044],
+          [1729, -36.48351648351648],
+          [1730, -36.395604395604394],
+          [1731, -36.30769230769231],
+          [2047, -8.527472527472527],
+          [2144, 0.0],
+          [2145, 0.08791208791208792],
+          [2557, 36.30769230769231],
+          [2558, 36.395604395604394],
+          [2559, 36.48351648351648],
+          [4095, 171.5164835164835]
+        ],
+        "arm_left_shoulder_lift_b": [
+          [0, -188.21978021978023],
+          [1, -188.13186813186815],
+          [1712, -37.714285714285715],
+          [1713, -37.62637362637363],
+          [1714, -37.53846153846154],
+          [2047, -8.263736263736265],
+          [2141, 0.0],
+          [2142, 0.08791208791208792],
+          [2568, 37.53846153846154],
+          [2569, 37.62637362637363],
+          [2570, 37.714285714285715],
+          [4095, 171.78021978021977]
+        ],
+        "arm_left_elbow_flex": [
+          [0, -187.95604395604394],
+          [1, -187.86813186813185],
+          [1695, -38.94505494505494],
+          [1696, -38.857142857142854],
+          [1697, -38.76923076923077],
+          [2047, -8.0],
+          [2138, 0.0],
+          [2139, 0.08791208791208792],
+          [2579, 38.76923076923077],
+          [2580, 38.857142857142854],
+          [2581, 38.94505494505494],
+          [4095, 172.04395604395606]
+        ],
+        "arm_left_elbow_flex_b": [
+          [0, -187.69230769230768],
+          [1, -187.6043956043956],
+          [1678, -40.175824175824175],
+          [1679, -40.08791208791209],
+          [1680, -40.0],
+          [2047, -7.736263736263736],
+          [2135, 0.0],
+          [2136, 0.08791208791208792],
+          [2590, 40.0],
+          [2591, 40.08791208791209],
+          [2592, 40.175824175824175],
+          [4095, 172.30769230769232]
+        ],
+        "arm_left_wrist_flex": [
+          [0, -187.42857142857142],
+          [1, -187.34065934065933],
+          [1661, -41.40659340659341],
+          [1662, -41.31868131868132],
+          [1663, -41.23076923076923],
+          [2047, -7.472527472527473],
+          [2132, 0.0],
+          [2133, 0.08791208791208792],
+          [2601, 41.23076923076923],
+          [2602, 41.31868131868132],
+          [2603, 41.40659340659341],
+          [4095, 172.57142857142858]
+        ],
+        "arm_left_wrist_roll": [
+          [0, -180.0],
+          [1, -179.9120879120879],
+          [2047, -0.04395604395604396],
+          [2048, 0.04395604395604396],
+          [4094, 179.9120879120879],
+          [4095, 180.0]
+        ],
+        "arm_left_gripper": [
+          [0, 0.0],
+          [1, 0.0],
+          [1627, 0.0],
+          [1628, 0.0],
+          [1629, 0.1004016064257028],
+          [2047, 42.06827309236948],
+          [2126, 50.0],
+          [2127, 50.100401606425706],
+          [2623, 99.8995983935743],
+          [2624, 100.0],
+          [2625, 100.0],
+          [4095, 100.0]
+        ],
+        "base_left_wheel": [
+          [0, -100.0],
+          [1, -99.95115995115995],
+          [2047, -0.024420024420024333],
+          [2048, 0.024420024420024333],
+          [4094, 99.95115995115995],
+          [4095, 100.0]
+        ],
+        "base_back_wheel": [
+          [0, -100.0],
+          [1, -99.95115995115995],
+          [2047, -0.024420024420024333],
+          [2048, 0.024420024420024333],
+          [4094, 99.95115995115995],
+          [4095, 100.0]
+        ],
+        "base_right_wheel": [
+          [0, -100.0],
+          [1, -99.95115995115995],
+          [2047, -0.024420024420024333],
+          [2048, 0.024420024420024333],
+          [4094, 99.95115995115995],
+          [4095, 100.0]
+        ],
+        "arm_right_shoulder_pan": [
+          [0, -186.63736263736263],
+          [1, -186.54945054945054],
+          [1610, -45.0989010989011],
+          [1611, -45.010989010989015],
+          [1612, -44.92307692307692],
+          [2047, -6.681318681318682],
+          [2123, 0.0],
+          [2124, 0.08791208791208792],
+          [2634, 44.92307692307692],
+          [2635, 45.010989010989015],
+          [2636, 45.0989010989011],
+          [4095, 173.36263736263737]
+        ],
+        "arm_right_shoulder_lift": [
+          [0, -186.37362637362637],
+          [1, -186.28571428571428],
+          [1593, -46.32967032967033],
+          [1594, -46.24175824175824],
+          [1595, -46.15384615384615],
+          [2047, -6.417582417582418],
+          [2120, 0.0],
+          [2121, 0.08791208791208792],
+          [2645, 46.15384615384615],
+          [2646, 46.24175824175824],
+          [2647, 46.32967032967033],
+          [4095, 173.62637362637363]
+        ],
+        "arm_right_shoulder_lift_b": [
+          [0, -186.1098901098901],
+          [1, -186.02197802197801],
+          [1576, -47.56043956043956],
+          [1577, -47.472527472527474],
+          [1578, -47.38461538461539],
+          [2047, -6.153846153846154],
+          [2117, 0.0],
+          [2118, 0.08791208791208792],
+          [2656, 47.38461538461539],
+          [2657, 47.472527472527474],
+          [2658, 47.56043956043956],
+          [4095, 173.8901098901099]
+        ],
+        "arm_right_elbow_flex": [
+          [0, -185.84615384615384],
+          [1, -185.75824175824175],
+          [1559, -48.79120879120879],
+          [1560, -48.7032967032967],
+          [1561, -48.61538461538461],
+          [2047, -5.8901098901098905],
+          [2114, 0.0],
+          [2115, 0.08791208791208792],
+          [2667, 48.61538461538461],
+          [2668, 48.7032967032967],
+          [2669, 48.79120879120879],
+          [4095, 174.15384615384616]
+        ],
+        "arm_right_elbow_flex_b": [
+          [0, -185.58241758241758],
+          [1, -185.4945054945055],
+          [1542, -50.02197802197802],
+          [1543, -49.934065934065934],
+          [1544, -49.84615384615385],
+          [2047, -5.626373626373627],
+          [2111, 0.0],
+          [2112, 0.08791208791208792],
+          [2678, 49.84615384615385],
+          [2679, 49.934065934065934],
+          [2680, 50.02197802197802],
+          [4095, 174.41758241758242]
+        ],
+        "arm_right_wrist_flex": [
+          [0, -120.48351648351648],
+          [1, -120.3956043956044],
+          [50, -116.08791208791209],
+          [51, -116.0],
+          [52, -115.91208791208791],
+          [1370, -0.04395604395604396],
+          [1371, 0.04395604395604396],
+          [2047, 59.472527472527474],
+          [2689, 115.91208791208791],
+          [2690, 116.0],
+          [2691, 116.08791208791209],
+          [4095, 239.5164835164835]
+        ],
+        "arm_right_wrist_roll": [
+          [0, -180.0],
+          [1, -179.9120879120879],
+          [2047, -0.04395604395604396],
+          [2048, 0.04395604395604396],
+          [4094, 179.9120879120879],
+          [4095, 180.0]
+        ],
+        "arm_right_gripper": [
+          [0, 0.0],
+          [1, 0.0],
+          [1491, 0.0],
+          [1492, 0.0],
+          [1493, 0.08196721311475409],
+          [2047, 45.49180327868852],
+          [2102, 50.0],
+          [2103, 50.08196721311475],
+          [2711, 99.91803278688525],
+          [2712, 100.0],
+          [2713, 100.0],
+          [4095, 100.0]
+        ]
+      },
+      "unnormalize": {
+        "arm_left_shoulder_pan": [
+          [-180.0, 99],
+          [-90.5, 1117],
+          [-20.0, 1919],
+          [-0.05, 2146],
+          [0.0, 2147],
+          [0.05, 2147],
+          [0.3333333333333333, 2150],
+          [12.345, 2287],
+          [20.0, 2374],
+          [90.5, 3176],
+          [180.0, 4194]
+        ],
+        "arm_left_shoulder_lift": [
+          [-180.0, 96],
+          [-90.5, 1114],
+          [-20.0, 1916],
+          [-0.05, 2143],
+          [0.0, 2144],
+          [0.05, 2144],
+          [0.3333333333333333, 2147],
+          [12.345, 2284],
+          [20.0, 2371],
+          [90.5, 3173],
+          [180.0, 4191]
+        ],
+        "arm_left_shoulder_lift_b": [
+          [-180.0, 93],
+          [-90.5, 1111],
+          [-20.0, 1913],
+          [-0.05, 2140],
+          [0.0, 2141],
+          [0.05, 2141],
+          [0.3333333333333333, 2144],
+          [12.345, 2281],
+          [20.0, 2368],
+          [90.5, 3170],
+          [180.0, 4188]
+        ],
+        "arm_left_elbow_flex": [
+          [-180.0, 90],
+          [-90.5, 1108],
+          [-20.0, 1910],
+          [-0.05, 2137],
+          [0.0, 2138],
+          [0.05, 2138],
+          [0.3333333333333333, 2141],
+          [12.345, 2278],
+          [20.0, 2365],
+          [90.5, 3167],
+          [180.0, 4185]
+        ],
+        "arm_left_elbow_flex_b": [
+          [-180.0, 87],
+          [-90.5, 1105],
+          [-20.0, 1907],
+          [-0.05, 2134],
+          [0.0, 2135],
+          [0.05, 2135],
+          [0.3333333333333333, 2138],
+          [12.345, 2275],
+          [20.0, 2362],
+          [90.5, 3164],
+          [180.0, 4182]
+        ],
+        "arm_left_wrist_flex": [
+          [-180.0, 84],
+          [-90.5, 1102],
+          [-20.0, 1904],
+          [-0.05, 2131],
+          [0.0, 2132],
+          [0.05, 2132],
+          [0.3333333333333333, 2135],
+          [12.345, 2272],
+          [20.0, 2359],
+          [90.5, 3161],
+          [180.0, 4179]
+        ],
+        "arm_left_wrist_roll": [
+          [-180.0, 0],
+          [-90.5, 1018],
+          [-20.0, 1820],
+          [-0.05, 2046],
+          [0.0, 2047],
+          [0.05, 2048],
+          [0.3333333333333333, 2051],
+          [12.345, 2187],
+          [20.0, 2275],
+          [90.5, 3076],
+          [180.0, 4095]
+        ],
+        "arm_left_gripper": [
+          [-5.0, 1628],
+          [0.0, 1628],
+          [0.1, 1628],
+          [33.333333333333336, 1960],
+          [50.0, 2126],
+          [99.9, 2623],
+          [100.0, 2624],
+          [105.0, 2624]
+        ],
+        "base_left_wheel": [
+          [-105.0, 0],
+          [-100.0, 0],
+          [-33.3, 1365],
+          [0.0, 2047],
+          [0.05, 2048],
+          [50.5, 3081],
+          [100.0, 4095],
+          [105.0, 4095]
+        ],
+        "base_back_wheel": [
+          [-105.0, 0],
+          [-100.0, 0],
+          [-33.3, 1365],
+          [0.0, 2047],
+          [0.05, 2048],
+          [50.5, 3081],
+          [100.0, 4095],
+          [105.0, 4095]
+        ],
+        "base_right_wheel": [
+          [-105.0, 0],
+          [-100.0, 0],
+          [-33.3, 1365],
+          [0.0, 2047],
+          [0.05, 2048],
+          [50.5, 3081],
+          [100.0, 4095],
+          [105.0, 4095]
+        ],
+        "arm_right_shoulder_pan": [
+          [-180.0, 75],
+          [-90.5, 1093],
+          [-20.0, 1895],
+          [-0.05, 2122],
+          [0.0, 2123],
+          [0.05, 2123],
+          [0.3333333333333333, 2126],
+          [12.345, 2263],
+          [20.0, 2350],
+          [90.5, 3152],
+          [180.0, 4170]
+        ],
+        "arm_right_shoulder_lift": [
+          [-180.0, 72],
+          [-90.5, 1090],
+          [-20.0, 1892],
+          [-0.05, 2119],
+          [0.0, 2120],
+          [0.05, 2120],
+          [0.3333333333333333, 2123],
+          [12.345, 2260],
+          [20.0, 2347],
+          [90.5, 3149],
+          [180.0, 4167]
+        ],
+        "arm_right_shoulder_lift_b": [
+          [-180.0, 69],
+          [-90.5, 1087],
+          [-20.0, 1889],
+          [-0.05, 2116],
+          [0.0, 2117],
+          [0.05, 2117],
+          [0.3333333333333333, 2120],
+          [12.345, 2257],
+          [20.0, 2344],
+          [90.5, 3146],
+          [180.0, 4164]
+        ],
+        "arm_right_elbow_flex": [
+          [-180.0, 66],
+          [-90.5, 1084],
+          [-20.0, 1886],
+          [-0.05, 2113],
+          [0.0, 2114],
+          [0.05, 2114],
+          [0.3333333333333333, 2117],
+          [12.345, 2254],
+          [20.0, 2341],
+          [90.5, 3143],
+          [180.0, 4161]
+        ],
+        "arm_right_elbow_flex_b": [
+          [-180.0, 63],
+          [-90.5, 1081],
+          [-20.0, 1883],
+          [-0.05, 2110],
+          [0.0, 2111],
+          [0.05, 2111],
+          [0.3333333333333333, 2114],
+          [12.345, 2251],
+          [20.0, 2338],
+          [90.5, 3140],
+          [180.0, 4158]
+        ],
+        "arm_right_wrist_flex": [
+          [-180.0, -677],
+          [-90.5, 341],
+          [-20.0, 1143],
+          [-0.05, 1369],
+          [0.0, 1370],
+          [0.05, 1371],
+          [0.3333333333333333, 1374],
+          [12.345, 1510],
+          [20.0, 1598],
+          [90.5, 2399],
+          [180.0, 3418]
+        ],
+        "arm_right_wrist_roll": [
+          [-180.0, 0],
+          [-90.5, 1018],
+          [-20.0, 1820],
+          [-0.05, 2046],
+          [0.0, 2047],
+          [0.05, 2048],
+          [0.3333333333333333, 2051],
+          [12.345, 2187],
+          [20.0, 2275],
+          [90.5, 3076],
+          [180.0, 4095]
+        ],
+        "arm_right_gripper": [
+          [-5.0, 1492],
+          [0.0, 1492],
+          [0.1, 1493],
+          [33.333333333333336, 1898],
+          [50.0, 2102],
+          [99.9, 2710],
+          [100.0, 2712],
+          [105.0, 2712]
+        ]
+      },
+      "state": {
+        "arm_left_shoulder_pan": -26.373626373626372,
+        "arm_left_shoulder_lift": -20.747252747252748,
+        "arm_left_shoulder_lift_b": -15.12087912087912,
+        "arm_left_elbow_flex": -9.494505494505495,
+        "arm_left_elbow_flex_b": -3.868131868131868,
+        "arm_left_wrist_flex": 1.7582417582417582,
+        "arm_left_wrist_roll": 14.54945054945055,
+        "arm_left_gripper": 24.69879518072289,
+        "arm_right_shoulder_pan": -16.52747252747253,
+        "arm_right_shoulder_lift": -10.901098901098901,
+        "arm_right_shoulder_lift_b": -5.274725274725275,
+        "arm_right_elbow_flex": 0.3516483516483517,
+        "arm_right_elbow_flex_b": 5.978021978021978,
+        "arm_right_wrist_flex": 76.43956043956044,
+        "arm_right_wrist_roll": -12.87912087912088,
+        "arm_right_gripper": 38.52459016393443
+      },
+      "goals": {
+        "arm_left_shoulder_pan": 2209,
+        "arm_left_shoulder_lift": 2061,
+        "arm_left_shoulder_lift_b": 2223,
+        "arm_left_elbow_flex": 2278,
+        "arm_left_elbow_flex_b": 1994,
+        "arm_left_wrist_flex": 2131,
+        "arm_left_wrist_roll": 2274,
+        "arm_left_gripper": 2001,
+        "arm_right_shoulder_pan": 2185,
+        "arm_right_shoulder_lift": 2037,
+        "arm_right_shoulder_lift_b": 2199,
+        "arm_right_elbow_flex": 2254,
+        "arm_right_elbow_flex_b": 1970,
+        "arm_right_wrist_flex": 1369,
+        "arm_right_wrist_roll": 2274,
+        "arm_right_gripper": 2251
+      }
+    },
+    {
+      "name": "single-sts3250",
+      "layout": {
+        "format": "faibot-m1-lite-servos/1",
+        "name": "single-sts3250",
+        "hardwareVerified": false,
+        "note": "Chỉ cho test đối chiếu: single, vài servo đổi sang sts3250 (hai tay, kẹp, một bánh).",
+        "buses": ["left", "right"],
+        "arm": {
+          "arm_left_shoulder_pan": {
+            "a": {
+              "bus": "left",
+              "id": 1,
+              "model": "sts3250"
+            }
+          },
+          "arm_left_shoulder_lift": {
+            "a": {
+              "bus": "left",
+              "id": 2,
+              "model": "sts3095"
+            }
+          },
+          "arm_left_elbow_flex": {
+            "a": {
+              "bus": "left",
+              "id": 3,
+              "model": "sts3095"
+            }
+          },
+          "arm_left_wrist_flex": {
+            "a": {
+              "bus": "left",
+              "id": 4,
+              "model": "sts3215"
+            }
+          },
+          "arm_left_wrist_roll": {
+            "a": {
+              "bus": "left",
+              "id": 6,
+              "model": "sts3215"
+            }
+          },
+          "arm_left_gripper": {
+            "a": {
+              "bus": "left",
+              "id": 7,
+              "model": "sts3215"
+            }
+          },
+          "arm_right_shoulder_pan": {
+            "a": {
+              "bus": "right",
+              "id": 1,
+              "model": "sts3095"
+            }
+          },
+          "arm_right_shoulder_lift": {
+            "a": {
+              "bus": "right",
+              "id": 2,
+              "model": "sts3095"
+            }
+          },
+          "arm_right_elbow_flex": {
+            "a": {
+              "bus": "right",
+              "id": 3,
+              "model": "sts3095"
+            }
+          },
+          "arm_right_wrist_flex": {
+            "a": {
+              "bus": "right",
+              "id": 4,
+              "model": "sts3250"
+            }
+          },
+          "arm_right_wrist_roll": {
+            "a": {
+              "bus": "right",
+              "id": 6,
+              "model": "sts3215"
+            }
+          },
+          "arm_right_gripper": {
+            "a": {
+              "bus": "right",
+              "id": 7,
+              "model": "sts3250"
+            }
+          }
+        },
+        "wheels": {
+          "base_left_wheel": {
+            "bus": "left",
+            "id": 8,
+            "model": "sts3215"
+          },
+          "base_back_wheel": {
+            "bus": "left",
+            "id": 9,
+            "model": "sts3250"
+          },
+          "base_right_wheel": {
+            "bus": "left",
+            "id": 10,
+            "model": "sts3215"
+          }
+        },
+        "lift": {
+          "bus": "left",
+          "id": 11,
+          "model": "sts3095"
+        }
+      },
+      "scenario": {
+        "init": {
+          "arm_left_shoulder_pan": {
+            "actual": 1500,
+            "Homing_Offset": -400,
+            "Min_Position_Limit": 10,
+            "Max_Position_Limit": 4000,
+            "Operating_Mode": 3
+          },
+          "arm_left_shoulder_lift": {
+            "actual": 1537,
+            "Homing_Offset": -227,
+            "Min_Position_Limit": 11,
+            "Max_Position_Limit": 3999,
+            "Operating_Mode": 0
+          },
+          "arm_left_elbow_flex": {
+            "actual": 1574,
+            "Homing_Offset": -54,
+            "Min_Position_Limit": 12,
+            "Max_Position_Limit": 3998,
+            "Operating_Mode": 0
+          },
+          "arm_left_wrist_flex": {
+            "actual": 1611,
+            "Homing_Offset": 119,
+            "Min_Position_Limit": 13,
+            "Max_Position_Limit": 3997,
+            "Operating_Mode": 3
+          },
+          "arm_left_wrist_roll": {
+            "actual": 1648,
+            "Homing_Offset": 292,
+            "Min_Position_Limit": 14,
+            "Max_Position_Limit": 3996,
+            "Operating_Mode": 0
+          },
+          "arm_left_gripper": {
+            "actual": 1685,
+            "Homing_Offset": -336,
+            "Min_Position_Limit": 15,
+            "Max_Position_Limit": 3995,
+            "Operating_Mode": 0
+          },
+          "arm_right_shoulder_pan": {
+            "actual": 1722,
+            "Homing_Offset": -163,
+            "Min_Position_Limit": 16,
+            "Max_Position_Limit": 3994,
+            "Operating_Mode": 3
+          },
+          "arm_right_shoulder_lift": {
+            "actual": 1759,
+            "Homing_Offset": 10,
+            "Min_Position_Limit": 17,
+            "Max_Position_Limit": 3993,
+            "Operating_Mode": 0
+          },
+          "arm_right_elbow_flex": {
+            "actual": 1796,
+            "Homing_Offset": 183,
+            "Min_Position_Limit": 18,
+            "Max_Position_Limit": 3992,
+            "Operating_Mode": 0
+          },
+          "arm_right_wrist_flex": {
+            "actual": 1833,
+            "Homing_Offset": 356,
+            "Min_Position_Limit": 19,
+            "Max_Position_Limit": 3991,
+            "Operating_Mode": 3
+          },
+          "arm_right_wrist_roll": {
+            "actual": 1870,
+            "Homing_Offset": -272,
+            "Min_Position_Limit": 20,
+            "Max_Position_Limit": 3990,
+            "Operating_Mode": 0
+          },
+          "arm_right_gripper": {
+            "actual": 1907,
+            "Homing_Offset": -99,
+            "Min_Position_Limit": 21,
+            "Max_Position_Limit": 3989,
+            "Operating_Mode": 0
+          },
+          "base_left_wheel": {
+            "actual": 1944,
+            "Homing_Offset": 74,
+            "Min_Position_Limit": 22,
+            "Max_Position_Limit": 3988,
+            "Operating_Mode": 1
+          },
+          "base_back_wheel": {
+            "actual": 1981,
+            "Homing_Offset": 247,
+            "Min_Position_Limit": 23,
+            "Max_Position_Limit": 3987,
+            "Operating_Mode": 1
+          },
+          "base_right_wheel": {
+            "actual": 2018,
+            "Homing_Offset": -381,
+            "Min_Position_Limit": 24,
+            "Max_Position_Limit": 3986,
+            "Operating_Mode": 1
+          }
+        },
+        "center": {
+          "arm_left_shoulder_pan": 1200,
+          "arm_left_shoulder_lift": 1597,
+          "arm_left_elbow_flex": 1994,
+          "arm_left_wrist_flex": 2391,
+          "arm_left_wrist_roll": 2788,
+          "arm_left_gripper": 1485,
+          "arm_right_shoulder_pan": 1882,
+          "arm_right_shoulder_lift": 2279,
+          "arm_right_elbow_flex": 2676,
+          "arm_right_wrist_flex": 1373,
+          "arm_right_wrist_roll": 1770,
+          "arm_right_gripper": 2167,
+          "base_left_wheel": 3012,
+          "base_back_wheel": 3013,
+          "base_right_wheel": 3014
+        },
+        "range": [
+          {
+            "arm_left_shoulder_pan": 1200,
+            "arm_left_shoulder_lift": 1597,
+            "arm_left_elbow_flex": 1994,
+            "arm_left_wrist_flex": 2391,
+            "arm_left_wrist_roll": 2788,
+            "arm_left_gripper": 1485,
+            "arm_right_shoulder_pan": 1882,
+            "arm_right_shoulder_lift": 2279,
+            "arm_right_elbow_flex": 2676,
+            "arm_right_wrist_flex": 1373,
+            "arm_right_wrist_roll": 1770,
+            "arm_right_gripper": 2167,
+            "base_left_wheel": 3012,
+            "base_back_wheel": 3013,
+            "base_right_wheel": 3014
+          },
+          {
+            "arm_left_shoulder_pan": 900,
+            "arm_left_shoulder_lift": 1280,
+            "arm_left_elbow_flex": 1660,
+            "arm_left_wrist_flex": 2040,
+            "arm_left_wrist_roll": 2420,
+            "arm_left_gripper": 1100,
+            "arm_right_shoulder_pan": 1480,
+            "arm_right_shoulder_lift": 1860,
+            "arm_right_elbow_flex": 2240,
+            "arm_right_wrist_flex": 920,
+            "arm_right_wrist_roll": 1300,
+            "arm_right_gripper": 1680,
+            "base_left_wheel": 3112,
+            "base_back_wheel": 3113,
+            "base_right_wheel": 3114
+          },
+          {
+            "arm_left_shoulder_pan": 1480,
+            "arm_left_shoulder_lift": 1900,
+            "arm_left_elbow_flex": 2320,
+            "arm_left_wrist_flex": 2740,
+            "arm_left_wrist_roll": 3160,
+            "arm_left_gripper": 1880,
+            "arm_right_shoulder_pan": 2300,
+            "arm_right_shoulder_lift": 2720,
+            "arm_right_elbow_flex": 3140,
+            "arm_right_wrist_flex": 1860,
+            "arm_right_wrist_roll": 2280,
+            "arm_right_gripper": 2700,
+            "base_left_wheel": 3212,
+            "base_back_wheel": 3213,
+            "base_right_wheel": 3214
+          },
+          {
+            "arm_left_shoulder_pan": 1050,
+            "arm_left_shoulder_lift": 1446,
+            "arm_left_elbow_flex": 1842,
+            "arm_left_wrist_flex": 2238,
+            "arm_left_wrist_roll": 2634,
+            "arm_left_gripper": 1330,
+            "arm_right_shoulder_pan": 1726,
+            "arm_right_shoulder_lift": 2122,
+            "arm_right_elbow_flex": 2518,
+            "arm_right_wrist_flex": 1214,
+            "arm_right_wrist_roll": 1610,
+            "arm_right_gripper": 2006,
+            "base_left_wheel": 3312,
+            "base_back_wheel": 3313,
+            "base_right_wheel": 3314
+          },
+          {
+            "arm_left_shoulder_pan": 1700,
+            "arm_left_shoulder_lift": 2108,
+            "arm_left_elbow_flex": 2516,
+            "arm_left_wrist_flex": 2924,
+            "arm_left_wrist_roll": 3332,
+            "arm_left_gripper": 2040,
+            "arm_right_shoulder_pan": 2448,
+            "arm_right_shoulder_lift": 2856,
+            "arm_right_elbow_flex": 3264,
+            "arm_right_wrist_flex": 1972,
+            "arm_right_wrist_roll": 2380,
+            "arm_right_gripper": 2788,
+            "base_left_wheel": 3412,
+            "base_back_wheel": 3413,
+            "base_right_wheel": 3414
+          },
+          {
+            "arm_left_shoulder_pan": 1200,
+            "arm_left_shoulder_lift": 1597,
+            "arm_left_elbow_flex": 1994,
+            "arm_left_wrist_flex": 2391,
+            "arm_left_wrist_roll": 2788,
+            "arm_left_gripper": 1485,
+            "arm_right_shoulder_pan": 1882,
+            "arm_right_shoulder_lift": 2279,
+            "arm_right_elbow_flex": 2676,
+            "arm_right_wrist_flex": 3473,
+            "arm_right_wrist_roll": 1770,
+            "arm_right_gripper": 2167,
+            "base_left_wheel": 3512,
+            "base_back_wheel": 3513,
+            "base_right_wheel": 3514
+          }
+        ],
+        "state": {
+          "arm_left_shoulder_pan": 1000,
+          "arm_left_shoulder_lift": 1458,
+          "arm_left_elbow_flex": 1916,
+          "arm_left_wrist_flex": 2374,
+          "arm_left_wrist_roll": 2832,
+          "arm_left_gripper": 1590,
+          "arm_right_shoulder_pan": 2048,
+          "arm_right_shoulder_lift": 2106,
+          "arm_right_elbow_flex": 2564,
+          "arm_right_wrist_flex": 1322,
+          "arm_right_wrist_roll": 1780,
+          "arm_right_gripper": 2238,
+          "base_left_wheel": 3012,
+          "base_back_wheel": 3013,
+          "base_right_wheel": 3014
+        },
+        "action": {
+          "arm_left_shoulder_pan.pos": 5.5,
+          "arm_left_shoulder_lift.pos": -7.25,
+          "arm_left_elbow_flex.pos": 12.345,
+          "arm_left_wrist_flex.pos": -0.05,
+          "arm_left_wrist_roll.pos": 19.99,
+          "arm_left_gripper.pos": 37.5,
+          "arm_right_shoulder_pan.pos": 5.5,
+          "arm_right_shoulder_lift.pos": -7.25,
+          "arm_right_elbow_flex.pos": 12.345,
+          "arm_right_wrist_flex.pos": -0.05,
+          "arm_right_wrist_roll.pos": 19.99,
+          "arm_right_gripper.pos": 62.25
+        }
+      },
+      "calibration_json": "{\n    \"arm_left_shoulder_pan\": {\n        \"id\": 1,\n        \"drive_mode\": 0,\n        \"homing_offset\": -847,\n        \"range_min\": 1747,\n        \"range_max\": 2547\n    },\n    \"arm_left_shoulder_lift\": {\n        \"id\": 2,\n        \"drive_mode\": 0,\n        \"homing_offset\": -450,\n        \"range_min\": 1730,\n        \"range_max\": 2558\n    },\n    \"arm_left_elbow_flex\": {\n        \"id\": 3,\n        \"drive_mode\": 0,\n        \"homing_offset\": -53,\n        \"range_min\": 1713,\n        \"range_max\": 2569\n    },\n    \"arm_left_wrist_flex\": {\n        \"id\": 4,\n        \"drive_mode\": 0,\n        \"homing_offset\": 344,\n        \"range_min\": 1696,\n        \"range_max\": 2580\n    },\n    \"arm_left_wrist_roll\": {\n        \"id\": 6,\n        \"drive_mode\": 0,\n        \"homing_offset\": 741,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    },\n    \"arm_left_gripper\": {\n        \"id\": 7,\n        \"drive_mode\": 0,\n        \"homing_offset\": -562,\n        \"range_min\": 1662,\n        \"range_max\": 2602\n    },\n    \"arm_right_shoulder_pan\": {\n        \"id\": 1,\n        \"drive_mode\": 0,\n        \"homing_offset\": -165,\n        \"range_min\": 1645,\n        \"range_max\": 2613\n    },\n    \"arm_right_shoulder_lift\": {\n        \"id\": 2,\n        \"drive_mode\": 0,\n        \"homing_offset\": 232,\n        \"range_min\": 1628,\n        \"range_max\": 2624\n    },\n    \"arm_right_elbow_flex\": {\n        \"id\": 3,\n        \"drive_mode\": 0,\n        \"homing_offset\": 629,\n        \"range_min\": 1611,\n        \"range_max\": 2635\n    },\n    \"arm_right_wrist_flex\": {\n        \"id\": 4,\n        \"drive_mode\": 0,\n        \"homing_offset\": -674,\n        \"range_min\": 51,\n        \"range_max\": 2646\n    },\n    \"arm_right_wrist_roll\": {\n        \"id\": 6,\n        \"drive_mode\": 0,\n        \"homing_offset\": -277,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    },\n    \"arm_right_gripper\": {\n        \"id\": 7,\n        \"drive_mode\": 0,\n        \"homing_offset\": 120,\n        \"range_min\": 1560,\n        \"range_max\": 2668\n    },\n    \"base_left_wheel\": {\n        \"id\": 8,\n        \"drive_mode\": 0,\n        \"homing_offset\": 0,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    },\n    \"base_back_wheel\": {\n        \"id\": 9,\n        \"drive_mode\": 0,\n        \"homing_offset\": 0,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    },\n    \"base_right_wheel\": {\n        \"id\": 10,\n        \"drive_mode\": 0,\n        \"homing_offset\": 0,\n        \"range_min\": 0,\n        \"range_max\": 4095\n    }\n}",
+      "writes": {
+        "arm_left_shoulder_pan": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2895],
+          ["Homing_Offset", 2895],
+          ["Min_Position_Limit", 1747],
+          ["Max_Position_Limit", 2547]
+        ],
+        "arm_left_shoulder_lift": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2498],
+          ["Homing_Offset", 2498],
+          ["Min_Position_Limit", 1730],
+          ["Max_Position_Limit", 2558]
+        ],
+        "arm_left_elbow_flex": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2101],
+          ["Homing_Offset", 2101],
+          ["Min_Position_Limit", 1713],
+          ["Max_Position_Limit", 2569]
+        ],
+        "arm_left_wrist_flex": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 344],
+          ["Homing_Offset", 344],
+          ["Min_Position_Limit", 1696],
+          ["Max_Position_Limit", 2580]
+        ],
+        "arm_left_wrist_roll": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 741],
+          ["Homing_Offset", 741],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095]
+        ],
+        "arm_left_gripper": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2610],
+          ["Homing_Offset", 2610],
+          ["Min_Position_Limit", 1662],
+          ["Max_Position_Limit", 2602]
+        ],
+        "arm_right_shoulder_pan": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2213],
+          ["Homing_Offset", 2213],
+          ["Min_Position_Limit", 1645],
+          ["Max_Position_Limit", 2613]
+        ],
+        "arm_right_shoulder_lift": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 232],
+          ["Homing_Offset", 232],
+          ["Min_Position_Limit", 1628],
+          ["Max_Position_Limit", 2624]
+        ],
+        "arm_right_elbow_flex": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 629],
+          ["Homing_Offset", 629],
+          ["Min_Position_Limit", 1611],
+          ["Max_Position_Limit", 2635]
+        ],
+        "arm_right_wrist_flex": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2722],
+          ["Homing_Offset", 2722],
+          ["Min_Position_Limit", 51],
+          ["Max_Position_Limit", 2646]
+        ],
+        "arm_right_wrist_roll": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 2325],
+          ["Homing_Offset", 2325],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095]
+        ],
+        "arm_right_gripper": [
+          ["Operating_Mode", 0],
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095],
+          ["Homing_Offset", 120],
+          ["Homing_Offset", 120],
+          ["Min_Position_Limit", 1560],
+          ["Max_Position_Limit", 2668]
+        ],
+        "base_left_wheel": [
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095]
+        ],
+        "base_back_wheel": [
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095]
+        ],
+        "base_right_wheel": [
+          ["Homing_Offset", 0],
+          ["Min_Position_Limit", 0],
+          ["Max_Position_Limit", 4095]
+        ]
+      },
+      "registers": {
+        "arm_left_shoulder_pan": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2895,
+          "Min_Position_Limit": 1747,
+          "Max_Position_Limit": 2547
+        },
+        "arm_left_shoulder_lift": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2498,
+          "Min_Position_Limit": 1730,
+          "Max_Position_Limit": 2558
+        },
+        "arm_left_elbow_flex": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2101,
+          "Min_Position_Limit": 1713,
+          "Max_Position_Limit": 2569
+        },
+        "arm_left_wrist_flex": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 344,
+          "Min_Position_Limit": 1696,
+          "Max_Position_Limit": 2580
+        },
+        "arm_left_wrist_roll": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 741,
+          "Min_Position_Limit": 0,
+          "Max_Position_Limit": 4095
+        },
+        "arm_left_gripper": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2610,
+          "Min_Position_Limit": 1662,
+          "Max_Position_Limit": 2602
+        },
+        "base_left_wheel": {
+          "Operating_Mode": 1,
+          "Homing_Offset": 0,
+          "Min_Position_Limit": 0,
+          "Max_Position_Limit": 4095
+        },
+        "base_back_wheel": {
+          "Operating_Mode": 1,
+          "Homing_Offset": 0,
+          "Min_Position_Limit": 0,
+          "Max_Position_Limit": 4095
+        },
+        "base_right_wheel": {
+          "Operating_Mode": 1,
+          "Homing_Offset": 0,
+          "Min_Position_Limit": 0,
+          "Max_Position_Limit": 4095
+        },
+        "arm_right_shoulder_pan": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2213,
+          "Min_Position_Limit": 1645,
+          "Max_Position_Limit": 2613
+        },
+        "arm_right_shoulder_lift": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 232,
+          "Min_Position_Limit": 1628,
+          "Max_Position_Limit": 2624
+        },
+        "arm_right_elbow_flex": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 629,
+          "Min_Position_Limit": 1611,
+          "Max_Position_Limit": 2635
+        },
+        "arm_right_wrist_flex": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2722,
+          "Min_Position_Limit": 51,
+          "Max_Position_Limit": 2646
+        },
+        "arm_right_wrist_roll": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 2325,
+          "Min_Position_Limit": 0,
+          "Max_Position_Limit": 4095
+        },
+        "arm_right_gripper": {
+          "Operating_Mode": 0,
+          "Homing_Offset": 120,
+          "Min_Position_Limit": 1560,
+          "Max_Position_Limit": 2668
+        }
+      },
+      "normalize": {
+        "arm_left_shoulder_pan": [
+          [0, -188.74725274725276],
+          [1, -188.65934065934067],
+          [1746, -35.252747252747255],
+          [1747, -35.16483516483517],
+          [1748, -35.07692307692308],
+          [2047, -8.791208791208792],
+          [2147, 0.0],
+          [2148, 0.08791208791208792],
+          [2546, 35.07692307692308],
+          [2547, 35.16483516483517],
+          [2548, 35.252747252747255],
+          [4095, 171.25274725274724]
+        ],
+        "arm_left_shoulder_lift": [
+          [0, -188.4835164835165],
+          [1, -188.3956043956044],
+          [1729, -36.48351648351648],
+          [1730, -36.395604395604394],
+          [1731, -36.30769230769231],
+          [2047, -8.527472527472527],
+          [2144, 0.0],
+          [2145, 0.08791208791208792],
+          [2557, 36.30769230769231],
+          [2558, 36.395604395604394],
+          [2559, 36.48351648351648],
+          [4095, 171.5164835164835]
+        ],
+        "arm_left_elbow_flex": [
+          [0, -188.21978021978023],
+          [1, -188.13186813186815],
+          [1712, -37.714285714285715],
+          [1713, -37.62637362637363],
+          [1714, -37.53846153846154],
+          [2047, -8.263736263736265],
+          [2141, 0.0],
+          [2142, 0.08791208791208792],
+          [2568, 37.53846153846154],
+          [2569, 37.62637362637363],
+          [2570, 37.714285714285715],
+          [4095, 171.78021978021977]
+        ],
+        "arm_left_wrist_flex": [
+          [0, -187.95604395604394],
+          [1, -187.86813186813185],
+          [1695, -38.94505494505494],
+          [1696, -38.857142857142854],
+          [1697, -38.76923076923077],
+          [2047, -8.0],
+          [2138, 0.0],
+          [2139, 0.08791208791208792],
+          [2579, 38.76923076923077],
+          [2580, 38.857142857142854],
+          [2581, 38.94505494505494],
+          [4095, 172.04395604395606]
+        ],
+        "arm_left_wrist_roll": [
+          [0, -180.0],
+          [1, -179.9120879120879],
+          [2047, -0.04395604395604396],
+          [2048, 0.04395604395604396],
+          [4094, 179.9120879120879],
+          [4095, 180.0]
+        ],
+        "arm_left_gripper": [
+          [0, 0.0],
+          [1, 0.0],
+          [1661, 0.0],
+          [1662, 0.0],
+          [1663, 0.10638297872340426],
+          [2047, 40.95744680851064],
+          [2132, 50.0],
+          [2133, 50.10638297872341],
+          [2601, 99.8936170212766],
+          [2602, 100.0],
+          [2603, 100.0],
+          [4095, 100.0]
+        ],
+        "base_left_wheel": [
+          [0, -100.0],
+          [1, -99.95115995115995],
+          [2047, -0.024420024420024333],
+          [2048, 0.024420024420024333],
+          [4094, 99.95115995115995],
+          [4095, 100.0]
+        ],
+        "base_back_wheel": [
+          [0, -100.0],
+          [1, -99.95115995115995],
+          [2047, -0.024420024420024333],
+          [2048, 0.024420024420024333],
+          [4094, 99.95115995115995],
+          [4095, 100.0]
+        ],
+        "base_right_wheel": [
+          [0, -100.0],
+          [1, -99.95115995115995],
+          [2047, -0.024420024420024333],
+          [2048, 0.024420024420024333],
+          [4094, 99.95115995115995],
+          [4095, 100.0]
+        ],
+        "arm_right_shoulder_pan": [
+          [0, -187.16483516483515],
+          [1, -187.07692307692307],
+          [1644, -42.637362637362635],
+          [1645, -42.54945054945055],
+          [1646, -42.46153846153846],
+          [2047, -7.208791208791209],
+          [2129, 0.0],
+          [2130, 0.08791208791208792],
+          [2612, 42.46153846153846],
+          [2613, 42.54945054945055],
+          [2614, 42.637362637362635],
+          [4095, 172.83516483516485]
+        ],
+        "arm_right_shoulder_lift": [
+          [0, -186.9010989010989],
+          [1, -186.8131868131868],
+          [1627, -43.86813186813187],
+          [1628, -43.78021978021978],
+          [1629, -43.69230769230769],
+          [2047, -6.945054945054945],
+          [2126, 0.0],
+          [2127, 0.08791208791208792],
+          [2623, 43.69230769230769],
+          [2624, 43.78021978021978],
+          [2625, 43.86813186813187],
+          [4095, 173.0989010989011]
+        ],
+        "arm_right_elbow_flex": [
+          [0, -186.63736263736263],
+          [1, -186.54945054945054],
+          [1610, -45.0989010989011],
+          [1611, -45.010989010989015],
+          [1612, -44.92307692307692],
+          [2047, -6.681318681318682],
+          [2123, 0.0],
+          [2124, 0.08791208791208792],
+          [2634, 44.92307692307692],
+          [2635, 45.010989010989015],
+          [2636, 45.0989010989011],
+          [4095, 173.36263736263737]
+        ],
+        "arm_right_wrist_flex": [
+          [0, -118.54945054945055],
+          [1, -118.46153846153847],
+          [50, -114.15384615384616],
+          [51, -114.06593406593407],
+          [52, -113.97802197802197],
+          [1348, -0.04395604395604396],
+          [1349, 0.04395604395604396],
+          [2047, 61.40659340659341],
+          [2645, 113.97802197802197],
+          [2646, 114.06593406593407],
+          [2647, 114.15384615384616],
+          [4095, 241.45054945054946]
+        ],
+        "arm_right_wrist_roll": [
+          [0, -180.0],
+          [1, -179.9120879120879],
+          [2047, -0.04395604395604396],
+          [2048, 0.04395604395604396],
+          [4094, 179.9120879120879],
+          [4095, 180.0]
+        ],
+        "arm_right_gripper": [
+          [0, 0.0],
+          [1, 0.0],
+          [1559, 0.0],
+          [1560, 0.0],
+          [1561, 0.09025270758122744],
+          [2047, 43.95306859205776],
+          [2114, 50.0],
+          [2115, 50.09025270758123],
+          [2667, 99.90974729241877],
+          [2668, 100.0],
+          [2669, 100.0],
+          [4095, 100.0]
+        ]
+      },
+      "unnormalize": {
+        "arm_left_shoulder_pan": [
+          [-180.0, 99],
+          [-90.5, 1117],
+          [-20.0, 1919],
+          [-0.05, 2146],
+          [0.0, 2147],
+          [0.05, 2147],
+          [0.3333333333333333, 2150],
+          [12.345, 2287],
+          [20.0, 2374],
+          [90.5, 3176],
+          [180.0, 4194]
+        ],
+        "arm_left_shoulder_lift": [
+          [-180.0, 96],
+          [-90.5, 1114],
+          [-20.0, 1916],
+          [-0.05, 2143],
+          [0.0, 2144],
+          [0.05, 2144],
+          [0.3333333333333333, 2147],
+          [12.345, 2284],
+          [20.0, 2371],
+          [90.5, 3173],
+          [180.0, 4191]
+        ],
+        "arm_left_elbow_flex": [
+          [-180.0, 93],
+          [-90.5, 1111],
+          [-20.0, 1913],
+          [-0.05, 2140],
+          [0.0, 2141],
+          [0.05, 2141],
+          [0.3333333333333333, 2144],
+          [12.345, 2281],
+          [20.0, 2368],
+          [90.5, 3170],
+          [180.0, 4188]
+        ],
+        "arm_left_wrist_flex": [
+          [-180.0, 90],
+          [-90.5, 1108],
+          [-20.0, 1910],
+          [-0.05, 2137],
+          [0.0, 2138],
+          [0.05, 2138],
+          [0.3333333333333333, 2141],
+          [12.345, 2278],
+          [20.0, 2365],
+          [90.5, 3167],
+          [180.0, 4185]
+        ],
+        "arm_left_wrist_roll": [
+          [-180.0, 0],
+          [-90.5, 1018],
+          [-20.0, 1820],
+          [-0.05, 2046],
+          [0.0, 2047],
+          [0.05, 2048],
+          [0.3333333333333333, 2051],
+          [12.345, 2187],
+          [20.0, 2275],
+          [90.5, 3076],
+          [180.0, 4095]
+        ],
+        "arm_left_gripper": [
+          [-5.0, 1662],
+          [0.0, 1662],
+          [0.1, 1662],
+          [33.333333333333336, 1975],
+          [50.0, 2132],
+          [99.9, 2601],
+          [100.0, 2602],
+          [105.0, 2602]
+        ],
+        "base_left_wheel": [
+          [-105.0, 0],
+          [-100.0, 0],
+          [-33.3, 1365],
+          [0.0, 2047],
+          [0.05, 2048],
+          [50.5, 3081],
+          [100.0, 4095],
+          [105.0, 4095]
+        ],
+        "base_back_wheel": [
+          [-105.0, 0],
+          [-100.0, 0],
+          [-33.3, 1365],
+          [0.0, 2047],
+          [0.05, 2048],
+          [50.5, 3081],
+          [100.0, 4095],
+          [105.0, 4095]
+        ],
+        "base_right_wheel": [
+          [-105.0, 0],
+          [-100.0, 0],
+          [-33.3, 1365],
+          [0.0, 2047],
+          [0.05, 2048],
+          [50.5, 3081],
+          [100.0, 4095],
+          [105.0, 4095]
+        ],
+        "arm_right_shoulder_pan": [
+          [-180.0, 81],
+          [-90.5, 1099],
+          [-20.0, 1901],
+          [-0.05, 2128],
+          [0.0, 2129],
+          [0.05, 2129],
+          [0.3333333333333333, 2132],
+          [12.345, 2269],
+          [20.0, 2356],
+          [90.5, 3158],
+          [180.0, 4176]
+        ],
+        "arm_right_shoulder_lift": [
+          [-180.0, 78],
+          [-90.5, 1096],
+          [-20.0, 1898],
+          [-0.05, 2125],
+          [0.0, 2126],
+          [0.05, 2126],
+          [0.3333333333333333, 2129],
+          [12.345, 2266],
+          [20.0, 2353],
+          [90.5, 3155],
+          [180.0, 4173]
+        ],
+        "arm_right_elbow_flex": [
+          [-180.0, 75],
+          [-90.5, 1093],
+          [-20.0, 1895],
+          [-0.05, 2122],
+          [0.0, 2123],
+          [0.05, 2123],
+          [0.3333333333333333, 2126],
+          [12.345, 2263],
+          [20.0, 2350],
+          [90.5, 3152],
+          [180.0, 4170]
+        ],
+        "arm_right_wrist_flex": [
+          [-180.0, -699],
+          [-90.5, 319],
+          [-20.0, 1121],
+          [-0.05, 1347],
+          [0.0, 1348],
+          [0.05, 1349],
+          [0.3333333333333333, 1352],
+          [12.345, 1488],
+          [20.0, 1576],
+          [90.5, 2377],
+          [180.0, 3396]
+        ],
+        "arm_right_wrist_roll": [
+          [-180.0, 0],
+          [-90.5, 1018],
+          [-20.0, 1820],
+          [-0.05, 2046],
+          [0.0, 2047],
+          [0.05, 2048],
+          [0.3333333333333333, 2051],
+          [12.345, 2187],
+          [20.0, 2275],
+          [90.5, 3076],
+          [180.0, 4095]
+        ],
+        "arm_right_gripper": [
+          [-5.0, 1560],
+          [0.0, 1560],
+          [0.1, 1561],
+          [33.333333333333336, 1929],
+          [50.0, 2114],
+          [99.9, 2666],
+          [100.0, 2668],
+          [105.0, 2668]
+        ]
+      },
+      "state": {
+        "arm_left_shoulder_pan": -26.373626373626372,
+        "arm_left_shoulder_lift": -20.747252747252748,
+        "arm_left_elbow_flex": -15.12087912087912,
+        "arm_left_wrist_flex": -9.494505494505495,
+        "arm_left_wrist_roll": 3.8241758241758244,
+        "arm_left_gripper": 52.12765957446809,
+        "arm_right_shoulder_pan": 7.384615384615385,
+        "arm_right_shoulder_lift": -22.153846153846153,
+        "arm_right_elbow_flex": -16.52747252747253,
+        "arm_right_wrist_flex": 56.92307692307692,
+        "arm_right_wrist_roll": 0.8351648351648352,
+        "arm_right_gripper": 50.361010830324915
+      },
+      "goals": {
+        "arm_left_shoulder_pan": 2209,
+        "arm_left_shoulder_lift": 2061,
+        "arm_left_elbow_flex": 2281,
+        "arm_left_wrist_flex": 2137,
+        "arm_left_wrist_roll": 2274,
+        "arm_left_gripper": 2014,
+        "arm_right_shoulder_pan": 2191,
+        "arm_right_shoulder_lift": 2043,
+        "arm_right_elbow_flex": 2263,
+        "arm_right_wrist_flex": 1347,
+        "arm_right_wrist_roll": 2274,
+        "arm_right_gripper": 2249
+      }
+    }
+  ]
+}

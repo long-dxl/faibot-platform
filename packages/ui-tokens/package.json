@@ -1,0 +1,18 @@
+{
+  "name": "@faibotic/ui-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Token giao diện hai lớp (primitive, semantic) và phông tự đóng gói, dùng chung cho Platform và web.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./src/index.ts"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./fonts.css": "./src/fonts.css",
+    "./tokens.json": "./src/tokens.json"
+  }
+}

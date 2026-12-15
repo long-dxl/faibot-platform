@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+# Cài thêm vào môi trường đã có lerobot==0.6.1 + tools/export-onnx/requirements.txt. Bản ghim.
+# mujoco: Apache-2.0. Render offscreen trên Linux không GPU cần OSMesa của hệ (gói libosmesa6).
+mujoco==3.3.7

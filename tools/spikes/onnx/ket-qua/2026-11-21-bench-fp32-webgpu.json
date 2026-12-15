@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "ep": "webgpu",
+  "model": "fp32",
+  "runs": 100,
+  "fetchMs": 5381.200000047684,
+  "createSessionMs": 1284.3999999761581,
+  "firstRunMs": 972.0999999046326,
+  "p50Ms": 97.30000007152557,
+  "p95Ms": 101.29999995231628,
+  "maxMs": 109.60000002384186,
+  "maxAbsDiff": 0.000049591064453125,
+  "p95AbsDiff": 0.0000476837158203125,
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
+}

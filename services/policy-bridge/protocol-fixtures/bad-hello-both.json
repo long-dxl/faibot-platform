@@ -1,0 +1,6 @@
+{
+  "name": "bad-hello-both",
+  "kind": "text",
+  "hex": "7b2274797065223a2268656c6c6f222c2276223a312c226b6579223a2261222c22746f6b656e223a2262227d",
+  "reject": "unauthorized"
+}

@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: Apache-2.0
+# Ma trận trình duyệt: e2e trên Chrome và Edge bản stable cộng 2 bản chính trước đó.
+# Chọn phiên bản tự động (tooling/browser-versions.mjs): Chrome for Testing linux64, Edge từ kho apt của
+# Microsoft (kiểm SHA-256). Thay trình duyệt của runner bằng bản cần thử, Playwright vẫn dùng channel
+# chrome/msedge nên không cần đổi cấu hình Playwright. Chạy ngày 1 hằng tháng, chạy tay, và khi phát hành.
+# 6 job, ước 60–80 phút tính phí mỗi lượt; không dùng secret.
+name: browsers
+
+on:
+  schedule:
+    - cron: '7 20 1 * *' # 03:07 ngày 1 hằng tháng, giờ Việt Nam
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browsers-${{ github.workflow_ref }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - id: m
+        run: |
+          m=$(node tooling/browser-versions.mjs --count 3)
+          echo "$m"
+          echo "matrix=$m" >> "$GITHUB_OUTPUT"
+
+  e2e:
+    needs: resolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.resolve.outputs.matrix) }}
+    name: e2e ${{ matrix.browser }} ${{ matrix.major }}
+    env:
+      E2E_BROWSERS: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Thư viện hệ thống cho Chromium
+        run: pnpm --filter @faibotic/studio exec playwright install-deps chromium
+      - name: Cài Chrome ${{ matrix.version }} (Chrome for Testing) vào chỗ của channel chrome
+        if: matrix.browser == 'chrome'
+        env:
+          URL: ${{ matrix.url }}
+          WANT: ${{ matrix.version }}
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/chrome.zip" "$URL"
+          unzip -q "$RUNNER_TEMP/chrome.zip" -d "$RUNNER_TEMP"
+          sudo rm -rf /opt/google/chrome
+          sudo mkdir -p /opt/google
+          sudo mv "$RUNNER_TEMP/chrome-linux64" /opt/google/chrome
+          got=$(/opt/google/chrome/chrome --version)
+          echo "$got"
+          case "$got" in *"$WANT"*) ;; *) echo "phiên bản lệch: muốn $WANT" >&2; exit 1 ;; esac
+      - name: Cài Edge ${{ matrix.version }} (kho apt của Microsoft, kiểm SHA-256)
+        if: matrix.browser == 'msedge'
+        env:
+          URL: ${{ matrix.url }}
+          SHA: ${{ matrix.sha256 }}
+          WANT: ${{ matrix.version }}
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/edge.deb" "$URL"
+          echo "$SHA  $RUNNER_TEMP/edge.deb" | sha256sum -c -
+          sudo apt-get install -y --allow-downgrades "$RUNNER_TEMP/edge.deb"
+          got=$(/opt/microsoft/msedge/msedge --version)
+          echo "$got"
+          case "$got" in *"$WANT"*) ;; *) echo "phiên bản lệch: muốn $WANT" >&2; exit 1 ;; esac
+      - name: e2e
+        run: pnpm e2e
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-report-${{ matrix.browser }}-${{ matrix.major }}
+          path: apps/studio/playwright-report
+          retention-days: 7

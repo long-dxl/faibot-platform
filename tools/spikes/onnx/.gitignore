@@ -1,0 +1,3 @@
+# Model và mẫu sinh ra khi chạy bài thử (khoảng 300 MB), không commit.
+public/
+out/

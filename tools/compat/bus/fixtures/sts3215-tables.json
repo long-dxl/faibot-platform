@@ -1,0 +1,339 @@
+{
+  "lerobot": "0.6.1",
+  "control_table": [
+    {
+      "name": "Firmware_Major_Version",
+      "address": 0,
+      "size": 1
+    },
+    {
+      "name": "Firmware_Minor_Version",
+      "address": 1,
+      "size": 1
+    },
+    {
+      "name": "Model_Number",
+      "address": 3,
+      "size": 2
+    },
+    {
+      "name": "ID",
+      "address": 5,
+      "size": 1
+    },
+    {
+      "name": "Baud_Rate",
+      "address": 6,
+      "size": 1
+    },
+    {
+      "name": "Return_Delay_Time",
+      "address": 7,
+      "size": 1
+    },
+    {
+      "name": "Response_Status_Level",
+      "address": 8,
+      "size": 1
+    },
+    {
+      "name": "Min_Position_Limit",
+      "address": 9,
+      "size": 2
+    },
+    {
+      "name": "Max_Position_Limit",
+      "address": 11,
+      "size": 2
+    },
+    {
+      "name": "Max_Temperature_Limit",
+      "address": 13,
+      "size": 1
+    },
+    {
+      "name": "Max_Voltage_Limit",
+      "address": 14,
+      "size": 1
+    },
+    {
+      "name": "Min_Voltage_Limit",
+      "address": 15,
+      "size": 1
+    },
+    {
+      "name": "Max_Torque_Limit",
+      "address": 16,
+      "size": 2
+    },
+    {
+      "name": "Phase",
+      "address": 18,
+      "size": 1
+    },
+    {
+      "name": "Unloading_Condition",
+      "address": 19,
+      "size": 1
+    },
+    {
+      "name": "LED_Alarm_Condition",
+      "address": 20,
+      "size": 1
+    },
+    {
+      "name": "P_Coefficient",
+      "address": 21,
+      "size": 1
+    },
+    {
+      "name": "D_Coefficient",
+      "address": 22,
+      "size": 1
+    },
+    {
+      "name": "I_Coefficient",
+      "address": 23,
+      "size": 1
+    },
+    {
+      "name": "Minimum_Startup_Force",
+      "address": 24,
+      "size": 2
+    },
+    {
+      "name": "CW_Dead_Zone",
+      "address": 26,
+      "size": 1
+    },
+    {
+      "name": "CCW_Dead_Zone",
+      "address": 27,
+      "size": 1
+    },
+    {
+      "name": "Protection_Current",
+      "address": 28,
+      "size": 2
+    },
+    {
+      "name": "Angular_Resolution",
+      "address": 30,
+      "size": 1
+    },
+    {
+      "name": "Homing_Offset",
+      "address": 31,
+      "size": 2
+    },
+    {
+      "name": "Operating_Mode",
+      "address": 33,
+      "size": 1
+    },
+    {
+      "name": "Protective_Torque",
+      "address": 34,
+      "size": 1
+    },
+    {
+      "name": "Protection_Time",
+      "address": 35,
+      "size": 1
+    },
+    {
+      "name": "Overload_Torque",
+      "address": 36,
+      "size": 1
+    },
+    {
+      "name": "Velocity_closed_loop_P_proportional_coefficient",
+      "address": 37,
+      "size": 1
+    },
+    {
+      "name": "Over_Current_Protection_Time",
+      "address": 38,
+      "size": 1
+    },
+    {
+      "name": "Velocity_closed_loop_I_integral_coefficient",
+      "address": 39,
+      "size": 1
+    },
+    {
+      "name": "Torque_Enable",
+      "address": 40,
+      "size": 1
+    },
+    {
+      "name": "Acceleration",
+      "address": 41,
+      "size": 1
+    },
+    {
+      "name": "Goal_Position",
+      "address": 42,
+      "size": 2
+    },
+    {
+      "name": "Goal_Time",
+      "address": 44,
+      "size": 2
+    },
+    {
+      "name": "Goal_Velocity",
+      "address": 46,
+      "size": 2
+    },
+    {
+      "name": "Torque_Limit",
+      "address": 48,
+      "size": 2
+    },
+    {
+      "name": "Lock",
+      "address": 55,
+      "size": 1
+    },
+    {
+      "name": "Present_Position",
+      "address": 56,
+      "size": 2
+    },
+    {
+      "name": "Present_Velocity",
+      "address": 58,
+      "size": 2
+    },
+    {
+      "name": "Present_Load",
+      "address": 60,
+      "size": 2
+    },
+    {
+      "name": "Present_Voltage",
+      "address": 62,
+      "size": 1
+    },
+    {
+      "name": "Present_Temperature",
+      "address": 63,
+      "size": 1
+    },
+    {
+      "name": "Status",
+      "address": 65,
+      "size": 1
+    },
+    {
+      "name": "Moving",
+      "address": 66,
+      "size": 1
+    },
+    {
+      "name": "Present_Current",
+      "address": 69,
+      "size": 2
+    },
+    {
+      "name": "Goal_Position_2",
+      "address": 71,
+      "size": 2
+    },
+    {
+      "name": "Moving_Velocity",
+      "address": 80,
+      "size": 1
+    },
+    {
+      "name": "Moving_Velocity_Threshold",
+      "address": 80,
+      "size": 1
+    },
+    {
+      "name": "DTs",
+      "address": 81,
+      "size": 1
+    },
+    {
+      "name": "Velocity_Unit_factor",
+      "address": 82,
+      "size": 1
+    },
+    {
+      "name": "Hts",
+      "address": 83,
+      "size": 1
+    },
+    {
+      "name": "Maximum_Velocity_Limit",
+      "address": 84,
+      "size": 1
+    },
+    {
+      "name": "Maximum_Acceleration",
+      "address": 85,
+      "size": 1
+    },
+    {
+      "name": "Acceleration_Multiplier ",
+      "address": 86,
+      "size": 1
+    }
+  ],
+  "read_only": [
+    "Firmware_Major_Version",
+    "Firmware_Minor_Version",
+    "Model_Number",
+    "Present_Position",
+    "Present_Velocity",
+    "Present_Load",
+    "Present_Voltage",
+    "Present_Temperature",
+    "Status",
+    "Moving",
+    "Present_Current",
+    "Goal_Position_2"
+  ],
+  "encodings": {
+    "Present_Load": 10,
+    "Homing_Offset": 11,
+    "Goal_Position": 15,
+    "Goal_Velocity": 15,
+    "Goal_Speed": 15,
+    "Present_Position": 15,
+    "Present_Velocity": 15,
+    "Present_Speed": 15
+  },
+  "model_number": 777,
+  "resolution": 4096,
+  "baudrate_table": {
+    "1000000": 0,
+    "500000": 1,
+    "250000": 2,
+    "128000": 3,
+    "115200": 4,
+    "57600": 5,
+    "38400": 6,
+    "19200": 7
+  },
+  "instructions": {
+    "PING": 1,
+    "READ": 2,
+    "WRITE": 3,
+    "REG_WRITE": 4,
+    "ACTION": 5,
+    "SYNC_READ": 130,
+    "SYNC_WRITE": 131
+  },
+  "error_bits": {
+    "VOLTAGE": 1,
+    "ANGLE": 2,
+    "OVERHEAT": 4,
+    "OVERELE": 8,
+    "OVERLOAD": 32
+  },
+  "broadcast_id": 254,
+  "max_id": 252
+}

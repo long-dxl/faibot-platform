@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+# Sim MuJoCo trạm bàn M1 bản gọn (Pick & place) cho test policy. Không tạo venv riêng: chạy bằng Python đã cài
+# lerobot==0.6.1 (biến COMPAT_PYTHON) cộng requirements.txt ở đây và ở tools/export-onnx.
+[project]
+name = "faibotic-sim-m1lite"
+version = "0.0.0"
+description = "Sim MuJoCo trạm bàn Faibot M1 bản gọn, giao diện LeRobot 12 chiều + 3 camera, Pick & place"
+license = "Apache-2.0"
+requires-python = "==3.12.*"
+dependencies = ["lerobot[training]==0.6.1", "mujoco==3.3.7", "onnxruntime==1.32.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers -p no:cacheprovider"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ANN", "PT", "SIM", "RUF"]
+ignore = ["ANN401", "RUF001", "RUF002", "RUF003"]

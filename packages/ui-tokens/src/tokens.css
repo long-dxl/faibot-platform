@@ -1,0 +1,172 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Token giao diện Faibotic, bản CSS của src/index.ts (test kiểm hai bản khớp nhau). Hai lớp:
+   Lớp 1 primitive (--p-*): giá trị thô, thành phần không dùng trực tiếp.
+   Lớp 2 semantic: tên theo chức năng, trỏ về primitive. Chế độ: theo hệ thống; ghi đè bằng html[data-theme='light'|'dark']. */
+
+/* ── Lớp 1: primitive ── */
+:root {
+  --p-blue-900: #032d6b;
+  --p-blue-700: #0849ac;
+  --p-blue-400: #4d8fe8;
+  --p-blue-100: #e8f0fe;
+  --p-blue-tint-dark: #18263f;
+  --p-orange-800: #9a3412;
+  --p-orange-700: #c2410c;
+  --p-orange-400: #fb923c;
+  --p-orange-300: #fdba74;
+  --p-orange-50: #fff1e8;
+  --p-orange-tint-dark: #2a1a10;
+  --p-navy-950: #0b0d18;
+  --p-navy-900: #0d1117;
+  --p-navy-800: #131824;
+  --p-navy-700: #1a1a2e;
+  --p-navy-600: #1a2438;
+  --p-white: #ffffff;
+  --p-gray-50: #f5f5f7;
+  --p-gray-100: #ebebef;
+  --p-gray-500: #8a8a9e;
+  --p-gray-600: #60606e;
+  --p-ink-400: #999ba7;
+  --p-ink-500: #6b7183;
+  --p-ink-100: #dee0ed;
+  --p-line-light: #dcdde6;
+  --p-line-dark: #262c3b;
+  --p-red-700: #b91c1c;
+  --p-red-400: #f87171;
+  --p-red-50: #fef2f2;
+  --p-red-tint-dark: #2a1215;
+  --p-amber-700: #b45309;
+  --p-amber-400: #fbbf24;
+  --p-amber-50: #fffbeb;
+  --p-amber-tint-dark: #2a2010;
+  --p-green-700: #15803d;
+  --p-green-400: #4ade80;
+  --p-green-50: #f0fdf4;
+  --p-green-tint-dark: #0f2a1a;
+
+  --font-sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  /* Tên cũ, giữ để thành phần chưa đổi vẫn chạy. */
+  --font-heading: var(--font-sans);
+  --font-body: var(--font-sans);
+
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 40px;
+  --s6: 48px;
+  --s8: 64px;
+  --radius: 0.875rem;
+  --radius-sm: calc(0.875rem - 4px);
+  --radius-lg: calc(0.875rem + 6px);
+  --radius-pill: 999px;
+  --radius-btn: var(--radius-sm);
+}
+
+/* ── Lớp 2: semantic, sáng (mặc định) ── */
+:root {
+  --primary: var(--p-blue-700);
+  --on-primary: var(--p-white);
+  --primary-tint: var(--p-blue-100);
+  --secondary: var(--p-blue-700);
+  --accent: var(--p-orange-700);
+  --accent-hover: var(--p-orange-800);
+  --on-accent: var(--p-white);
+  --accent-tint: var(--p-orange-50);
+  --bg: var(--p-gray-50);
+  --surface: var(--p-white);
+  --fg: var(--p-navy-700);
+  --muted: var(--p-gray-100);
+  --muted-fg: var(--p-gray-600);
+  --border: var(--p-line-light);
+  --border-strong: var(--p-gray-500);
+  --danger: var(--p-red-700);
+  --on-danger: var(--p-white);
+  --danger-tint: var(--p-red-50);
+  --warn: var(--p-amber-700);
+  --warn-tint: var(--p-amber-50);
+  --success: var(--p-green-700);
+  --success-tint: var(--p-green-50);
+  --focus: var(--p-blue-700);
+  --scene-bg: var(--p-navy-600);
+  --grid-line: rgba(8, 73, 172, 0.06);
+  --glass: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(26, 26, 46, 0.12);
+  --shadow-sm: 0 1px 3px rgba(8, 73, 172, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(8, 73, 172, 0.12), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 20px 60px rgba(8, 73, 172, 0.16), 0 4px 12px rgba(0, 0, 0, 0.08);
+  color-scheme: light;
+}
+
+/* ── Lớp 2: semantic, tối theo hệ thống ── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --primary: var(--p-blue-400);
+    --on-primary: var(--p-navy-950);
+    --primary-tint: var(--p-blue-tint-dark);
+    --secondary: var(--p-blue-400);
+    --accent: var(--p-orange-400);
+    --accent-hover: var(--p-orange-300);
+    --on-accent: var(--p-navy-950);
+    --accent-tint: var(--p-orange-tint-dark);
+    --bg: var(--p-navy-950);
+    --surface: var(--p-navy-800);
+    --fg: var(--p-ink-100);
+    --muted: var(--p-navy-900);
+    --muted-fg: var(--p-ink-400);
+    --border: var(--p-line-dark);
+    --border-strong: var(--p-ink-500);
+    --danger: var(--p-red-400);
+    --on-danger: var(--p-navy-950);
+    --danger-tint: var(--p-red-tint-dark);
+    --warn: var(--p-amber-400);
+    --warn-tint: var(--p-amber-tint-dark);
+    --success: var(--p-green-400);
+    --success-tint: var(--p-green-tint-dark);
+    --focus: var(--p-blue-400);
+    --scene-bg: var(--p-navy-600);
+    --grid-line: rgba(77, 143, 232, 0.07);
+    --glass: rgba(19, 24, 36, 0.86);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}
+
+/* ── Lớp 2: semantic, tối ép ── */
+:root[data-theme='dark'] {
+  --primary: var(--p-blue-400);
+  --on-primary: var(--p-navy-950);
+  --primary-tint: var(--p-blue-tint-dark);
+  --secondary: var(--p-blue-400);
+  --accent: var(--p-orange-400);
+  --accent-hover: var(--p-orange-300);
+  --on-accent: var(--p-navy-950);
+  --accent-tint: var(--p-orange-tint-dark);
+  --bg: var(--p-navy-950);
+  --surface: var(--p-navy-800);
+  --fg: var(--p-ink-100);
+  --muted: var(--p-navy-900);
+  --muted-fg: var(--p-ink-400);
+  --border: var(--p-line-dark);
+  --border-strong: var(--p-ink-500);
+  --danger: var(--p-red-400);
+  --on-danger: var(--p-navy-950);
+  --danger-tint: var(--p-red-tint-dark);
+  --warn: var(--p-amber-400);
+  --warn-tint: var(--p-amber-tint-dark);
+  --success: var(--p-green-400);
+  --success-tint: var(--p-green-tint-dark);
+  --focus: var(--p-blue-400);
+  --scene-bg: var(--p-navy-600);
+  --grid-line: rgba(77, 143, 232, 0.07);
+  --glass: rgba(19, 24, 36, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}

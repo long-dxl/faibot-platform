@@ -1,0 +1,15 @@
+packages:
+  - packages/*
+  - apps/*
+  - tools/spikes/*
+
+# Ghim chính xác phiên bản khi thêm dependency
+savePrefix: ''
+# Không chạy script cài đặt của dependency nếu chưa được duyệt
+strictDepBuilds: true
+# Từ chối cài khi Node hoặc pnpm khác bản ghim trong package.json
+engineStrict: true
+# Script cài đặt của dependency: chỉ chạy khi được duyệt từng gói.
+# protobufjs (qua @huggingface/hub, onnxruntime-web): không chạy postinstall; thiếu khai báo thì install frozen báo ERR_PNPM_IGNORED_BUILDS.
+allowBuilds:
+  protobufjs: false

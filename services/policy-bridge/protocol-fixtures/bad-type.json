@@ -1,0 +1,6 @@
+{
+  "name": "bad-type",
+  "kind": "text",
+  "hex": "7b2274797065223a226e6f7065222c2276223a317d",
+  "reject": "protocol_error"
+}

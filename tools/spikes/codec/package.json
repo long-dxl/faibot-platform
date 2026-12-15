@@ -1,0 +1,19 @@
+{
+  "name": "@faibotic/spike-codec",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Bài thử codec/mux (WP-301): H.264 và AV1 qua WebCodecs + Mediabunny, 2 camera 640x480 30 fps, g=2.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "dependencies": {
+    "@faibotic/contracts": "workspace:*",
+    "@faibotic/lerobot-compat": "workspace:*",
+    "mediabunny": "1.66.2",
+    "parquet-wasm": "0.9.0"
+  },
+  "scripts": {
+    "build": "vite build --config spike.vite.config.ts",
+    "preview": "vite preview --config spike.vite.config.ts"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "bad-json",
+  "kind": "text",
+  "hex": "7b2274797065223a",
+  "reject": "protocol_error"
+}

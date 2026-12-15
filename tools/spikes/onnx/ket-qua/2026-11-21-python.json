@@ -1,0 +1,34 @@
+{
+  "checkpoint": "c903979a9d73104d38f6daac5266962128a99219",
+  "lerobot": "0.6.1",
+  "torch": "2.11.0",
+  "onnxruntime": "1.32.0",
+  "n": 100,
+  "chunk_size": 100,
+  "image_keys": ["observation.images.up", "observation.images.side"],
+  "image_shape": [3, 480, 640],
+  "torch_ref_ms": {
+    "p50": 689.9126874632202,
+    "p95": 3187.2557919705287
+  },
+  "variants": {
+    "fp32": {
+      "file_mb": 137.5,
+      "max_abs_diff": 5.340576171875e-5,
+      "p95_abs_diff": 4.76837158203125e-5,
+      "ort_cpu_ms": {
+        "p50": 662.8839374752715,
+        "p95": 5050.810500048101
+      }
+    },
+    "fp16": {
+      "file_mb": 68.8,
+      "max_abs_diff": 0.05479621887207031,
+      "p95_abs_diff": 0.04891014099121094,
+      "ort_cpu_ms": {
+        "p50": 371.04645802173764,
+        "p95": 690.1754579739645
+      }
+    }
+  }
+}

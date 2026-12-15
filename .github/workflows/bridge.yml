@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: Apache-2.0
+# policy-bridge (Python): ruff, mypy strict, pytest; rồi client TypeScript và rollout của runtime trên twin nói với
+# bridge thật trên 127.0.0.1. Policy giả CPU, không tải model, không cần lerobot (test cần lerobot tự bỏ qua).
+# Không dùng secret (PR từ fork chạy được). Phụ thuộc Python cài bằng hash ghim (requirements.lock, requirements-dev.lock).
+name: bridge
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'services/policy-bridge/**'
+      - 'packages/policy-remote/**'
+      - 'packages/runtime/src/rollout/**'
+      - 'packages/contracts/src/infra/bridge*'
+      - '.github/workflows/bridge.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'services/policy-bridge/**'
+      - 'packages/policy-remote/**'
+      - 'packages/runtime/src/rollout/**'
+      - 'packages/contracts/src/infra/bridge*'
+      - '.github/workflows/bridge.yml'
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bridge-${{ github.workflow_ref }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: 0.13.9
+          checksum: a7fbaff2b9a271d85c1bdb540941090fd1ce011797b4abeb48e4dcd39c2471d5
+          enable-cache: true
+          cache-dependency-glob: services/policy-bridge/requirements*.lock
+      - name: Python 3.12 và phụ thuộc của bridge (chỉ bản có hash khớp)
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python --require-hashes \
+            -r services/policy-bridge/requirements.lock \
+            -r services/policy-bridge/requirements-dev.lock
+      - name: ruff, mypy, pytest
+        run: sh services/policy-bridge/run.sh
+      - run: pnpm install --frozen-lockfile
+      - name: Client TypeScript và rollout trên twin với bridge thật
+        env:
+          BRIDGE_PYTHON: ${{ github.workspace }}/.venv/bin/python
+        run: pnpm vitest run --project @faibotic/policy-remote

@@ -1,0 +1,19 @@
+{
+  "name": "@faibotic/sim",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Giả lập khi chưa có kit: bus servo ảo, tay ảo, camera giả.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "vbus:serve": "node bin/vbus-serve.ts"
+  },
+  "dependencies": {
+    "@faibotic/contracts": "workspace:*",
+    "@faibotic/kinematics": "workspace:*"
+  }
+}

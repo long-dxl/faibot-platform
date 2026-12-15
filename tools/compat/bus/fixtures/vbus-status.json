@@ -1,0 +1,40 @@
+{
+  "note": "Gói trạng thái PING do VirtualStsBus sinh khi servo có bit lỗi; packages/sim/test/vbus/status.test.ts so từng byte, packages/feetech/test/status.test.ts kiểm mã lỗi.",
+  "cases": [
+    {
+      "name": "ANGLE",
+      "id": 1,
+      "bits": 2,
+      "code": "bus.servo_status",
+      "packet": [255, 255, 1, 2, 2, 250]
+    },
+    {
+      "name": "OVERELE",
+      "id": 2,
+      "bits": 8,
+      "code": "bus.servo_status",
+      "packet": [255, 255, 2, 2, 8, 243]
+    },
+    {
+      "name": "VOLTAGE",
+      "id": 3,
+      "bits": 1,
+      "code": "bus.low_voltage",
+      "packet": [255, 255, 3, 2, 1, 249]
+    },
+    {
+      "name": "OVERHEAT",
+      "id": 4,
+      "bits": 4,
+      "code": "bus.overheat",
+      "packet": [255, 255, 4, 2, 4, 245]
+    },
+    {
+      "name": "OVERLOAD",
+      "id": 5,
+      "bits": 32,
+      "code": "bus.stall",
+      "packet": [255, 255, 5, 2, 32, 216]
+    }
+  ]
+}

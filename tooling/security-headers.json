@@ -1,0 +1,31 @@
+{
+  "$comment": "Nguồn duy nhất cho header bảo mật của Studio. Đổi ở đây; plugin Vite và cấu hình host sinh từ file này. Không bật COOP/COEP khi bài thử cross-origin isolation chưa kết luận cần. connect-src: wss chỉ cho cổng công khai của HF Jobs (*.hf.jobs) và bridge qua tailscale cert (*.ts.net); ws chỉ cho bridge cùng máy ở cổng mặc định (localhost và 127.0.0.1, cổng trong bridge-defaults.json), không cho ws LAN; cổng localhost khác khai qua FAIBOTIC_BRIDGE_HOSTS. Host bridge khác thêm lúc build qua FAIBOTIC_BRIDGE_HOSTS. Upload lên Hub: client gửi qua xet nên mọi lời gọi tới huggingface.co và CAS của xet dưới hf.co; không thêm host S3 (amazonaws.com) vì wildcard ở đó mở đường gửi dữ liệu tới bucket của bất kỳ ai. Nếu Hub trả đường LFS cũ cho một repo thì chỉ thêm đúng một tên host đã đo từ lần upload thật, không wildcard.",
+  "contentSecurityPolicy": {
+    "default-src": ["'self'"],
+    "script-src": ["'self'", "'wasm-unsafe-eval'"],
+    "connect-src": [
+      "'self'",
+      "https://huggingface.co",
+      "https://*.hf.co",
+      "wss://*.hf.jobs",
+      "wss://*.ts.net",
+      "ws://localhost:8765",
+      "ws://127.0.0.1:8765"
+    ],
+    "img-src": ["'self'", "blob:", "data:"],
+    "worker-src": ["'self'", "blob:"],
+    "object-src": ["'none'"],
+    "base-uri": ["'self'"],
+    "form-action": ["'self'"],
+    "frame-ancestors": ["'none'"]
+  },
+  "permissionsPolicy": {
+    "serial": ["self"],
+    "camera": ["self"],
+    "usb": []
+  },
+  "headers": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin"
+  }
+}

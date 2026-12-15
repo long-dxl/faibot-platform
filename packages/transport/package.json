@@ -1,0 +1,15 @@
+{
+  "name": "@faibotic/transport",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SerialTransport: WebSerial và bản giả cho test.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@faibotic/contracts": "workspace:*"
+  }
+}

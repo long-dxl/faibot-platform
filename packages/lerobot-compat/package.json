@@ -1,0 +1,20 @@
+{
+  "name": "@faibotic/lerobot-compat",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Lớp tương thích LeRobot 0.6.1: calibration, quy đổi đơn vị, dataset v3.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./dataset-v3": "./src/dataset-v3/index.ts",
+    "./recorder": "./src/recorder/index.ts"
+  },
+  "dependencies": {
+    "@faibotic/contracts": "workspace:*",
+    "@uwdata/flechette": "2.8.1",
+    "mediabunny": "1.66.2",
+    "parquet-wasm": "0.9.0"
+  }
+}

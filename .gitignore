@@ -1,0 +1,33 @@
+# Tài liệu nội bộ: không bao giờ commit
+PLAN-*.md
+ROADMAP.md
+QC.md
+LOG-*.md
+# Bản kiến trúc nội bộ; bản công khai sẽ viết riêng
+ARCHITECTURE.md
+.[c]laude/
+
+# Phụ thuộc và đầu ra
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.vite/
+.eslintcache
+
+# Môi trường cục bộ
+.worktrees/
+.acceptance/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+sbom.cdx.json
+notice-deps.txt

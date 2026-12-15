@@ -1,0 +1,25 @@
+{
+  "lerobot": "0.6.1",
+  "packets": [
+    {
+      "name": "ping id1",
+      "bytes": [255, 255, 1, 2, 1, 251]
+    },
+    {
+      "name": "read id1 Present_Position",
+      "bytes": [255, 255, 1, 4, 2, 56, 2, 190]
+    },
+    {
+      "name": "read id6 Model_Number",
+      "bytes": [255, 255, 6, 4, 2, 3, 2, 238]
+    },
+    {
+      "name": "write id3 Goal_Position -1234",
+      "bytes": [255, 255, 3, 5, 3, 42, 210, 132, 116]
+    },
+    {
+      "name": "write id2 Torque_Enable 1",
+      "bytes": [255, 255, 2, 4, 3, 40, 1, 205]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+# Plugin ngoài cây cho LeRobot 0.6.1 (không fork). Tên phân phối phải bắt đầu bằng `lerobot_robot_` và trùng tên
+# module để `register_third_party_plugins()` tìm và import được.
+[project]
+name = "lerobot_robot_faibot_m1_lite"
+version = "0.1.0"
+description = "Faibot M1 bản gọn (2 tay 5+1, đế omni, lift, 3 camera) cho LeRobot 0.6.1"
+license = "Apache-2.0"
+requires-python = "==3.12.*"
+# lerobot: Apache-2.0 (extra feetech: feetech-servo-sdk, Apache-2.0). Không thêm phụ thuộc khác.
+dependencies = ["lerobot[feetech]==0.6.1"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lerobot_robot_faibot_m1_lite"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers -p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ANN", "PT", "SIM", "RUF"]
+# Thông báo, chú thích tiếng Việt có ký tự Unicode trông giống ASCII (×, –).
+ignore = ["RUF001", "RUF002", "RUF003", "ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PT018"]
